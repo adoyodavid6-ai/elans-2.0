@@ -34,7 +34,7 @@ export function Analytics({ domain, src = "https://plausible.io/js/script.js" }:
     setChoice(v);
   };
   return (
-    <div role="region" aria-label="Analytics consent" className="no-print fixed inset-x-3 bottom-20 z-40 mx-auto max-w-xl rounded-2xl border border-line bg-white p-4 text-sm shadow-[var(--shadow-lift)] md:bottom-4">
+    <div role="region" aria-label="Analytics consent" className="no-print fixed inset-x-3 bottom-20 z-40 mx-auto max-w-xl rounded-2xl border border-line bg-surface p-4 text-sm shadow-[var(--shadow-lift)] md:bottom-4">
       <p className="text-text">May we count your visit with privacy-friendly analytics? No cookies, no advertising, no personal data. <Link href="/legal/cookies" className="font-semibold text-copper-ink underline">Cookie policy</Link></p>
       <div className="mt-3 flex gap-2">
         <button type="button" onClick={() => decide("yes")} className="rounded-full bg-brown px-4 py-2 font-semibold text-white hover:bg-brown-hover">Allow</button>

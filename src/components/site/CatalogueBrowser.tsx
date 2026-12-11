@@ -90,7 +90,7 @@ function CatalogueView({ items, categories, industries, divisions, sp }: Browser
       <label htmlFor={`f-${key}`} className="mb-1 block text-xs font-medium text-muted">
         {label}
       </label>
-      <select id={`f-${key}`} value={f[key]} onChange={(e) => set(key, e.target.value)} className="h-10 w-full rounded-[3px] border border-espresso/25 bg-white px-2.5 text-sm">
+      <select id={`f-${key}`} value={f[key]} onChange={(e) => set(key, e.target.value)} className="h-10 w-full rounded-[3px] border border-espresso/25 bg-surface px-2.5 text-sm">
         <option value="">All</option>
         {opts.map((o) => (
           <option key={o.value} value={o.value}>
@@ -116,7 +116,7 @@ function CatalogueView({ items, categories, industries, divisions, sp }: Browser
             onChange={(e) => setQ(e.target.value)}
             onBlur={() => set("q", q)}
             placeholder="Search by task or problem, e.g. 'fee arrears', 'eTIMS', 'missed calls'"
-            className="h-12 w-full rounded-[3px] border border-espresso/30 bg-white pl-12 pr-4 text-[0.98rem]"
+            className="h-12 w-full rounded-[3px] border border-espresso/30 bg-surface pl-12 pr-4 text-[0.98rem]"
           />
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">

@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "AI automation and digital transformation for businesses in Kenya and East Africa.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FCFCFC",
-    theme_color: "#6A012A",
+    background_color: "#060B1A",
+    theme_color: "#060B1A",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

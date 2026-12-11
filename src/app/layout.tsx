@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/source-serif-4/opsz.css";
-import "@fontsource-variable/ibm-plex-sans";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -26,7 +24,7 @@ export const metadata: Metadata = {
 import { ViewportGuard } from "@/components/ViewportGuard";
 
 export const viewport: Viewport = {
-  themeColor: "#6A012A",
+  themeColor: "#060B1A",
   width: "device-width",
   initialScale: 1,
 };

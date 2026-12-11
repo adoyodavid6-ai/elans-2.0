@@ -55,7 +55,7 @@ export default async function Conversations({ searchParams }: Props) {
               <div className="flex min-h-80 flex-col gap-2 rounded-2xl bg-[#efe7dc] p-4 dark:bg-surface-2" aria-live="polite">
                 {d.msgs.length === 0 && <p className="m-auto max-w-sm text-center text-sm text-muted">Type a message as a customer would. The agent answers only from the approved catalogue and FAQs, checks M-Pesa codes against reconciled payments, and passes anything else to your team.</p>}
                 {d.msgs.map((m) => (
-                  <div key={m.id} className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm shadow-sm ${m.direction === "in" ? "self-start bg-white text-graphite" : m.author === "human" ? "self-end bg-sand text-graphite" : m.author === "system" ? "self-center bg-transparent text-xs text-muted shadow-none" : "self-end bg-[#d9fdd3] text-graphite"}`}>
+                  <div key={m.id} className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm shadow-sm ${m.direction === "in" ? "self-start bg-surface text-graphite" : m.author === "human" ? "self-end bg-sand text-graphite" : m.author === "system" ? "self-center bg-transparent text-xs text-muted shadow-none" : "self-end bg-[#d9fdd3] text-graphite"}`}>
                     <p className="whitespace-pre-wrap">{m.body}</p>
                     <p className="mt-0.5 text-right text-[0.65rem] text-graphite/60">{m.author === "agent" ? `agent · ${String(m.meta?.intent ?? "")}` : m.author === "human" ? `team · ${String(m.meta?.staff ?? "")}` : ""} {m.created_at.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Nairobi" })}</p>
                   </div>

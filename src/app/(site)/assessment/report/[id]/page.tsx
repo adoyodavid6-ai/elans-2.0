@@ -20,7 +20,7 @@ function Kind({ k, ai = true }: { k: "told" | "estimate" | "hypothesis"; ai?: bo
   const m = {
     told: ["You told us", "bg-brown text-white"],
     estimate: ["Calculated estimate", "bg-copper text-espresso"],
-    hypothesis: [ai ? "AI-generated hypothesis · to be validated" : "Hypothesis · to be validated", "border border-dashed border-espresso/40 bg-white text-espresso"],
+    hypothesis: [ai ? "AI-generated hypothesis · to be validated" : "Hypothesis · to be validated", "border border-dashed border-espresso/40 bg-surface text-espresso"],
   }[k];
   return <span className={cx("inline-flex items-center rounded-md px-2 py-0.5 text-[0.7rem] font-medium", m[1])}>{m[0]}</span>;
 }
@@ -37,7 +37,7 @@ export default async function ReportPage({ params }: Props) {
   const isAi = r.generator !== "rules";
 
   return (
-    <div className="bg-ivory">
+    <div className="bg-bg">
       <Section className="pt-8 sm:pt-12">
         <Container className="max-w-5xl">
           <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -45,14 +45,14 @@ export default async function ReportPage({ params }: Props) {
             <PrintButton />
           </div>
 
-          <header className="rounded-[4px] surface-brand p-6 text-sand sm:p-10">
+          <header className="rounded-[4px] surface-brand p-6 text-muted sm:p-10">
             <div className="flex items-center gap-3">
               <TreeMark size={36} onBrand />
               <p className="text-sm font-medium text-copper">Elans · Preliminary AI Opportunity report</p>
             </div>
             <h1 className="mt-5 font-display text-3xl text-ivory sm:text-5xl">{r.organisation}</h1>
-            <p className="mt-2 text-sand/80">{r.industryName} · prepared {new Date(r.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
-            <div className="mt-6 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+            <p className="mt-2 text-muted/80">{r.industryName} · prepared {new Date(r.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+            <div className="mt-6 rounded-2xl bg-surface/5 p-4 ring-1 ring-white/10">
               <Kind k="hypothesis" ai={isAi} />
               <p className="mt-2 text-lg text-ivory">{r.summaryHypothesis}</p>
             </div>
@@ -64,7 +64,7 @@ export default async function ReportPage({ params }: Props) {
               ["estimate", "Arithmetic on your answers. The formula is shown. Not a guarantee."],
               ["hypothesis", isAi ? "Generated with AI from your answers. Ideas to validate, not findings." : "Ideas to validate, generated from your answers by rules. Not findings."],
             ].map(([k, d]) => (
-              <div key={k} className="rounded-2xl border border-line bg-white p-4">
+              <div key={k} className="rounded-2xl border border-line bg-surface p-4">
                 <Kind k={k as "told"} ai={isAi} />
                 <p className="mt-2 text-sm text-muted">{d}</p>
               </div>
@@ -92,7 +92,7 @@ export default async function ReportPage({ params }: Props) {
             ) : (
               <ol className="mt-6 space-y-5">
                 {r.opportunities.map((o, i) => (
-                  <li key={o.slug} className="rounded-[var(--radius-card)] border border-line bg-white p-5 sm:p-7">
+                  <li key={o.slug} className="rounded-[var(--radius-card)] border border-line bg-surface p-5 sm:p-7">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="flex items-start gap-4">
                         <span className="font-display text-3xl text-copper">{i + 1}</span>
@@ -163,7 +163,7 @@ export default async function ReportPage({ params }: Props) {
           </section>
 
           <section className="mt-12 grid gap-6 lg:grid-cols-2" aria-label="Estimates and digital transformation">
-            <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+            <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
               <Kind k="estimate" />
               <h2 className="mt-2 font-display text-2xl">Indicative ROI inputs</h2>
               <ul className="mt-4 space-y-4">
@@ -176,7 +176,7 @@ export default async function ReportPage({ params }: Props) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+            <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
               <Eyebrow>Digital transformation</Eyebrow>
               {!(r.digital ?? []).length ? (
                 <p className="mt-3 text-sm text-muted">Nothing here points to digital transformation work before automation. If paper, spreadsheets or old systems are holding you back, see <Link href="/solutions/digital-transformation" className="underline">Digital transformation</Link>.</p>
@@ -203,7 +203,7 @@ export default async function ReportPage({ params }: Props) {
               <p className="mt-2 text-sm">{r.package.reason}</p>
               <div className="mt-3"><PackageFrom cat={cat} pkg={r.package.key as "launch"} /></div>
             </div>
-            <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+            <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
               <Eyebrow>Next steps</Eyebrow>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">{r.nextSteps.map((s) => <li key={s}>{s}</li>)}</ol>
               <div className="no-print mt-5 flex flex-wrap gap-3">
@@ -213,7 +213,7 @@ export default async function ReportPage({ params }: Props) {
             </div>
           </section>
 
-          <section className="mt-12 rounded-[var(--radius-card)] border border-line bg-white p-6" aria-labelledby="told-h">
+          <section className="mt-12 rounded-[var(--radius-card)] border border-line bg-surface p-6" aria-labelledby="told-h">
             <Kind k="told" />
             <h2 id="told-h" className="mt-2 font-display text-2xl">What you told us</h2>
             <dl className="mt-4 divide-y divide-line text-sm">

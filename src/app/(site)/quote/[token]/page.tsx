@@ -26,7 +26,7 @@ export default async function QuoteView({ params, searchParams }: Props) {
   return (
     <Section>
       <Container className="max-w-3xl">
-        <div className="rounded-[4px] border border-line bg-white p-6 sm:p-10">
+        <div className="rounded-[4px] border border-line bg-surface p-6 sm:p-10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3"><TreeMark size={36} /><span className="font-display text-xl">Elans</span></div>
             <span className="text-sm text-muted">Proposal {q.number}</span>

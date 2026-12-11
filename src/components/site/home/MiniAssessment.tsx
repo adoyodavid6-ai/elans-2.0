@@ -43,7 +43,7 @@ export function MiniAssessment({ industries, options }: { industries: { slug: st
         <label htmlFor="mini-industry" className="text-sm font-medium text-heading">
           1. Your industry
         </label>
-        <select id="mini-industry" value={industry} onChange={(e) => setIndustry(e.target.value)} className="mt-2 h-11 w-full rounded-[3px] border border-espresso/25 bg-white px-3 text-[0.95rem]">
+        <select id="mini-industry" value={industry} onChange={(e) => setIndustry(e.target.value)} className="mt-2 h-11 w-full rounded-[3px] border border-espresso/25 bg-surface px-3 text-[0.95rem]">
           {industries.map((i) => (
             <option key={i.slug} value={i.slug}>
               {i.short}
@@ -59,9 +59,9 @@ export function MiniAssessment({ industries, options }: { industries: { slug: st
                 type="button"
                 aria-pressed={pain === p.key}
                 onClick={() => setPain(p.key)}
-                className={cx("flex items-center gap-2.5 rounded-[3px] border px-3 py-2.5 text-left text-sm transition-colors", pain === p.key ? "border-brown bg-brown text-white" : "border-espresso/20 bg-white text-espresso hover:border-espresso/50")}
+                className={cx("flex items-center gap-2.5 rounded-[3px] border px-3 py-2.5 text-left text-sm transition-colors", pain === p.key ? "border-brown bg-brown text-white" : "border-espresso/20 bg-surface text-espresso hover:border-espresso/50")}
               >
-                <span aria-hidden className={cx("h-3.5 w-3.5 shrink-0 rounded-full border", pain === p.key ? "border-white bg-white/90" : "border-espresso/40")} />
+                <span aria-hidden className={cx("h-3.5 w-3.5 shrink-0 rounded-full border", pain === p.key ? "border-white bg-surface/90" : "border-espresso/40")} />
                 {p.label}
               </button>
             ))}

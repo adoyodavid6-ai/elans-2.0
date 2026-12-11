@@ -160,7 +160,7 @@ export function AssessmentWizard({ industries, initial }: { industries: Industry
         </div>
       </div>
 
-      <div className="rounded-[4px] border border-line bg-white p-6 shadow-[var(--shadow-soft)] sm:p-10">
+      <div className="rounded-[4px] border border-line bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-10">
         <h2 ref={headingRef} tabIndex={-1} className="font-display text-2xl outline-none sm:text-3xl">
           {STEP_TITLES[step - 1]}
         </h2>
@@ -354,7 +354,7 @@ export function AssessmentWizard({ industries, initial }: { industries: Industry
       </div>
 
       {resumeUrl && step < TOTAL_STEPS && (
-        <div className="mt-4 flex flex-col items-start gap-2 rounded-2xl border border-line bg-white/70 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col items-start gap-2 rounded-2xl border border-line bg-surface/70 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="text-muted">
             <Icon name="clock" size={15} className="mr-1 inline" />
             Progress saved. Continue later from this private link.
@@ -374,7 +374,7 @@ export function AssessmentWizard({ industries, initial }: { industries: Industry
   );
 }
 
-const inputCls = "block h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[0.95rem] focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40";
+const inputCls = "block h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-[0.95rem] focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40";
 
 function friendly(field: string) {
   const m: Record<string, string> = {
@@ -430,7 +430,7 @@ function Chips({ options, values = [], onToggle }: { options: readonly { key: st
       {options.map((o) => {
         const on = values.includes(o.key);
         return (
-          <button key={o.key} type="button" aria-pressed={on} onClick={() => onToggle(o.key)} className={cx("inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition", on ? "border-brown bg-brown text-white" : "border-line bg-white text-espresso hover:border-sand-strong")}>
+          <button key={o.key} type="button" aria-pressed={on} onClick={() => onToggle(o.key)} className={cx("inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition", on ? "border-brown bg-brown text-white" : "border-line bg-surface text-espresso hover:border-sand-strong")}>
             {on && <Icon name="check" size={14} />}
             {o.label}
           </button>

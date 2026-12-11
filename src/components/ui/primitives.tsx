@@ -11,7 +11,7 @@ export function Container({ className, children, wide }: { className?: string; c
 }
 
 export function Section({ className, children, tone = "default", id, labelledBy }: { className?: string; children: ReactNode; tone?: "default" | "sand" | "teal" | "dark" | "white"; id?: string; labelledBy?: string }) {
-  const tones = { default: "", sand: "border-y border-line bg-sand", teal: "border-y border-line bg-sand", dark: "surface-brand text-sand", white: "bg-white" };
+  const tones = { default: "", sand: "border-y border-line bg-sand", teal: "border-y border-line bg-sand", dark: "surface-brand text-muted", white: "bg-surface" };
   return (
     <section id={id} aria-labelledby={labelledBy} className={cx("py-14 sm:py-20", tones[tone], className)}>
       {children}
@@ -22,7 +22,7 @@ export function Section({ className, children, tone = "default", id, labelledBy 
 export function Eyebrow({ children, className, tone = "default" }: { children: ReactNode; className?: string; tone?: "default" | "light" }) {
   return (
     <p className={cx("flex items-center gap-2.5 text-[0.82rem] font-medium", tone === "light" ? "text-white/80" : "text-muted", className)}>
-      <span aria-hidden className={cx("h-px w-6", tone === "light" ? "bg-white/50" : "bg-brown")} />
+      <span aria-hidden className={cx("h-px w-6", tone === "light" ? "bg-surface/50" : "bg-brown")} />
       {children}
     </p>
   );
@@ -49,10 +49,10 @@ export function Lead({ children, className }: { children: ReactNode; className?:
 type Variant = "primary" | "secondary" | "ghost" | "light" | "outline-light" | "danger";
 const variants: Record<Variant, string> = {
   primary: "bg-brown text-white hover:bg-brown-hover",
-  secondary: "bg-white text-espresso ring-1 ring-inset ring-espresso/25 hover:ring-espresso/60",
+  secondary: "bg-surface text-espresso ring-1 ring-inset ring-espresso/25 hover:ring-espresso/60",
   ghost: "text-espresso underline decoration-espresso/30 underline-offset-4 hover:decoration-espresso",
-  light: "bg-ivory text-espresso hover:bg-white",
-  "outline-light": "text-ivory ring-1 ring-inset ring-ivory/40 hover:bg-white/10",
+  light: "bg-bg text-espresso hover:bg-surface",
+  "outline-light": "text-ivory ring-1 ring-inset ring-ivory/40 hover:bg-surface/10",
   danger: "bg-danger text-white hover:opacity-90",
 };
 const sizes = { sm: "h-9 px-3 text-sm", md: "h-10 px-4 text-[0.95rem]", lg: "h-12 px-5 text-base" };
@@ -93,7 +93,7 @@ export function Card({ children, className, as: As = "div", interactive }: { chi
 }
 
 export function Pill({ children, className, tone = "sand" }: { children: ReactNode; className?: string; tone?: "sand" | "dark" | "copper" | "white" }) {
-  const t = { sand: "bg-sand text-espresso", dark: "surface-brand text-ivory", copper: "bg-copper/15 text-copper-ink", white: "bg-white text-espresso ring-1 ring-line" };
+  const t = { sand: "bg-sand text-espresso", dark: "surface-brand text-ivory", copper: "bg-copper/15 text-copper-ink", white: "bg-surface text-espresso ring-1 ring-line" };
   return <span className={cx("inline-flex items-center gap-1 rounded-[2px] px-1.5 py-0.5 text-xs font-medium", t[tone], className)}>{children}</span>;
 }
 
@@ -125,7 +125,7 @@ export function CheckList({ items, className, tone = "default" }: { items: React
     <ul className={cx("space-y-2.5", className)}>
       {items.map((it, i) => (
         <li key={i} className="flex gap-3">
-          <span aria-hidden className={cx("mt-[0.7em] h-px w-3 shrink-0", tone === "light" ? "bg-white/60" : "bg-brown")} />
+          <span aria-hidden className={cx("mt-[0.7em] h-px w-3 shrink-0", tone === "light" ? "bg-surface/60" : "bg-brown")} />
           <span>{it}</span>
         </li>
       ))}

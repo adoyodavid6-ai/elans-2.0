@@ -17,7 +17,7 @@ export default function Partners() {
               { t: "Referral programme", s: "planned" as const, items: ["Introduce clients; we deliver and support them", "Referral fee on first-year setup fees (terms on application)", "Co-branded assessment links so you can track referrals"] },
               { t: "White-label programme", s: "planned" as const, items: ["Your brand on agents, client portal and reports", "Your clients in separate, isolated accounts under your partner account", "Elans engineers build and run; you own the client relationship", "Partner pricing with your own margin"] },
             ].map((p) => (
-              <section key={p.t} className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+              <section key={p.t} className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-display text-2xl">{p.t}</h2>
                   <StatusBadge status={p.s} />
@@ -30,7 +30,7 @@ export default function Partners() {
               <CheckList className="mt-3" items={["Digital and marketing agencies", "Accounting and tax firms (eTIMS work especially)", "IT and ERP consultants", "Business associations and SACCO networks"]} />
             </div>
           </div>
-          <div className="rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-8">
+          <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6 sm:p-8">
             <h2 className="font-display text-2xl">Register interest</h2>
             <p className="mt-2 text-sm text-muted">The programme is opening to a small first cohort. We will contact you within five business days.</p>
             <PartnerForm />

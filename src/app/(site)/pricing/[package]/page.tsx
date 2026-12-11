@@ -52,7 +52,7 @@ export default async function PackagePage({ params }: Props) {
               <Eyebrow>Implementation process</Eyebrow>
               <ol className="mt-3 space-y-2">
                 {p.process.map((s, i) => (
-                  <li key={s} className="flex gap-3 rounded-xl border border-line bg-white p-3 text-sm">
+                  <li key={s} className="flex gap-3 rounded-xl border border-line bg-surface p-3 text-sm">
                     <span className="font-display font-bold text-copper">{i + 1}</span> {s}
                   </li>
                 ))}
@@ -64,7 +64,7 @@ export default async function PackagePage({ params }: Props) {
             </section>
           </div>
           <div className="space-y-6">
-            <dl className="divide-y divide-line rounded-2xl border border-line bg-white">
+            <dl className="divide-y divide-line rounded-2xl border border-line bg-surface">
               {rows.map(([k, v]) => (
                 <div key={k} className="grid gap-1 p-4 sm:grid-cols-[10rem_1fr]">
                   <dt className="text-sm text-muted">{k}</dt>

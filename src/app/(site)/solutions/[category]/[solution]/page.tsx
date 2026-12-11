@@ -311,7 +311,7 @@ export default async function SolutionPage({ params }: Props) {
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {industries.map((i) => (
                     <li key={i.slug}>
-                      <Link href={`/industries/${i.slug}`} className="inline-block rounded-full bg-white px-3 py-1 text-sm ring-1 ring-line hover:ring-sand-strong">
+                      <Link href={`/industries/${i.slug}`} className="inline-block rounded-full bg-surface px-3 py-1 text-sm ring-1 ring-line hover:ring-sand-strong">
                         {i.short}
                       </Link>
                     </li>

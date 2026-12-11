@@ -26,7 +26,7 @@ export default async function Confirmation({ params }: Props) {
   return (
     <Section>
       <Container className="max-w-2xl">
-        <div className="rounded-[4px] border border-line bg-white p-6 text-center sm:p-10">
+        <div className="rounded-[4px] border border-line bg-surface p-6 text-center sm:p-10">
           <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${confirmed ? "bg-success-bg text-success" : "bg-warning-bg text-warning"}`}>
             <Icon name={confirmed ? "check" : "clock"} size={28} />
           </span>

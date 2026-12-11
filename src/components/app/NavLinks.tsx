@@ -28,7 +28,7 @@ export function NavLinks({ nav, onNavigate }: { nav: { section?: string; items: 
                   <Link href={it.href} prefetch={false} onClick={onNavigate} aria-current={active ? "page" : undefined} className={cx("flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition", active ? "bg-brown text-white" : "text-text hover:bg-surface-2")}>
                     <Icon name={it.icon} size={17} />
                     <span className="flex-1">{it.label}</span>
-                    {it.badge ? <span className={cx("rounded-full px-1.5 text-xs font-semibold", active ? "bg-white/20" : "bg-copper/20 text-copper-ink")}>{it.badge}</span> : null}
+                    {it.badge ? <span className={cx("rounded-full px-1.5 text-xs font-semibold", active ? "bg-surface/20" : "bg-copper/20 text-copper-ink")}>{it.badge}</span> : null}
                   </Link>
                 </li>
               );

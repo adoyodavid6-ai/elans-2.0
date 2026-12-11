@@ -93,13 +93,13 @@ export function ChatWidget() {
   return (
     <div className="no-print">
       {!open && (
-        <button type="button" onClick={() => setOpen(true)} aria-label="Open chat with Elans" className="fixed bottom-[5.25rem] right-3 z-40 flex h-9 items-center gap-2 rounded-[3px] border border-espresso/20 bg-white px-3 text-sm font-medium text-espresso shadow-[var(--shadow-lift)] hover:border-espresso/50 md:bottom-5 md:right-5">
+        <button type="button" onClick={() => setOpen(true)} aria-label="Open chat with Elans" className="fixed bottom-[5.25rem] right-3 z-40 flex h-9 items-center gap-2 rounded-[3px] border border-espresso/20 bg-surface px-3 text-sm font-medium text-espresso shadow-[var(--shadow-lift)] hover:border-espresso/50 md:bottom-5 md:right-5">
           <span aria-hidden className="h-2 w-2 rounded-full bg-success" /> <span className="md:hidden">Ask</span><span className="hidden md:inline">Questions? Ask here</span>
         </button>
       )}
       {open && (
-        <section role="dialog" aria-label="Chat with Elans" className="fixed inset-x-2 bottom-2 z-50 flex max-h-[85dvh] flex-col overflow-hidden rounded-[4px] border border-line bg-white shadow-[var(--shadow-lift)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[24rem]">
-          <header className="flex items-center gap-3 border-b border-line bg-white px-4 py-3 text-espresso">
+        <section role="dialog" aria-label="Chat with Elans" className="fixed inset-x-2 bottom-2 z-50 flex max-h-[85dvh] flex-col overflow-hidden rounded-[4px] border border-line bg-surface shadow-[var(--shadow-lift)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[24rem]">
+          <header className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3 text-espresso">
             <TreeMark size={28} />
             <div className="flex-1">
               <p className="font-semibold">Elans assistant</p>
@@ -109,15 +109,15 @@ export function ChatWidget() {
               <Icon name="x" />
             </button>
           </header>
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-ivory p-4" aria-live="polite">
+          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-bg p-4" aria-live="polite">
             {state?.messages.length === 0 && (
-              <div className="rounded-[4px] bg-white p-3 text-sm ring-1 ring-line">
+              <div className="rounded-[4px] bg-surface p-3 text-sm ring-1 ring-line">
                 Hello! Ask me about our AI automation and digital transformation solutions, prices or booking a call. Unaweza pia kuandika kwa Kiswahili.
               </div>
             )}
             {state?.messages.map((m, i) => (
               <div key={i} className={cx("flex", m.author === "customer" ? "justify-end" : "justify-start")}>
-                <div className={cx("max-w-[85%] rounded-[4px] px-3.5 py-2.5 text-sm leading-relaxed", m.author === "customer" ? "bg-brown text-white" : m.author === "human" ? "bg-success-bg text-text ring-1 ring-success/20" : "bg-white text-text ring-1 ring-line")}>
+                <div className={cx("max-w-[85%] rounded-[4px] px-3.5 py-2.5 text-sm leading-relaxed", m.author === "customer" ? "bg-brown text-white" : m.author === "human" ? "bg-success-bg text-text ring-1 ring-success/20" : "bg-surface text-text ring-1 ring-line")}>
                   {m.author === "human" && <p className="mb-1 text-xs font-semibold text-success">Elans team</p>}
                   <p className="whitespace-pre-line">{renderInline(m.body)}</p>
                   {m.links && m.links.length > 0 && (
@@ -142,7 +142,7 @@ export function ChatWidget() {
             {error && <p role="alert" className="text-xs text-danger">{error}</p>}
           </div>
           {state && state.messages.length < 2 && (
-            <div className="flex gap-1.5 overflow-x-auto border-t border-line bg-white px-3 py-2">
+            <div className="flex gap-1.5 overflow-x-auto border-t border-line bg-surface px-3 py-2">
               {quick.map((q) => (
                 <button key={q} type="button" onClick={() => send(q)} className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-espresso hover:bg-sand/50">
                   {q}
@@ -151,7 +151,7 @@ export function ChatWidget() {
             </div>
           )}
           <form
-            className="flex items-center gap-2 border-t border-line bg-white p-3"
+            className="flex items-center gap-2 border-t border-line bg-surface p-3"
             onSubmit={(e) => {
               e.preventDefault();
               send(text);
@@ -160,12 +160,12 @@ export function ChatWidget() {
             <label htmlFor="chat-input" className="sr-only">
               Your message
             </label>
-            <input id="chat-input" ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} placeholder="Type your message…" className="h-11 flex-1 rounded-full border border-line bg-ivory px-4 text-sm focus:border-brown focus:outline-none" autoComplete="off" />
+            <input id="chat-input" ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} placeholder="Type your message…" className="h-11 flex-1 rounded-full border border-line bg-bg px-4 text-sm focus:border-brown focus:outline-none" autoComplete="off" />
             <button type="submit" disabled={busy || !text.trim()} aria-label="Send" className="grid h-11 w-11 place-items-center rounded-full bg-brown text-white disabled:opacity-50">
               <Icon name="send" size={18} />
             </button>
           </form>
-          <p className="bg-white px-4 pb-2 text-[0.65rem] text-muted">Please don&apos;t share passwords, PINs or card numbers. Chats are stored to help us respond; see our <a href="/legal/privacy" className="underline">privacy notice</a>.</p>
+          <p className="bg-surface px-4 pb-2 text-[0.65rem] text-muted">Please don&apos;t share passwords, PINs or card numbers. Chats are stored to help us respond; see our <a href="/legal/privacy" className="underline">privacy notice</a>.</p>
         </section>
       )}
     </div>

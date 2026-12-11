@@ -66,7 +66,7 @@ export function Header({ menus }: { menus: MegaMenu[] }) {
   ];
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-ivory">
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-bg">
       <div className="relative mx-auto flex h-16 max-w-[88rem] items-center gap-6 px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Elans home" className="shrink-0">
           <Wordmark />
@@ -116,7 +116,7 @@ export function Header({ menus }: { menus: MegaMenu[] }) {
       </div>
 
       {mobile && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-ivory px-4 pb-28 pt-4 lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-bg px-4 pb-28 pt-4 lg:hidden">
           <nav aria-label="Mobile">
             {menus.map((m) => (
               <details key={m.key} className="group border-b border-line py-1">
@@ -159,7 +159,7 @@ export function Header({ menus }: { menus: MegaMenu[] }) {
 
 function MegaPanel({ menu }: { menu: MegaMenu }) {
   return (
-    <div id={`menu-${menu.key}`} className="absolute inset-x-4 top-full z-50 mx-auto max-w-[64rem] border border-line bg-white px-6 pb-5 pt-5 shadow-[var(--shadow-lift)] sm:inset-x-6 lg:inset-x-8" role="region" aria-label={`${menu.label} menu`}>
+    <div id={`menu-${menu.key}`} className="absolute inset-x-4 top-full z-50 mx-auto max-w-[64rem] border border-line bg-surface px-6 pb-5 pt-5 shadow-[var(--shadow-lift)] sm:inset-x-6 lg:inset-x-8" role="region" aria-label={`${menu.label} menu`}>
       <div className="grid gap-8" style={{ gridTemplateColumns: menu.feature ? "repeat(3, minmax(0,1fr)) 14rem" : "repeat(3, minmax(0,1fr))" }}>
         {menu.groups.map((g) => (
           <div key={g.title}>

@@ -17,7 +17,7 @@ export default async function TemplatesPage() {
       <PageHeader crumbs={[{ href: "/", label: "Home" }, { label: "Templates" }]} eyebrow="Template library" title="Proven patterns, configured for you" lead="Every Elans solution is built from versioned templates. Templates still need configuration to your data and approvals. Nothing here is instant self-service, and we will never pretend otherwise." />
       <Section className="pt-12">
         <Container>
-          <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+          <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
             <table className="w-full min-w-[48rem] text-left text-sm">
               <thead className="bg-surface-2 text-xs text-muted">
                 <tr>
@@ -32,7 +32,7 @@ export default async function TemplatesPage() {
               </thead>
               <tbody className="divide-y divide-line">
                 {cat.templates.map((t) => (
-                  <tr key={t.slug} className="hover:bg-ivory">
+                  <tr key={t.slug} className="hover:bg-bg">
                     <td className="px-4 py-3">
                       <Link href={`/templates/${t.slug}`} className="font-semibold text-heading hover:underline">
                         {t.name}

@@ -50,7 +50,7 @@ export default async function PackPage({ params }: Props) {
           </>
         }
         aside={
-          <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+          <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
             <Eyebrow>Starting price</Eyebrow>
             <div className="mt-2">
               <PackageFrom cat={cat} pkg={p.package} />

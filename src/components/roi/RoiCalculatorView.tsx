@@ -10,9 +10,9 @@ const KIND_CLS: Record<string, string> = {
   capacity: "border-copper/40 bg-copper/10",
   cash: "border-success/25 bg-success-bg",
   cost: "border-line bg-surface-2",
-  ratio: "border-line bg-white",
-  info: "border-line bg-white",
-  time: "border-line bg-white",
+  ratio: "border-line bg-surface",
+  info: "border-line bg-surface",
+  time: "border-line bg-surface",
 };
 const KIND_LABEL: Record<string, string> = { capacity: "Labour capacity", cash: "Cash effect", cost: "Cost", ratio: "Ratio", info: "Baseline", time: "Time" };
 const CURRENCIES = ["KES", "UGX", "TZS", "RWF", "USD", "GBP", "EUR"];
@@ -31,18 +31,18 @@ export function RoiCalculatorView({ slug, initial }: { slug: string; initial: Re
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
       <form className="space-y-6" onSubmit={(e) => e.preventDefault()} aria-label="Calculator inputs">
-        <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4">
+        <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-4">
           <label htmlFor="currency" className="text-sm font-semibold text-heading">
             Currency
           </label>
-          <select id="currency" value={currency} onChange={(e) => setCurrency(e.target.value)} className="h-10 rounded-lg border border-line bg-white px-2 text-sm">
+          <select id="currency" value={currency} onChange={(e) => setCurrency(e.target.value)} className="h-10 rounded-lg border border-line bg-surface px-2 text-sm">
             {CURRENCIES.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
         </div>
         {groups.map((g) => (
-          <fieldset key={g} className="rounded-2xl border border-line bg-white p-5">
+          <fieldset key={g} className="rounded-2xl border border-line bg-surface p-5">
             <legend className="px-1 text-xs font-medium text-muted">{g}</legend>
             <div className="mt-2 space-y-5">
               {calc.fields
@@ -64,7 +64,7 @@ export function RoiCalculatorView({ slug, initial }: { slug: string; initial: Re
                         max={f.max}
                         step={f.step ?? "any"}
                         onChange={(e) => setInputs((p) => ({ ...p, [f.key]: e.target.value === "" ? 0 : Number(e.target.value) }))}
-                        className="h-11 w-full rounded-xl border border-line bg-white px-3 text-[0.95rem] focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40"
+                        className="h-11 w-full rounded-xl border border-line bg-surface px-3 text-[0.95rem] focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40"
                         aria-describedby={f.help ? `${f.key}-help` : undefined}
                       />
                       {f.unit !== "money" && unit(f.unit) && <span className="w-10 text-sm text-muted">{unit(f.unit)}</span>}
@@ -85,7 +85,7 @@ export function RoiCalculatorView({ slug, initial }: { slug: string; initial: Re
       </form>
 
       <div className="space-y-6 lg:sticky lg:top-[8.5rem] lg:self-start">
-        <section aria-live="polite" aria-label="Results" className="rounded-[var(--radius-card)] border border-line bg-white p-5 sm:p-6">
+        <section aria-live="polite" aria-label="Results" className="rounded-[var(--radius-card)] border border-line bg-surface p-5 sm:p-6">
           <h2 className="font-display text-2xl">Results</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {result.outputs.map((o) => (
@@ -96,7 +96,7 @@ export function RoiCalculatorView({ slug, initial }: { slug: string; initial: Re
         </section>
 
         {result.scenarios && (
-          <section className="overflow-x-auto rounded-[var(--radius-card)] border border-line bg-white p-5 sm:p-6" aria-labelledby="scen-h">
+          <section className="overflow-x-auto rounded-[var(--radius-card)] border border-line bg-surface p-5 sm:p-6" aria-labelledby="scen-h">
             <h2 id="scen-h" className="font-display text-xl">Low / base / high scenarios</h2>
             <table className="mt-4 w-full min-w-[28rem] text-sm">
               <thead>
@@ -132,7 +132,7 @@ export function RoiCalculatorView({ slug, initial }: { slug: string; initial: Re
           </section>
         )}
 
-        <details className="rounded-[var(--radius-card)] border border-line bg-white p-5 sm:p-6" open>
+        <details className="rounded-[var(--radius-card)] border border-line bg-surface p-5 sm:p-6" open>
           <summary className="cursor-pointer font-display text-xl">Formulas & assumptions</summary>
           <ul className="mt-4 space-y-1.5 font-mono text-xs leading-relaxed text-text">
             {result.formulas.map((f) => (
@@ -171,15 +171,15 @@ export function RoiCalculatorView({ slug, initial }: { slug: string; initial: Re
             >
               <label className="text-sm">
                 <span className="mb-1 block font-semibold">Name</span>
-                <input required value={save.name} onChange={(e) => setSave((s) => ({ ...s, name: e.target.value }))} className="h-11 w-full rounded-xl border border-line bg-white px-3" autoComplete="name" />
+                <input required value={save.name} onChange={(e) => setSave((s) => ({ ...s, name: e.target.value }))} className="h-11 w-full rounded-xl border border-line bg-surface px-3" autoComplete="name" />
               </label>
               <label className="text-sm">
                 <span className="mb-1 block font-semibold">Email</span>
-                <input required type="email" value={save.email} onChange={(e) => setSave((s) => ({ ...s, email: e.target.value }))} className="h-11 w-full rounded-xl border border-line bg-white px-3" autoComplete="email" />
+                <input required type="email" value={save.email} onChange={(e) => setSave((s) => ({ ...s, email: e.target.value }))} className="h-11 w-full rounded-xl border border-line bg-surface px-3" autoComplete="email" />
               </label>
               <label className="text-sm sm:col-span-2">
                 <span className="mb-1 block font-semibold">Organisation (optional)</span>
-                <input value={save.organisation} onChange={(e) => setSave((s) => ({ ...s, organisation: e.target.value }))} className="h-11 w-full rounded-xl border border-line bg-white px-3" autoComplete="organization" />
+                <input value={save.organisation} onChange={(e) => setSave((s) => ({ ...s, organisation: e.target.value }))} className="h-11 w-full rounded-xl border border-line bg-surface px-3" autoComplete="organization" />
               </label>
               <label className="flex items-start gap-2 text-sm sm:col-span-2">
                 <input type="checkbox" checked={save.consent} onChange={(e) => setSave((s) => ({ ...s, consent: e.target.checked }))} className="mt-0.5 h-5 w-5 accent-brown" required />

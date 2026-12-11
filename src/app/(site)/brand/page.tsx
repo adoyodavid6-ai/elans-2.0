@@ -8,12 +8,12 @@ import { Button } from "@/components/ui/primitives";
 export const metadata: Metadata = { title: "Brand & design system", robots: { index: false, follow: false } };
 
 const COLOURS = [
-  ["--espresso", "#2B0012", "Deepest wine: headings, dark sections"],
-  ["--brown", "#6A012A", "Brand wine: primary buttons, key panels"],
+  ["--espresso", "#06122B", "Deepest wine: headings, dark sections"],
+  ["--brown", "#0F766E", "Brand wine: primary buttons, key panels"],
   ["--copper", "#C25B80", "Rose accent: large text and UI only (4.0:1 on #FCFCFC)"],
   ["--copper-ink", "#8C1D47", "Small accent text and links (8.6:1)"],
   ["--ivory", "#FCFCFC", "Page background"],
-  ["--sand", "#F6ECF0", "Wine tint: panels, soft sections"],
+  ["--sand", "#CCFBF1", "Wine tint: panels, soft sections"],
   ["--graphite", "#242424", "Body text"],
 ];
 const CONCEPTS: [LogoConcept, string, string][] = [
@@ -80,7 +80,7 @@ export default function Brand() {
             <Eyebrow>Colour tokens</Eyebrow>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {COLOURS.map(([t, hex, use]) => (
-                <li key={t} className="overflow-hidden rounded-2xl border border-line bg-white">
+                <li key={t} className="overflow-hidden rounded-2xl border border-line bg-surface">
                   <div className="h-20" style={{ background: hex }} />
                   <div className="p-3 text-sm">
                     <p className="font-mono text-xs">{t} · {hex}</p>

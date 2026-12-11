@@ -24,7 +24,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const eat = (iso: string) => new Date(new Date(iso).getTime() + 3 * 3600_000);
 const fmtDay = (iso: string) => { const d = eat(iso); return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; };
 const fmtTime = (iso: string) => { const d = eat(iso); return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`; };
-const input = "h-11 w-full rounded-xl border border-line bg-white px-3 text-[0.95rem] focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40";
+const input = "h-11 w-full rounded-xl border border-line bg-surface px-3 text-[0.95rem] focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40";
 
 export function BookingFlow({ types, initialType, mpesaMode, cardEnabled = false }: { types: TypeOpt[]; initialType: string; mpesaMode: string; cardEnabled?: boolean }) {
   const router = useRouter();
@@ -43,7 +43,7 @@ export function BookingFlow({ types, initialType, mpesaMode, cardEnabled = false
       <div className="space-y-3">
         <p className="text-sm font-semibold text-heading">1. Choose a session</p>
         {types.map((t) => (
-          <button key={t.key} type="button" aria-pressed={t.key === typeKey} onClick={() => { setTypeKey(t.key); setSlot(null); setDay(null); }} className={cx("w-full rounded-2xl border p-5 text-left transition", t.key === typeKey ? "border-brown bg-white ring-1 ring-brown" : "border-line bg-white hover:border-sand-strong")}>
+          <button key={t.key} type="button" aria-pressed={t.key === typeKey} onClick={() => { setTypeKey(t.key); setSlot(null); setDay(null); }} className={cx("w-full rounded-2xl border p-5 text-left transition", t.key === typeKey ? "border-brown bg-surface ring-1 ring-brown" : "border-line bg-surface hover:border-sand-strong")}>
             <div className="flex items-start justify-between gap-3">
               <p className="font-semibold text-heading">{t.name}</p>
               <p className="shrink-0 font-semibold text-heading">{t.free ? "Free" : t.price}</p>
@@ -55,7 +55,7 @@ export function BookingFlow({ types, initialType, mpesaMode, cardEnabled = false
       </div>
 
       <form
-        className="relative space-y-6 rounded-[var(--radius-card)] border border-line bg-white p-5 sm:p-7"
+        className="relative space-y-6 rounded-[var(--radius-card)] border border-line bg-surface p-5 sm:p-7"
         onSubmit={(e) => {
           e.preventDefault();
           if (!slot) return setErr({ message: "Choose a time.", field: "slot" });
