@@ -31,7 +31,7 @@ export default async function Conversations({ searchParams }: Props) {
       <div className="grid gap-6 xl:grid-cols-[22rem_1fr]">
         <Panel title="Conversations" className="xl:max-h-[75vh] xl:overflow-auto">
           <div className="mb-3 flex flex-wrap gap-1">
-            {filters.map(([k, l]) => <Link key={k} href={`/portal/conversations?f=${k}`} aria-current={(f ?? "all") === k ? "page" : undefined} className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${(f ?? "all") === k ? "bg-brown text-white ring-brown" : "ring-line"}`}>{l}</Link>)}
+            {filters.map(([k, l]) => <Link key={k} href={`/portal/conversations?f=${k}`} aria-current={(f ?? "all") === k ? "page" : undefined} className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${(f ?? "all") === k ? "bg-brown text-on-brand ring-brown" : "ring-line"}`}>{l}</Link>)}
           </div>
           <Link href="/portal/conversations" className="mb-3 block rounded-xl border border-dashed border-line p-3 text-center text-sm font-semibold text-copper-ink">+ New simulated WhatsApp chat</Link>
           {d.convs.length === 0 ? <p className="text-sm text-muted">No conversations yet.</p> : (
@@ -73,7 +73,7 @@ export default async function Conversations({ searchParams }: Props) {
                 <form action={staffReply.bind(null, d.conv.id)} className="mt-4 border-t border-line pt-4">
                   <label htmlFor="staff" className="text-sm font-semibold">Take over and reply as your team</label>
                   <p className="text-xs text-muted">Replying pauses the agent on this conversation until you hand it back.</p>
-                  <div className="mt-2 flex gap-2"><input id="staff" name="body" className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm" placeholder="Your reply…" /><button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Reply</button></div>
+                  <div className="mt-2 flex gap-2"><input id="staff" name="body" className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm" placeholder="Your reply…" /><button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Reply</button></div>
                 </form>
               )}
             </>

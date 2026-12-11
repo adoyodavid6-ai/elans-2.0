@@ -76,7 +76,7 @@ export function MobileCtaBar() {
   return (
     <div className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 p-3 backdrop-blur md:hidden">
       <div className="flex gap-2">
-        <Link href="/assessment" className="flex h-11 flex-1 items-center justify-center rounded-[3px] bg-brown text-sm font-medium text-white">
+        <Link href="/assessment" className="flex h-11 flex-1 items-center justify-center rounded-[3px] bg-brown text-sm font-medium text-on-brand">
           Free assessment
         </Link>
         <Link href="/sessions" className="flex h-11 flex-1 items-center justify-center rounded-[3px] bg-surface text-sm font-medium text-espresso ring-1 ring-inset ring-espresso/25">

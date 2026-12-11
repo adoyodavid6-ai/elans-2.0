@@ -9,9 +9,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: "Elans — AI Automation & Digital Transformation", template: "%s · Elans" },
   description:
-    "Elans finds where your business leaks time, cash and customers, builds AI automation and digital systems to close the gaps, and runs them against measurable results. Kenya-first, built for East Africa and international clients.",
+    "AI automation and digital transformation for the whole organisation: finance, sales, operations, HR, procurement, compliance and reporting on one platform. Elans designs, builds and runs the workflows, and a person approves anything that matters.",
   applicationName: "Elans",
-  openGraph: { type: "website", siteName: "Elans", locale: "en_GB", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Elans: Intelligent Systems. Measurable Results." }] },
+  openGraph: { type: "website", siteName: "Elans", locale: "en_GB", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Elans: automation for every department" }] },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", type: "image/png", sizes: "192x192" }],

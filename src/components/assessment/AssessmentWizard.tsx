@@ -345,7 +345,7 @@ export function AssessmentWizard({ industries, initial }: { industries: Industry
               <button type="button" onClick={back} className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 font-semibold text-espresso hover:bg-sand/60">
                 <Icon name="arrow-left" size={18} /> Back
               </button>
-              <button type="submit" disabled={pending} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brown px-6 font-semibold text-white hover:bg-brown-hover disabled:opacity-60">
+              <button type="submit" disabled={pending} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brown px-6 font-semibold text-on-brand hover:bg-brown-hover disabled:opacity-60">
                 {pending ? "Preparing your report…" : "See my report"} {!pending && <Icon name="arrow-right" size={18} />}
               </button>
             </div>
@@ -430,7 +430,7 @@ function Chips({ options, values = [], onToggle }: { options: readonly { key: st
       {options.map((o) => {
         const on = values.includes(o.key);
         return (
-          <button key={o.key} type="button" aria-pressed={on} onClick={() => onToggle(o.key)} className={cx("inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition", on ? "border-brown bg-brown text-white" : "border-line bg-surface text-espresso hover:border-sand-strong")}>
+          <button key={o.key} type="button" aria-pressed={on} onClick={() => onToggle(o.key)} className={cx("inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition", on ? "border-brown bg-brown text-on-brand" : "border-line bg-surface text-espresso hover:border-sand-strong")}>
             {on && <Icon name="check" size={14} />}
             {o.label}
           </button>
@@ -450,7 +450,7 @@ function Nav({ step, onBack }: { step: number; onBack: () => void }) {
       ) : (
         <span />
       )}
-      <button type="submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brown px-6 font-semibold text-white hover:bg-brown-hover">
+      <button type="submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brown px-6 font-semibold text-on-brand hover:bg-brown-hover">
         Continue <Icon name="arrow-right" size={18} />
       </button>
     </div>

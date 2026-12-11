@@ -31,7 +31,7 @@ export default async function Support() {
                   <form action={replyToTicket.bind(null, t.id)} className="mt-3 flex gap-2">
                     <label htmlFor={`r-${t.id}`} className="sr-only">Reply</label>
                     <input id={`r-${t.id}`} name="body" required placeholder="Add a reply…" className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm" />
-                    <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Send</button>
+                    <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Send</button>
                   </form>
                 )}
               </details>
@@ -47,7 +47,7 @@ export default async function Support() {
               </select>
             </div>
             <div><label htmlFor="body" className="text-sm font-medium">What happened?</label><textarea id="body" name="body" required rows={5} className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" /></div>
-            <button className="w-full rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Raise ticket</button>
+            <button className="w-full rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Raise ticket</button>
             <p className="text-xs text-muted">If customers or money are affected right now, you can also stop an automation instantly with its kill switch.</p>
           </form>
         </Panel>

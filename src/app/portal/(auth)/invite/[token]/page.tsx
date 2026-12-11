@@ -22,7 +22,7 @@ export default async function Invite({ params, searchParams }: Props) {
       <form action={acceptInvite.bind(null, token)} className="space-y-4">
         <label className="block text-sm"><span className="mb-1 block font-semibold">Your name</span><input name="name" required className="h-12 w-full rounded-xl border border-line px-3" autoComplete="name" /></label>
         <label className="block text-sm"><span className="mb-1 block font-semibold">Choose a password (12+ characters)</span><input name="password" type="password" required minLength={12} className="h-12 w-full rounded-xl border border-line px-3" autoComplete="new-password" /></label>
-        <button className="h-12 w-full rounded-full bg-brown font-semibold text-white">Activate my account</button>
+        <button className="h-12 w-full rounded-full bg-brown font-semibold text-on-brand">Activate my account</button>
       </form>
     </AuthCard>
   );

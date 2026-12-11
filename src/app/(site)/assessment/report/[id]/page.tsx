@@ -18,7 +18,7 @@ type Props = { params: Promise<{ id: string }> };
 /** Visual language for the three kinds of statement (§9.2). */
 function Kind({ k, ai = true }: { k: "told" | "estimate" | "hypothesis"; ai?: boolean }) {
   const m = {
-    told: ["You told us", "bg-brown text-white"],
+    told: ["You told us", "bg-brown text-on-brand"],
     estimate: ["Calculated estimate", "bg-copper text-espresso"],
     hypothesis: [ai ? "AI-generated hypothesis · to be validated" : "Hypothesis · to be validated", "border border-dashed border-espresso/40 bg-surface text-espresso"],
   }[k];

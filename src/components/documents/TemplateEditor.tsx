@@ -71,13 +71,13 @@ export function TemplateEditor({ id, kind, initialName, initial, canEdit }: { id
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-line bg-surface p-4">
           <label className="min-w-0 flex-1 text-sm"><span className="mb-1 block font-medium text-heading">Template name</span><input className={input} value={name} disabled={!canEdit} onChange={(e) => { setName(e.target.value); setDirty(true); }} /></label>
-          {canEdit && <button type="button" onClick={save} disabled={pending || !dirty} className="h-9 rounded-lg bg-brown px-4 text-sm font-semibold text-white disabled:opacity-50">{pending ? "Saving…" : dirty ? "Save template" : "Saved"}</button>}
+          {canEdit && <button type="button" onClick={save} disabled={pending || !dirty} className="h-9 rounded-lg bg-brown px-4 text-sm font-semibold text-on-brand disabled:opacity-50">{pending ? "Saving…" : dirty ? "Save template" : "Saved"}</button>}
           {status && <p role="status" className={`basis-full text-sm ${status.ok ? "text-success" : "text-danger"}`}>{status.message}</p>}
           {!canEdit && <p className="basis-full text-xs text-muted">View only: admins and consultants can edit templates.</p>}
         </div>
 
         <div role="tablist" aria-label="Template settings" className="flex flex-wrap gap-1">
-          {TABS.map((t) => <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className={`rounded-full px-3 py-1.5 text-sm font-medium ${tab === t.key ? "bg-brown text-white" : "bg-surface-2 text-heading hover:bg-sand"}`}>{t.label}</button>)}
+          {TABS.map((t) => <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className={`rounded-full px-3 py-1.5 text-sm font-medium ${tab === t.key ? "bg-brown text-on-brand" : "bg-surface-2 text-heading hover:bg-sand"}`}>{t.label}</button>)}
         </div>
 
         <div className="rounded-2xl border border-line bg-surface p-4" role="tabpanel">

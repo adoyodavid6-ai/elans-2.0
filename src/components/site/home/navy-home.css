@@ -45,7 +45,7 @@
 .nvh .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .nvh .kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(255,255,255,.015)}
 .nvh .kpi p{font-size:12px;color:var(--muted)}
-.nvh .kpi h4{font-size:27px;font-weight:600;letter-spacing:-.02em;margin-top:6px;font-family:var(--font-mono)}
+.nvh .kpi .kv{font-size:27px;font-weight:600;letter-spacing:-.02em;margin-top:6px;font-family:var(--font-mono)}
 .nvh .kpi span{font-size:11.5px;color:var(--teal3)}
 .nvh .spark{height:26px;margin-top:6px;width:100%}
 .nvh table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
@@ -59,7 +59,7 @@
 .nvh .t-w{background:rgba(251,191,36,.12);color:var(--warn)}
 .nvh .t-a{background:rgba(56,189,248,.14);color:var(--alert)}
 .nvh .right{border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column}
-.nvh .right h5{font-size:12px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between}
+.nvh .right .h5{font-size:12px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between}
 .nvh .msg{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13px;line-height:1.55;background:#0A1430;transition:opacity .3s,transform .3s}
 .nvh .msg.out{opacity:0;transform:translateX(20px)}
 .nvh .msg .who{font-size:11.5px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between}
@@ -136,7 +136,7 @@
 .nvh .tls{position:relative;text-align:left;padding-right:16px}
 .nvh .tls .n{width:40px;height:40px;border-radius:50%;border:2px solid var(--line2);background:var(--bg);display:grid;place-items:center;font-family:var(--font-mono);font-size:13px;color:var(--muted);transition:all .3s}
 .nvh .tls.on .n,.nvh .tls.past .n{border-color:var(--teal2);color:#04201D;background:var(--teal2)}
-.nvh .tls h4{margin-top:16px;font-size:17px;font-weight:620}
+.nvh .tls h3{margin-top:16px;font-size:17px;font-weight:620}
 .nvh .tls p{font-size:13px;color:var(--muted);margin-top:4px}
 .nvh .tldet{margin-top:30px;border:1px solid var(--line);border-radius:18px;padding:26px 28px;background:linear-gradient(180deg,var(--panel),var(--bg2));display:grid;grid-template-columns:1fr 1fr;gap:24px;min-height:150px}
 .nvh .tldet h3{font-size:24px;font-weight:640;letter-spacing:-.02em}
@@ -144,12 +144,12 @@
 .nvh .tldet ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
 .nvh .tldet li:before{content:"→ ";color:var(--teal2)}
 .nvh .quiz{margin-top:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
-.nvh .q h4{font-size:15px;font-weight:600;margin:4px 0 12px}
+.nvh .q h3{font-size:15px;font-weight:600;margin:4px 0 12px}
 .nvh .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .nvh .opt{border:1px solid var(--line2);border-radius:10px;padding:9px 14px;font-size:14px;color:var(--muted);transition:all .15s}
 .nvh .opt:hover{border-color:var(--teal);color:var(--text)}
 .nvh .opt.on{background:rgba(20,184,166,.14);border-color:var(--teal2);color:var(--teal3)}
-.nvh .rec h4{font-size:13px;color:var(--muted);font-weight:500}
+.nvh .rec .rh{font-size:13px;color:var(--muted);font-weight:500}
 .nvh .rec ol{list-style:none;margin-top:14px;display:grid;gap:10px;counter-reset:r}
 .nvh .rec li{counter-increment:r;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;animation:nvh-rowin .35s ease both}
 .nvh .rec li:before{content:counter(r);font-family:var(--font-mono);font-size:12px;width:24px;height:24px;border-radius:6px;background:var(--teal2);color:#04201D;display:grid;place-items:center;flex-shrink:0}
@@ -186,3 +186,11 @@
 .nvh .bigno{font-size:46px}
 .nvh section{padding:72px 0}
 .nvh .cta{padding:48px 22px}}
+/* Reserve space for the parts the script fills in, so the page does not jump while loading (CLS). */
+.nvh .grid{min-height:620px}.nvh #tabs{min-height:43px}.nvh .explorer{min-height:465px}.nvh #tl{min-height:105px}.nvh #tldet{min-height:186px}.nvh .quiz{min-height:450px}.nvh #faqs{min-height:360px}
+@media (max-width:760px){.nvh .grid{min-height:0}.nvh #side{min-height:67px}.nvh .main{min-height:640px}.nvh #right{min-height:330px}.nvh #tabs{min-height:140px}.nvh .explorer{min-height:1060px}.nvh #tl{min-height:236px}.nvh #tldet{min-height:310px}.nvh .quiz{min-height:1250px}.nvh #faqs{min-height:385px}}
+/* The rotating word keeps one width (longest word: procurement) so the headline never re-wraps. */
+.nvh .rot{min-width:11ch;white-space:nowrap;border-right:0;padding-right:0;animation:none}
+.nvh .rot::after{content:"";display:inline-block;width:3px;height:.82em;margin-left:6px;vertical-align:-.06em;background:var(--teal2);animation:nvh-caret 1s steps(1) infinite}
+@keyframes nvh-caret{50%{opacity:0}}
+@media (max-width:760px){.nvh .rot{display:block;min-width:0;text-align:center}}

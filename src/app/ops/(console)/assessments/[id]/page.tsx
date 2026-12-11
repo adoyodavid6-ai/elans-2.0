@@ -41,7 +41,7 @@ export default async function AssessmentReview({ params }: Props) {
           <Panel title="Review">
             <form action={reviewAssessment.bind(null, id)} className="space-y-3">
               <textarea name="notes" defaultValue={d.a.review_notes ?? ""} placeholder="Reviewer notes: do the hypotheses make sense? What to validate in the session?" className="h-32 w-full rounded-lg border border-line bg-surface p-3 text-sm" aria-label="Reviewer notes" />
-              <button className="w-full rounded-lg bg-brown py-2 text-sm font-semibold text-white">{d.a.state === "reviewed" ? "Update review" : "Mark reviewed"}</button>
+              <button className="w-full rounded-lg bg-brown py-2 text-sm font-semibold text-on-brand">{d.a.state === "reviewed" ? "Update review" : "Mark reviewed"}</button>
             </form>
           </Panel>
           <Panel title="What they told us">

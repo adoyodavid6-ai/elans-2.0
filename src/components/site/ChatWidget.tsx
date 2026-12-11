@@ -93,8 +93,8 @@ export function ChatWidget() {
   return (
     <div className="no-print">
       {!open && (
-        <button type="button" onClick={() => setOpen(true)} aria-label="Open chat with Elans" className="fixed bottom-[5.25rem] right-3 z-40 flex h-9 items-center gap-2 rounded-[3px] border border-espresso/20 bg-surface px-3 text-sm font-medium text-espresso shadow-[var(--shadow-lift)] hover:border-espresso/50 md:bottom-5 md:right-5">
-          <span aria-hidden className="h-2 w-2 rounded-full bg-success" /> <span className="md:hidden">Ask</span><span className="hidden md:inline">Questions? Ask here</span>
+        <button type="button" onClick={() => setOpen(true)} className="fixed bottom-[5.25rem] right-3 z-40 flex h-9 items-center gap-2 rounded-[3px] border border-espresso/20 bg-surface px-3 text-sm font-medium text-espresso shadow-[var(--shadow-lift)] hover:border-espresso/50 md:bottom-5 md:right-5">
+          <span aria-hidden className="h-2 w-2 rounded-full bg-success" /> <span className="md:hidden">Ask</span><span className="hidden md:inline">Questions? Ask here</span><span className="sr-only"> Elans a question</span>
         </button>
       )}
       {open && (
@@ -117,7 +117,7 @@ export function ChatWidget() {
             )}
             {state?.messages.map((m, i) => (
               <div key={i} className={cx("flex", m.author === "customer" ? "justify-end" : "justify-start")}>
-                <div className={cx("max-w-[85%] rounded-[4px] px-3.5 py-2.5 text-sm leading-relaxed", m.author === "customer" ? "bg-brown text-white" : m.author === "human" ? "bg-success-bg text-text ring-1 ring-success/20" : "bg-surface text-text ring-1 ring-line")}>
+                <div className={cx("max-w-[85%] rounded-[4px] px-3.5 py-2.5 text-sm leading-relaxed", m.author === "customer" ? "bg-brown text-on-brand" : m.author === "human" ? "bg-success-bg text-text ring-1 ring-success/20" : "bg-surface text-text ring-1 ring-line")}>
                   {m.author === "human" && <p className="mb-1 text-xs font-semibold text-success">Elans team</p>}
                   <p className="whitespace-pre-line">{renderInline(m.body)}</p>
                   {m.links && m.links.length > 0 && (
@@ -161,7 +161,7 @@ export function ChatWidget() {
               Your message
             </label>
             <input id="chat-input" ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} placeholder="Type your message…" className="h-11 flex-1 rounded-full border border-line bg-bg px-4 text-sm focus:border-brown focus:outline-none" autoComplete="off" />
-            <button type="submit" disabled={busy || !text.trim()} aria-label="Send" className="grid h-11 w-11 place-items-center rounded-full bg-brown text-white disabled:opacity-50">
+            <button type="submit" disabled={busy || !text.trim()} aria-label="Send" className="grid h-11 w-11 place-items-center rounded-full bg-brown text-on-brand disabled:opacity-50">
               <Icon name="send" size={18} />
             </button>
           </form>

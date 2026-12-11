@@ -106,7 +106,7 @@ export function Header({ menus }: { menus: MegaMenu[] }) {
           <Link href="/portal/login" className="hidden whitespace-nowrap px-2 py-2 text-[0.94rem] text-espresso hover:text-brown sm:block">
             Client login
           </Link>
-          <Link href="/sessions" className="hidden h-9 items-center whitespace-nowrap rounded-[3px] bg-brown px-3.5 text-sm font-medium text-white hover:bg-brown-hover md:inline-flex">
+          <Link href="/sessions" className="hidden h-9 items-center whitespace-nowrap rounded-[3px] bg-brown px-3.5 text-sm font-medium text-on-brand hover:bg-brown-hover md:inline-flex">
             Book a call
           </Link>
           <button type="button" className="grid h-10 w-10 place-items-center text-espresso lg:hidden" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile(!mobile)}>

@@ -63,3 +63,11 @@ option. **David may overturn any entry** — mark it `Overturned` with the new d
 **Decision:** Replace the wine/paper look (D-053) with a dark midnight-navy theme and teal accents across the whole product (public site, portal, console), and make the homepage interactive.
 **Why:** The owner chose this direction from three mockups and asked for maximum interactivity.
 **What changed:** Design tokens in `globals.css` (names kept, values remapped; brand fills carry dark ink `--on-brand` because white on teal fails contrast); Inter + JetBrains Mono replace Source Serif / IBM Plex; larger radii; logo and icons recoloured. The homepage (`components/site/home/NavyHome.tsx`) has a department-filtering portal demo with approve/edit/decline, auto-playing department workflows, a savings calculator, a clickable delivery timeline, a starting-point quiz and an FAQ. All demo figures are labelled sample data; calculator outputs are labelled estimates; the systems list states no partnerships are claimed.
+
+## D-055 · Launch polish: accessibility, speed, icons, quiz handoff (2026-12-11)
+- Brand and status fills (teal, success, danger) carry dark ink (`text-on-brand`); white on them failed contrast.
+- Homepage: slider labels linked, demo headings no longer skip levels, chat button named by its visible text. Lighthouse accessibility 90 → 100.
+- Homepage space for script-filled sections is reserved and the rotating headline word has a fixed width: layout shift 0.15 → 0, performance 87 → 92–94 (local, simulated mobile).
+- Icons, favicon and the link-share image regenerated in navy and teal.
+- The homepage quiz passes its ranked departments to the assessment (`/assessment?functions=…`), which preselects them.
+- The Solutions menu feature points to the free assessment instead of a single eTIMS product; unused homepage components removed.

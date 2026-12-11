@@ -39,8 +39,8 @@ export default async function Billing({ searchParams }: Props) {
       <div className="grid gap-6 xl:grid-cols-[1fr_22rem]">
         <Panel title="Invoices">
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <Link href={q({ status: null })} className={`rounded-full px-3 py-1.5 text-sm font-medium ${!status ? "bg-brown text-white" : "bg-surface-2"}`}>All</Link>
-            {STATUSES.map((s) => <Link key={s} href={q({ status: s })} className={`rounded-full px-3 py-1.5 text-sm font-medium capitalize ${status === s ? "bg-brown text-white" : "bg-surface-2"}`}>{s} <span className="opacity-70">{d.invoices.filter((i) => i.status === s).length}</span></Link>)}
+            <Link href={q({ status: null })} className={`rounded-full px-3 py-1.5 text-sm font-medium ${!status ? "bg-brown text-on-brand" : "bg-surface-2"}`}>All</Link>
+            {STATUSES.map((s) => <Link key={s} href={q({ status: s })} className={`rounded-full px-3 py-1.5 text-sm font-medium capitalize ${status === s ? "bg-brown text-on-brand" : "bg-surface-2"}`}>{s} <span className="opacity-70">{d.invoices.filter((i) => i.status === s).length}</span></Link>)}
             <form className="ml-auto flex items-center gap-2">
               {status && <input type="hidden" name="status" value={status} />}
               <label htmlFor="client-filter" className="sr-only">Client</label>

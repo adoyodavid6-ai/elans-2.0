@@ -24,7 +24,7 @@ export default async function PortalLogin({ searchParams }: Props) {
       <div className="mt-6 rounded-2xl border border-dashed border-copper/60 bg-copper/5 p-4 text-sm">
         <p className="font-semibold text-heading">Just looking?</p>
         <p className="mt-1 text-muted">Explore a demo workspace with illustrative data: an eTIMS proof automation, M-Pesa reconciliation and a WhatsApp agent.</p>
-        <Link href="/portal/demo" prefetch={false} className="mt-3 inline-flex h-10 items-center rounded-full bg-brown px-4 font-semibold text-white">Open the demo workspace</Link>
+        <Link href="/portal/demo" prefetch={false} className="mt-3 inline-flex h-10 items-center rounded-full bg-brown px-4 font-semibold text-on-brand">Open the demo workspace</Link>
       </div>
     </AuthCard>
   );

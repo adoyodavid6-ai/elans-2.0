@@ -82,7 +82,7 @@ export default async function AutomationPage({ params, searchParams }: Props) {
           <Panel title="Kill switch">
             <p className="text-sm text-muted">Stops this automation from taking any action immediately. Incoming work is still recorded so nothing is lost. Requires approver role.</p>
             <form action={setKillSwitch.bind(null, id, !inst.kill_switch)} className="mt-4">
-              <button disabled={!canApprove(c.role)} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 ${inst.kill_switch ? "bg-success" : "bg-danger"}`}>{inst.kill_switch ? "Turn kill switch off (resume)" : "Turn kill switch on (stop all actions)"}</button>
+              <button disabled={!canApprove(c.role)} className={`rounded-lg px-4 py-2 text-sm font-semibold text-on-brand disabled:opacity-50 ${inst.kill_switch ? "bg-success" : "bg-danger"}`}>{inst.kill_switch ? "Turn kill switch off (resume)" : "Turn kill switch on (stop all actions)"}</button>
             </form>
           </Panel>
           <Panel title="Autonomy per action type">
@@ -97,7 +97,7 @@ export default async function AutomationPage({ params, searchParams }: Props) {
                     <div className="mt-3 flex gap-2">
                       {(["approve", "auto"] as const).map((opt) => (
                         <form key={opt} action={setAutonomy.bind(null, id, a.key, opt)}>
-                          <button disabled={!(canAdmin(c.role) || c.isDemo)} aria-pressed={v === opt} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ring-1 ${v === opt ? "bg-brown text-white ring-brown" : "bg-surface ring-line"}`}>{opt === "approve" ? "Ask me first" : "Do it automatically"}</button>
+                          <button disabled={!(canAdmin(c.role) || c.isDemo)} aria-pressed={v === opt} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ring-1 ${v === opt ? "bg-brown text-on-brand ring-brown" : "bg-surface ring-line"}`}>{opt === "approve" ? "Ask me first" : "Do it automatically"}</button>
                         </form>
                       ))}
                     </div>

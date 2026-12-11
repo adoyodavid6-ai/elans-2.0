@@ -29,8 +29,8 @@ export default async function Partners({ searchParams }: Props) {
     <>
       <PageTitle title="Partners" description="Referral and white-label applications from the Partners page. Review each one, record notes, and create a partner workspace for approved white-label partners." />
       <div className="mb-4 flex flex-wrap gap-2">
-        <Link href="/ops/partners" className={`rounded-full px-3 py-1.5 text-sm font-medium ${!status ? "bg-brown text-white" : "bg-surface-2"}`}>All <span className="opacity-70">{rows.length}</span></Link>
-        {STATUSES.map((s) => <Link key={s.key} href={`/ops/partners?status=${s.key}`} className={`rounded-full px-3 py-1.5 text-sm font-medium ${status === s.key ? "bg-brown text-white" : "bg-surface-2"}`}>{s.label} <span className="opacity-70">{rows.filter((r) => r.status === s.key).length}</span></Link>)}
+        <Link href="/ops/partners" className={`rounded-full px-3 py-1.5 text-sm font-medium ${!status ? "bg-brown text-on-brand" : "bg-surface-2"}`}>All <span className="opacity-70">{rows.length}</span></Link>
+        {STATUSES.map((s) => <Link key={s.key} href={`/ops/partners?status=${s.key}`} className={`rounded-full px-3 py-1.5 text-sm font-medium ${status === s.key ? "bg-brown text-on-brand" : "bg-surface-2"}`}>{s.label} <span className="opacity-70">{rows.filter((r) => r.status === s.key).length}</span></Link>)}
       </div>
       {shown.length === 0 ? <Panel><EmptyState icon="globe" title={rows.length ? "No partners with this status" : "No partner applications yet"}>Applications from the website&apos;s Partners page appear here.</EmptyState></Panel> : (
         <div className="grid gap-4 lg:grid-cols-2">

@@ -13,10 +13,10 @@ export function PrintBar({ filename, back, auto = false }: { filename: string; b
   }, [filename, auto]);
   return (
     <div className="no-print mx-auto mb-4 flex max-w-[210mm] flex-wrap items-center justify-between gap-2 px-4 print:hidden">
-      {back ? <a href={back} className="text-sm font-semibold text-[#6A012A] hover:underline">← Back</a> : <span />}
+      {back ? <a href={back} className="text-sm font-semibold text-copper-ink hover:underline">← Back</a> : <span />}
       <div className="flex items-center gap-3">
         <span className="hidden text-xs text-[#5c5c5c] sm:inline">Choose &quot;Save as PDF&quot; in the print dialog to download.</span>
-        <button type="button" onClick={() => window.print()} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#6A012A] px-5 text-sm font-semibold text-white hover:bg-[#540122]"><Icon name="download" size={16} /> Print / download PDF</button>
+        <button type="button" onClick={() => window.print()} className="inline-flex h-10 items-center gap-2 rounded-full bg-brown px-5 text-sm font-semibold text-on-brand hover:bg-brown-hover"><Icon name="download" size={16} /> Print / download PDF</button>
       </div>
     </div>
   );

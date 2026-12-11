@@ -90,7 +90,7 @@ export function BookingFlow({ types, initialType, mpesaMode, cardEnabled = false
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
                 {type.slots.filter((s) => fmtDay(s) === activeDay).map((s) => (
-                  <label key={s} className={cx("cursor-pointer rounded-xl border px-2 py-2.5 text-center text-sm font-semibold", slot === s ? "border-brown bg-brown text-white" : "border-line hover:border-sand-strong")}>
+                  <label key={s} className={cx("cursor-pointer rounded-xl border px-2 py-2.5 text-center text-sm font-semibold", slot === s ? "border-brown bg-brown text-on-brand" : "border-line hover:border-sand-strong")}>
                     <input type="radio" name="slot" value={s} className="sr-only" checked={slot === s} onChange={() => setSlot(s)} />
                     {fmtTime(s)}
                   </label>
@@ -135,7 +135,7 @@ export function BookingFlow({ types, initialType, mpesaMode, cardEnabled = false
         </div>
         <Turnstile />
         {err && <p role="alert" className="rounded-xl bg-danger-bg p-3 text-sm text-danger">{err.message}</p>}
-        <button disabled={pending} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brown px-6 font-semibold text-white disabled:opacity-60 sm:w-auto">
+        <button disabled={pending} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brown px-6 font-semibold text-on-brand disabled:opacity-60 sm:w-auto">
           {pending ? "Booking…" : type.free ? "Confirm booking" : f.payWith === "mpesa" ? `Book and pay ${type.price}` : f.payWith === "card" ? `Book and pay ${type.price} by card` : "Book and request invoice"}
           {!pending && <Icon name="arrow-right" size={18} />}
         </button>

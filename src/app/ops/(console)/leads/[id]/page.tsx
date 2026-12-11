@@ -62,7 +62,7 @@ export default async function LeadDetail({ params }: Props) {
             <form action={addLeadNote.bind(null, id)} className="mb-4 flex gap-2">
               <label htmlFor="note" className="sr-only">Add a note</label>
               <input id="note" name="body" placeholder="Add a note (call outcome, next step…)" className="h-10 flex-1 rounded-lg border border-line bg-surface px-3 text-sm" />
-              <button className="rounded-lg bg-brown px-4 text-sm font-semibold text-white">Add</button>
+              <button className="rounded-lg bg-brown px-4 text-sm font-semibold text-on-brand">Add</button>
             </form>
             <ul className="space-y-3">
               {d.notes.map((n, i) => (
@@ -95,7 +95,7 @@ export default async function LeadDetail({ params }: Props) {
                 <select id="lead-owner" name="owner" defaultValue={lead.owner_id ?? ""} className="h-10 w-full rounded-lg border border-line bg-surface px-2"><option value="">Unassigned</option>{d.staff.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
               </div>
               <label className="block"><span className="mb-1 block text-muted">Lost reason (if lost)</span><input name="lostReason" defaultValue={lead.lost_reason ?? ""} className="h-10 w-full rounded-lg border border-line bg-surface px-2" /></label>
-              <button className="w-full rounded-lg bg-brown py-2 font-semibold text-white">Save</button>
+              <button className="w-full rounded-lg bg-brown py-2 font-semibold text-on-brand">Save</button>
             </form>
           </Panel>
           <Panel title="Documents">

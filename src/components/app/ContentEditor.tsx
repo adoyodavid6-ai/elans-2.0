@@ -39,7 +39,7 @@ export function ContentEditor({ type, slug, data, publishState, canEdit, canPubl
         <p className="mt-1 text-xs text-muted">Fields above override the JSON. Flow steps use kinds: input, manual, wait, ai, rule, approval, action, outcome, risk. Statistics must come from a verified source.</p>
       </div>
       {state && <p role="status" className={`rounded-lg p-3 text-sm ${state.ok ? "bg-success-bg text-success" : "bg-danger-bg text-danger"}`}>{state.message}</p>}
-      {canEdit ? <button disabled={pending || Boolean(jsonError)} className="rounded-lg bg-brown px-5 py-2 text-sm font-semibold text-white disabled:opacity-50">{pending ? "Saving…" : canPublish ? "Save" : "Save draft"}</button> : <p className="text-sm text-muted">Your role can view but not edit content.</p>}
+      {canEdit ? <button disabled={pending || Boolean(jsonError)} className="rounded-lg bg-brown px-5 py-2 text-sm font-semibold text-on-brand disabled:opacity-50">{pending ? "Saving…" : canPublish ? "Save" : "Save draft"}</button> : <p className="text-sm text-muted">Your role can view but not edit content.</p>}
     </form>
   );
 }

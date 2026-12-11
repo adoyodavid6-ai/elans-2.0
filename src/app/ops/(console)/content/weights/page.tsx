@@ -25,7 +25,7 @@ export default async function WeightsPage() {
             ))}
             <input name="note" placeholder="Why are you changing the weights?" disabled={!admin} aria-label="Change note" className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm" />
             <p className="text-xs text-muted">Weights are normalised to 100, so they need not sum to exactly 100.</p>
-            {admin && <button className="rounded-lg bg-brown px-5 py-2 text-sm font-semibold text-white">Save as new active version</button>}
+            {admin && <button className="rounded-lg bg-brown px-5 py-2 text-sm font-semibold text-on-brand">Save as new active version</button>}
           </form>
         </Panel>
         <Panel title="Versions">

@@ -152,7 +152,7 @@ export function RoiCalculatorView({ slug, initial }: { slug: string; initial: Re
           {!save.open ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm">Want a copy, or a consultant to sanity-check your assumptions?</p>
-              <button type="button" onClick={() => setSave((s) => ({ ...s, open: true }))} className="inline-flex h-10 items-center gap-2 rounded-full bg-brown px-4 text-sm font-semibold text-white">
+              <button type="button" onClick={() => setSave((s) => ({ ...s, open: true }))} className="inline-flex h-10 items-center gap-2 rounded-full bg-brown px-4 text-sm font-semibold text-on-brand">
                 Email me this estimate
               </button>
             </div>
@@ -192,7 +192,7 @@ export function RoiCalculatorView({ slug, initial }: { slug: string; initial: Re
                 <span>Send me occasional insights (optional).</span>
               </label>
               {save.msg && <p role="alert" className="text-sm text-danger sm:col-span-2">{save.msg}</p>}
-              <button disabled={pending} className="inline-flex h-11 items-center justify-center rounded-full bg-brown px-5 text-sm font-semibold text-white disabled:opacity-60 sm:col-span-2">
+              <button disabled={pending} className="inline-flex h-11 items-center justify-center rounded-full bg-brown px-5 text-sm font-semibold text-on-brand disabled:opacity-60 sm:col-span-2">
                 {pending ? "Saving…" : "Send my estimate"}
               </button>
             </form>

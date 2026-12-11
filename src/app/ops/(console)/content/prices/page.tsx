@@ -28,7 +28,7 @@ export default async function Prices() {
               </tbody>
             </table>
           </div>
-          {admin ? <button className="mt-4 rounded-lg bg-brown px-5 py-2 text-sm font-semibold text-white">Save prices</button> : <p className="mt-4 text-sm text-muted">Prices are set by the Super Admin.</p>}
+          {admin ? <button className="mt-4 rounded-lg bg-brown px-5 py-2 text-sm font-semibold text-on-brand">Save prices</button> : <p className="mt-4 text-sm text-muted">Prices are set by the Super Admin.</p>}
         </form>
       </Panel>
     </>

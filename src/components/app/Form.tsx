@@ -34,10 +34,10 @@ export function Textarea(props: ComponentProps<"textarea">) {
 }
 
 const TONES = {
-  primary: "bg-brown text-white hover:bg-brown-hover",
+  primary: "bg-brown text-on-brand hover:bg-brown-hover",
   secondary: "bg-surface text-heading ring-1 ring-line hover:bg-surface-2",
-  success: "bg-success text-white hover:opacity-90",
-  danger: "bg-danger text-white hover:opacity-90",
+  success: "bg-success text-on-brand hover:opacity-90",
+  danger: "bg-danger text-on-brand hover:opacity-90",
 };
 
 export function SubmitButton({ children, pendingText = "Saving…", tone = "primary", className = "", ...rest }: { children: ReactNode; pendingText?: string; tone?: keyof typeof TONES } & ComponentProps<"button">) {

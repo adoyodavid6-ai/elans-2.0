@@ -48,12 +48,12 @@ export function Lead({ children, className }: { children: ReactNode; className?:
 
 type Variant = "primary" | "secondary" | "ghost" | "light" | "outline-light" | "danger";
 const variants: Record<Variant, string> = {
-  primary: "bg-brown text-white hover:bg-brown-hover",
+  primary: "bg-brown text-on-brand hover:bg-brown-hover",
   secondary: "bg-surface text-espresso ring-1 ring-inset ring-espresso/25 hover:ring-espresso/60",
   ghost: "text-espresso underline decoration-espresso/30 underline-offset-4 hover:decoration-espresso",
   light: "bg-bg text-espresso hover:bg-surface",
   "outline-light": "text-ivory ring-1 ring-inset ring-ivory/40 hover:bg-surface/10",
-  danger: "bg-danger text-white hover:opacity-90",
+  danger: "bg-danger text-on-brand hover:opacity-90",
 };
 const sizes = { sm: "h-9 px-3 text-sm", md: "h-10 px-4 text-[0.95rem]", lg: "h-12 px-5 text-base" };
 

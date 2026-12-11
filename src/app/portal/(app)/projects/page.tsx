@@ -26,7 +26,7 @@ export default async function Projects() {
               <p className="text-sm text-muted">Accountable engineer: {p.accountable_engineer ?? "to be assigned"} · {p.start_date ?? "—"} to {p.target_date ?? "—"}</p>
               <ol className="mt-4 grid gap-2 sm:grid-cols-5" aria-label="Project stage">
                 {STAGES.map((s, i) => (
-                  <li key={s} className={`rounded-xl p-3 text-xs ${i < idx ? "bg-success-bg text-success" : i === idx ? "bg-brown text-white" : "bg-surface-2 text-muted"}`} aria-current={i === idx ? "step" : undefined}>
+                  <li key={s} className={`rounded-xl p-3 text-xs ${i < idx ? "bg-success-bg text-success" : i === idx ? "bg-brown text-on-brand" : "bg-surface-2 text-muted"}`} aria-current={i === idx ? "step" : undefined}>
                     <p className="font-semibold capitalize">{i + 1}. {s}</p><p className="mt-0.5 opacity-90">{STAGE_HELP[s]}</p>
                   </li>
                 ))}
@@ -39,11 +39,11 @@ export default async function Projects() {
                     <li key={t.id} className="flex items-center justify-between gap-3 py-2 text-sm">
                       {t.owner === "client" ? (
                         <form action={toggleTask.bind(null, t.id)} className="flex items-center gap-2">
-                          <button aria-label={t.status === "done" ? `Mark "${t.title}" not done` : `Mark "${t.title}" done`} className={`grid h-5 w-5 place-items-center rounded border ${t.status === "done" ? "border-success bg-success text-white" : "border-line"}`}>{t.status === "done" ? "✓" : ""}</button>
+                          <button aria-label={t.status === "done" ? `Mark "${t.title}" not done` : `Mark "${t.title}" done`} className={`grid h-5 w-5 place-items-center rounded border ${t.status === "done" ? "border-success bg-success text-on-brand" : "border-line"}`}>{t.status === "done" ? "✓" : ""}</button>
                           <span className={t.status === "done" ? "text-muted line-through" : ""}>{t.title}</span>
                         </form>
                       ) : (
-                        <span className="flex items-center gap-2"><span className={`grid h-5 w-5 place-items-center rounded border ${t.status === "done" ? "border-success bg-success text-white" : "border-line bg-surface-2"}`}>{t.status === "done" ? "✓" : ""}</span><span className={t.status === "done" ? "text-muted line-through" : ""}>{t.title}</span></span>
+                        <span className="flex items-center gap-2"><span className={`grid h-5 w-5 place-items-center rounded border ${t.status === "done" ? "border-success bg-success text-on-brand" : "border-line bg-surface-2"}`}>{t.status === "done" ? "✓" : ""}</span><span className={t.status === "done" ? "text-muted line-through" : ""}>{t.title}</span></span>
                       )}
                       <span className="flex shrink-0 gap-1"><Badge tone={t.owner === "client" ? "warn" : "info"}>{t.owner === "client" ? "you" : "Elans"}</Badge>{t.due_date && <Badge>{t.due_date}</Badge>}</span>
                     </li>

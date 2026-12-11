@@ -77,8 +77,8 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
         description={`Strategy Sessions and Discovery Calls booked from the website. Times in EAT. Clients and the team get a reminder ${REMINDER_MINUTES} minutes before each confirmed session.`}
         actions={
           <div className="inline-flex rounded-lg ring-1 ring-line" role="group" aria-label="View">
-            <Link href={qs({ view: "calendar" })} aria-current={view === "calendar" ? "page" : undefined} className={`inline-flex h-10 items-center gap-1.5 rounded-l-lg px-3 text-sm font-semibold ${view === "calendar" ? "bg-brown text-white" : "hover:bg-surface-2"}`}><Icon name="calendar" size={16} /> Calendar</Link>
-            <Link href="/ops/bookings?view=list" aria-current={view === "list" ? "page" : undefined} className={`inline-flex h-10 items-center gap-1.5 rounded-r-lg px-3 text-sm font-semibold ${view === "list" ? "bg-brown text-white" : "hover:bg-surface-2"}`}><Icon name="layers" size={16} /> List</Link>
+            <Link href={qs({ view: "calendar" })} aria-current={view === "calendar" ? "page" : undefined} className={`inline-flex h-10 items-center gap-1.5 rounded-l-lg px-3 text-sm font-semibold ${view === "calendar" ? "bg-brown text-on-brand" : "hover:bg-surface-2"}`}><Icon name="calendar" size={16} /> Calendar</Link>
+            <Link href="/ops/bookings?view=list" aria-current={view === "list" ? "page" : undefined} className={`inline-flex h-10 items-center gap-1.5 rounded-r-lg px-3 text-sm font-semibold ${view === "list" ? "bg-brown text-on-brand" : "hover:bg-surface-2"}`}><Icon name="layers" size={16} /> List</Link>
           </div>
         }
       />
@@ -134,7 +134,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
                   return (
                     <Link key={k} href={qs({ d: k })} aria-current={isSel ? "date" : undefined} aria-label={`${longDay(k)}: ${list.length ? `${list.length} session${list.length > 1 ? "s" : ""}` : "no sessions"}`}
                       className={`flex min-h-24 flex-col rounded-lg border p-1.5 text-left transition hover:border-copper/50 ${isSel ? "border-brown bg-wine-50" : "border-line bg-surface"} ${k < cal.today ? "opacity-75" : ""}`}>
-                      <span className={`mb-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${isToday ? "bg-brown text-white" : "text-heading"}`}>{d}</span>
+                      <span className={`mb-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${isToday ? "bg-brown text-on-brand" : "text-heading"}`}>{d}</span>
                       {list.slice(0, 3).map((r) => (
                         <span key={r.id} className={`mb-0.5 flex items-center gap-1 truncate rounded px-1 text-[11px] leading-5 ${live(r.status) ? "bg-surface-2 text-ink" : "text-muted line-through decoration-muted/50"}`}>
                           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${dot[r.status] ?? "bg-muted"}`} aria-hidden="true" />

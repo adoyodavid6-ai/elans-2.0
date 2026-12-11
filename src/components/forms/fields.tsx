@@ -57,7 +57,7 @@ export function Checkbox({ name, label, error, required, ...rest }: { name: stri
 export function SubmitButton({ children, pendingText = "Sending…", className }: { children: ReactNode; pendingText?: string; className?: string }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className={cx("inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brown px-6 font-semibold text-white hover:bg-brown-hover disabled:opacity-60", className)}>
+    <button type="submit" disabled={pending} className={cx("inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brown px-6 font-semibold text-on-brand hover:bg-brown-hover disabled:opacity-60", className)}>
       {pending ? pendingText : children}
       {!pending && <Icon name="arrow-right" size={18} />}
     </button>

@@ -34,12 +34,12 @@ export default async function Documents({ searchParams }: Props) {
       <PageTitle title="Quotations, contracts & receipts" description="Create documents from your templates whenever you need them: start blank or from an existing quote, contract or paid invoice. Issued documents get the next number and a private link the client can view, download and accept." actions={canEdit ? (
         <span className="flex flex-wrap gap-2">
           <Link href="/ops/documents/templates" className="inline-flex h-10 items-center gap-2 rounded-lg bg-surface px-3 text-sm font-semibold ring-1 ring-line hover:bg-surface-2"><Icon name="layers" size={16} /> Templates</Link>
-          {DOC_KINDS.map((k) => <Link key={k.key} href={`/ops/documents/new?kind=${k.key}`} className="inline-flex h-10 items-center gap-2 rounded-lg bg-brown px-3 text-sm font-semibold text-white hover:bg-brown-hover"><Icon name="plus" size={16} /> {k.label}</Link>)}
+          {DOC_KINDS.map((k) => <Link key={k.key} href={`/ops/documents/new?kind=${k.key}`} className="inline-flex h-10 items-center gap-2 rounded-lg bg-brown px-3 text-sm font-semibold text-on-brand hover:bg-brown-hover"><Icon name="plus" size={16} /> {k.label}</Link>)}
         </span>
       ) : undefined} />
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <Link href={qs({ kind: null })} className={`rounded-full px-3 py-1.5 text-sm font-medium ${!kind ? "bg-brown text-white" : "bg-surface-2"}`}>All</Link>
-        {DOC_KINDS.map((k) => <Link key={k.key} href={qs({ kind: k.key })} className={`rounded-full px-3 py-1.5 text-sm font-medium ${kind === k.key ? "bg-brown text-white" : "bg-surface-2"}`}>{k.plural} <span className="opacity-70">{d.counts.find((c) => c.kind === k.key)?.n ?? 0}</span></Link>)}
+        <Link href={qs({ kind: null })} className={`rounded-full px-3 py-1.5 text-sm font-medium ${!kind ? "bg-brown text-on-brand" : "bg-surface-2"}`}>All</Link>
+        {DOC_KINDS.map((k) => <Link key={k.key} href={qs({ kind: k.key })} className={`rounded-full px-3 py-1.5 text-sm font-medium ${kind === k.key ? "bg-brown text-on-brand" : "bg-surface-2"}`}>{k.plural} <span className="opacity-70">{d.counts.find((c) => c.kind === k.key)?.n ?? 0}</span></Link>)}
         <span className="mx-1 h-5 w-px bg-line" />
         {["draft", "issued", "accepted", "void"].map((s) => <Link key={s} href={qs({ status: status === s ? null : s })} className={`rounded-full px-3 py-1.5 text-sm capitalize ${status === s ? "bg-teal-700 text-white" : "bg-surface-2"}`}>{s}</Link>)}
         <form className="ml-auto">

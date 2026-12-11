@@ -22,7 +22,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           else acc[acc.length - 1] = { title: `${acc[acc.length - 1].title} · ${g.title}`, links: [...acc[acc.length - 1].links, ...g.links] };
           return acc;
         }, []),
-      feature: { title: "Start with the proof solution", body: "eTIMS Compliance & Reconciliation: every purchase invoice checked before you claim it.", href: "/solutions/tax-compliance/etims-compliance-reconciliation", cta: "See how it works" },
+      feature: { title: "Not sure where to start?", body: "The free assessment scores every department and ranks where automation pays back first.", href: "/assessment", cta: "Take the free assessment" },
     },
     {
       key: "industries",

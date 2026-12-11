@@ -121,7 +121,7 @@ export function DocumentComposer({ id, kind, templates, initial }: {
 
         <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface/95 p-3 backdrop-blur">
           <button type="submit" disabled={pending} className="h-10 rounded-lg px-4 text-sm font-semibold ring-1 ring-line hover:bg-surface-2 disabled:opacity-50">{pending ? "Saving…" : "Save draft"}</button>
-          <button type="button" disabled={pending} onClick={() => { if (confirm("Issue this document? It gets the next number and can no longer be edited.")) save(true); }} className="h-10 rounded-lg bg-brown px-4 text-sm font-semibold text-white disabled:opacity-50">Save &amp; issue</button>
+          <button type="button" disabled={pending} onClick={() => { if (confirm("Issue this document? It gets the next number and can no longer be edited.")) save(true); }} className="h-10 rounded-lg bg-brown px-4 text-sm font-semibold text-on-brand disabled:opacity-50">Save &amp; issue</button>
           {msg && <p role="status" className={`text-sm ${msg.ok ? "text-success" : "text-danger"}`}>{msg.message}</p>}
         </div>
       </form>
