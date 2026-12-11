@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { Fragment, useMemo, useState, useTransition } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/components/ui/primitives";
 
@@ -28,7 +28,7 @@ interface Opt {
 }
 
 const STATUS_LABEL: Record<string, string> = { live: "Live", pilot: "Pilot", planned: "Planned", custom: "Custom assessment" };
-const STATUS_CLS: Record<string, string> = { live: "bg-success-bg text-success", pilot: "bg-info-bg text-info", planned: "bg-surface-2 text-muted", custom: "bg-warning-bg text-warning" };
+const STATUS_CLS: Record<string, string> = { live: "text-success", pilot: "text-info", planned: "text-muted", custom: "text-warning" };
 
 type BrowserProps = { items: CatalogueItem[]; categories: Opt[]; industries: Opt[]; divisions: Opt[] };
 
@@ -87,10 +87,10 @@ function CatalogueView({ items, categories, industries, divisions, sp }: Browser
 
   const select = (key: keyof typeof f, label: string, opts: Opt[]) => (
     <div>
-      <label htmlFor={`f-${key}`} className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted">
+      <label htmlFor={`f-${key}`} className="mb-1 block text-xs font-medium text-muted">
         {label}
       </label>
-      <select id={`f-${key}`} value={f[key]} onChange={(e) => set(key, e.target.value)} className="h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+      <select id={`f-${key}`} value={f[key]} onChange={(e) => set(key, e.target.value)} className="h-10 w-full rounded-[3px] border border-espresso/25 bg-surface px-2.5 text-sm">
         <option value="">All</option>
         {opts.map((o) => (
           <option key={o.value} value={o.value}>
@@ -103,7 +103,7 @@ function CatalogueView({ items, categories, industries, divisions, sp }: Browser
 
   return (
     <div>
-      <div id="search" className="rounded-3xl border border-teal-100 bg-teal-50 p-4 sm:p-6">
+      <div id="search" className="border-y border-line py-5">
         <label htmlFor="catalogue-q" className="sr-only">
           Search solutions
         </label>
@@ -116,7 +116,7 @@ function CatalogueView({ items, categories, industries, divisions, sp }: Browser
             onChange={(e) => setQ(e.target.value)}
             onBlur={() => set("q", q)}
             placeholder="Search by task or problem, e.g. 'fee arrears', 'eTIMS', 'missed calls'"
-            className="h-13 w-full rounded-2xl border border-line bg-white pl-12 pr-4 text-[0.98rem] shadow-sm"
+            className="h-12 w-full rounded-[3px] border border-espresso/30 bg-surface pl-12 pr-4 text-[0.98rem]"
           />
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
@@ -157,35 +157,54 @@ function CatalogueView({ items, categories, industries, divisions, sp }: Browser
       </div>
 
       {results.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-line p-10 text-center">
+        <div className="mt-6 border-y border-line py-10 text-center">
           <p className="font-semibold text-heading">No catalogue solution matches.</p>
           <p className="mt-1 text-sm text-muted">Many processes need a custom design. Tell us about yours.</p>
-          <Link href="/assessment" className="mt-4 inline-flex h-10 items-center rounded-full bg-brown px-4 text-sm font-semibold text-white">
+          <Link href="/assessment" className="mt-4 inline-flex h-10 items-center rounded-[3px] bg-brown px-4 text-sm font-medium text-white">
             Take the assessment
           </Link>
         </div>
       ) : (
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((i) => (
-            <li key={i.slug}>
-              <article className="relative flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="text-xs font-semibold uppercase tracking-wide text-copper-ink">{i.categoryName}</span>
-                  <span className={cx("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold", STATUS_CLS[i.status])}>{STATUS_LABEL[i.status]}</span>
-                </div>
-                <h3 className="mt-2.5 text-[1.05rem] font-semibold leading-snug text-heading">
-                  <Link href={i.href} className="after:absolute after:inset-0 hover:underline">
-                    {i.name}
-                  </Link>
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{i.summary}</p>
-                <div className="rule-blend-soft mt-4 border-t pt-3 text-xs text-muted">
-                  {i.timeline} · <span className="capitalize">{i.complexity}</span> complexity · {i.priceLabel}
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
+        <table className="mt-4 w-full border-collapse text-left text-sm">
+          <caption className="sr-only">Matching solutions</caption>
+          <thead className="hidden md:table-header-group">
+            <tr className="border-b-2 border-espresso text-xs text-muted">
+              <th scope="col" className="py-2 pr-4 font-normal">Solution</th>
+              <th scope="col" className="w-28 px-3 py-2 font-normal">Status</th>
+              <th scope="col" className="w-36 px-3 py-2 font-normal">Timeline</th>
+              <th scope="col" className="w-40 py-2 pl-3 text-right font-normal">Setup from</th>
+            </tr>
+          </thead>
+          <tbody>
+            {results.map((i, n) => {
+              const group = n === 0 || results[n - 1].categoryName !== i.categoryName;
+              return (
+                <Fragment key={i.slug}>
+                  {group && (
+                    <tr>
+                      <th colSpan={4} scope="colgroup" className="pb-2 pt-8 text-left font-display text-lg font-normal text-heading">
+                        {i.categoryName}
+                      </th>
+                    </tr>
+                  )}
+                  <tr className="group relative block border-t border-line py-3 md:table-row md:py-0">
+                    <td className="block py-1 pr-4 md:table-cell md:py-3.5">
+                      <Link href={i.href} className="font-medium text-heading underline-offset-4 after:absolute after:inset-0 group-hover:text-wine-700 group-hover:underline">
+                        {i.name}
+                      </Link>
+                      <span className="mt-0.5 block max-w-[52rem] text-muted">{i.summary}</span>
+                    </td>
+                    <td className="inline-block py-1 pr-3 md:table-cell md:px-3 md:py-3.5">
+                      <span className={cx("text-xs font-medium", STATUS_CLS[i.status])}>{STATUS_LABEL[i.status]}</span>
+                    </td>
+                    <td className="inline-block py-1 pr-3 text-muted md:table-cell md:px-3 md:py-3.5">{i.timeline}</td>
+                    <td className="inline-block py-1 font-mono text-xs text-heading md:table-cell md:py-3.5 md:pl-3 md:text-right">{i.priceLabel.replace(/^from /i, "")}</td>
+                  </tr>
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
       )}
     </div>
   );

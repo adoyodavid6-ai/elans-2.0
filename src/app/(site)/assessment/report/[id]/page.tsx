@@ -20,9 +20,9 @@ function Kind({ k, ai = true }: { k: "told" | "estimate" | "hypothesis"; ai?: bo
   const m = {
     told: ["You told us", "bg-brown text-white"],
     estimate: ["Calculated estimate", "bg-copper text-espresso"],
-    hypothesis: [ai ? "AI-generated hypothesis · to be validated" : "Hypothesis · to be validated", "border border-dashed border-espresso/40 bg-white text-espresso"],
+    hypothesis: [ai ? "AI-generated hypothesis · to be validated" : "Hypothesis · to be validated", "border border-dashed border-espresso/40 bg-surface text-espresso"],
   }[k];
-  return <span className={cx("inline-flex items-center rounded-md px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wide", m[1])}>{m[0]}</span>;
+  return <span className={cx("inline-flex items-center rounded-md px-2 py-0.5 text-[0.7rem] font-medium", m[1])}>{m[0]}</span>;
 }
 
 export default async function ReportPage({ params }: Props) {
@@ -37,7 +37,7 @@ export default async function ReportPage({ params }: Props) {
   const isAi = r.generator !== "rules";
 
   return (
-    <div className="bg-ivory">
+    <div className="bg-bg">
       <Section className="pt-8 sm:pt-12">
         <Container className="max-w-5xl">
           <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -45,14 +45,14 @@ export default async function ReportPage({ params }: Props) {
             <PrintButton />
           </div>
 
-          <header className="rounded-[2rem] surface-brand p-6 text-sand sm:p-10">
+          <header className="rounded-[4px] surface-brand p-6 text-muted sm:p-10">
             <div className="flex items-center gap-3">
               <TreeMark size={36} onBrand />
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-copper">Elans · Preliminary AI Opportunity report</p>
+              <p className="text-sm font-medium text-copper">Elans · Preliminary AI Opportunity report</p>
             </div>
-            <h1 className="mt-5 font-display text-3xl font-bold text-ivory sm:text-5xl">{r.organisation}</h1>
-            <p className="mt-2 text-sand/80">{r.industryName} · prepared {new Date(r.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
-            <div className="mt-6 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+            <h1 className="mt-5 font-display text-3xl text-ivory sm:text-5xl">{r.organisation}</h1>
+            <p className="mt-2 text-muted/80">{r.industryName} · prepared {new Date(r.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+            <div className="mt-6 rounded-2xl bg-surface/5 p-4 ring-1 ring-white/10">
               <Kind k="hypothesis" ai={isAi} />
               <p className="mt-2 text-lg text-ivory">{r.summaryHypothesis}</p>
             </div>
@@ -64,7 +64,7 @@ export default async function ReportPage({ params }: Props) {
               ["estimate", "Arithmetic on your answers. The formula is shown. Not a guarantee."],
               ["hypothesis", isAi ? "Generated with AI from your answers. Ideas to validate, not findings." : "Ideas to validate, generated from your answers by rules. Not findings."],
             ].map(([k, d]) => (
-              <div key={k} className="rounded-2xl border border-line bg-white p-4">
+              <div key={k} className="rounded-2xl border border-line bg-surface p-4">
                 <Kind k={k as "told"} ai={isAi} />
                 <p className="mt-2 text-sm text-muted">{d}</p>
               </div>
@@ -85,17 +85,17 @@ export default async function ReportPage({ params }: Props) {
 
           <section className="mt-12" aria-labelledby="opps-h">
             <Eyebrow>Top automation opportunities</Eyebrow>
-            <h2 id="opps-h" className="mt-2 font-display text-3xl font-bold">Ranked by the Elans Opportunity Score</h2>
+            <h2 id="opps-h" className="mt-2 font-display text-3xl">Ranked by the Elans Opportunity Score</h2>
             <p className="mt-2 text-sm text-muted">Scored 0–100 across 11 weighted criteria (weights version {r.weightVersion ?? "default"}). Scores compare options for your business; they are not probabilities of success.</p>
             {r.opportunities.length === 0 ? (
               <Callout tone="info" className="mt-6">No catalogue solution matched strongly. That usually means a custom design. A Strategy Session is the best next step.</Callout>
             ) : (
               <ol className="mt-6 space-y-5">
                 {r.opportunities.map((o, i) => (
-                  <li key={o.slug} className="rounded-[var(--radius-card)] border border-line bg-white p-5 sm:p-7">
+                  <li key={o.slug} className="rounded-[var(--radius-card)] border border-line bg-surface p-5 sm:p-7">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="flex items-start gap-4">
-                        <span className="font-display text-3xl font-bold text-copper">{i + 1}</span>
+                        <span className="font-display text-3xl text-copper">{i + 1}</span>
                         <div>
                           <h3 className="text-xl font-semibold text-heading">
                             <Link href={o.href} className="hover:underline">{o.name}</Link>
@@ -108,7 +108,7 @@ export default async function ReportPage({ params }: Props) {
                       </div>
                       <div className="text-right">
                         <Kind k="estimate" />
-                        <p className="mt-1 font-display text-4xl font-bold text-heading">{o.score}<span className="text-lg text-muted">/100</span></p>
+                        <p className="mt-1 font-display text-4xl text-heading">{o.score}<span className="text-lg text-muted">/100</span></p>
                       </div>
                     </div>
                     {o.flag === "human_review" && (
@@ -118,7 +118,7 @@ export default async function ReportPage({ params }: Props) {
                     )}
                     <div className="mt-5 grid gap-5 md:grid-cols-2">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Why it scores this way</p>
+                        <p className="text-xs font-medium text-muted">Why it scores this way</p>
                         <p className="mt-1 text-sm">{o.rationale}</p>
                         <ul className="mt-3 space-y-1.5">
                           {o.topCriteria.map((c) => (
@@ -134,9 +134,9 @@ export default async function ReportPage({ params }: Props) {
                         <p className="mt-2 text-sm">{o.hypothesis}</p>
                       </div>
                     </div>
-                    <div className="rule-blend-soft mt-5 grid gap-5 border-t pt-5 text-sm md:grid-cols-3">
+                    <div className="mt-5 grid gap-5 border-t pt-5 text-sm md:grid-cols-3">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Likely integrations</p>
+                        <p className="text-xs font-medium text-muted">Likely integrations</p>
                         <ul className="mt-2 space-y-1">
                           {o.integrations.map((x) => (
                             <li key={x.name} className="flex items-center justify-between gap-2">{x.name} <IntegrationBadge status={x.status as "planned"} /></li>
@@ -144,11 +144,11 @@ export default async function ReportPage({ params }: Props) {
                         </ul>
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Risks</p>
+                        <p className="text-xs font-medium text-muted">Risks</p>
                         <ul className="mt-2 list-disc space-y-1 pl-4">{(o.risks.length ? o.risks : ["No specific risks flagged from your answers"]).map((x) => <li key={x}>{x}</li>)}</ul>
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Dependencies</p>
+                        <p className="text-xs font-medium text-muted">Dependencies</p>
                         <ul className="mt-2 list-disc space-y-1 pl-4">{o.dependencies.map((x) => <li key={x}>{x}</li>)}</ul>
                       </div>
                     </div>
@@ -162,10 +162,10 @@ export default async function ReportPage({ params }: Props) {
             )}
           </section>
 
-          <section className="mt-12 grid gap-6 lg:grid-cols-2" aria-label="Estimates and growth">
-            <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+          <section className="mt-12 grid gap-6 lg:grid-cols-2" aria-label="Estimates and digital transformation">
+            <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
               <Kind k="estimate" />
-              <h2 className="mt-2 font-display text-2xl font-bold">Indicative ROI inputs</h2>
+              <h2 className="mt-2 font-display text-2xl">Indicative ROI inputs</h2>
               <ul className="mt-4 space-y-4">
                 {r.estimates.map((e) => (
                   <li key={e.label}>
@@ -176,13 +176,13 @@ export default async function ReportPage({ params }: Props) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
-              <Eyebrow>Growth opportunities</Eyebrow>
-              {r.growth.length === 0 ? (
-                <p className="mt-3 text-sm text-muted">You did not select growth goals. Explore <Link href="/growth" className="underline">Elans Grow</Link> any time.</p>
+            <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
+              <Eyebrow>Digital transformation</Eyebrow>
+              {!(r.digital ?? []).length ? (
+                <p className="mt-3 text-sm text-muted">Nothing here points to digital transformation work before automation. If paper, spreadsheets or old systems are holding you back, see <Link href="/solutions/digital-transformation" className="underline">Digital transformation</Link>.</p>
               ) : (
                 <ul className="mt-3 space-y-4">
-                  {r.growth.map((g) => (
+                  {(r.digital ?? []).map((g) => (
                     <li key={g.slug}>
                       <Link href={g.href} className="font-semibold text-heading hover:underline">{g.name}</Link>
                       <div className="mt-1.5 rounded-xl border border-dashed border-espresso/30 p-3 text-sm">
@@ -199,11 +199,11 @@ export default async function ReportPage({ params }: Props) {
           <section className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.2fr]" aria-label="Recommendation and next steps">
             <div className="rounded-[var(--radius-card)] bg-teal-50 p-6">
               <Eyebrow>Recommended package</Eyebrow>
-              <p className="mt-2 font-display text-2xl font-bold">{r.package.name}</p>
+              <p className="mt-2 font-display text-2xl">{r.package.name}</p>
               <p className="mt-2 text-sm">{r.package.reason}</p>
               <div className="mt-3"><PackageFrom cat={cat} pkg={r.package.key as "launch"} /></div>
             </div>
-            <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+            <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
               <Eyebrow>Next steps</Eyebrow>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">{r.nextSteps.map((s) => <li key={s}>{s}</li>)}</ol>
               <div className="no-print mt-5 flex flex-wrap gap-3">
@@ -213,9 +213,9 @@ export default async function ReportPage({ params }: Props) {
             </div>
           </section>
 
-          <section className="mt-12 rounded-[var(--radius-card)] border border-line bg-white p-6" aria-labelledby="told-h">
+          <section className="mt-12 rounded-[var(--radius-card)] border border-line bg-surface p-6" aria-labelledby="told-h">
             <Kind k="told" />
-            <h2 id="told-h" className="mt-2 font-display text-2xl font-bold">What you told us</h2>
+            <h2 id="told-h" className="mt-2 font-display text-2xl">What you told us</h2>
             <dl className="mt-4 divide-y divide-line text-sm">
               {r.toldUs.map((t) => (
                 <div key={t.label} className="grid gap-1 py-2.5 sm:grid-cols-[12rem_1fr]">

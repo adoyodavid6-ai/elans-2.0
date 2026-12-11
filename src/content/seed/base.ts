@@ -1,4 +1,4 @@
-import type { Category, CategoryGroup, Division, GrowTier, Integration, Package, PricePoint } from "../types";
+import type { Category, CategoryGroup, Division, Integration, Package, PricePoint } from "../types";
 
 export const divisions: Division[] = [
   {
@@ -20,24 +20,6 @@ export const divisions: Division[] = [
     origin: "LassElans conversation agents + voice agents",
   },
   {
-    key: "grow",
-    name: "Elans Grow",
-    short: "Grow",
-    tagline: "Growth marketing on the MADA Growth Engine™",
-    description:
-      "Strategy, paid media, SEO and AI-search visibility (GEO), social, email and WhatsApp marketing and conversion work, run against agreed numbers.",
-    origin: "La Mada → LassElans growth agency",
-  },
-  {
-    key: "studio",
-    name: "Elans Studio",
-    short: "Studio",
-    tagline: "AI content production with human approval",
-    description:
-      "Copy, social posts, product images, short video and ad variants produced from your brand kit, reviewed by our team and approved by you before anything is published.",
-    origin: "LassElans AI Content Studio",
-  },
-  {
     key: "relate",
     name: "Elans Relate",
     short: "Relate",
@@ -50,9 +32,9 @@ export const divisions: Division[] = [
     key: "intelligence",
     name: "Elans Intelligence",
     short: "Intelligence",
-    tagline: "Market and management intelligence",
+    tagline: "Management reporting and business intelligence",
     description:
-      "Sector briefs, competitor and pricing watch, AI-visibility benchmarks and management dashboards. Every figure is sourced and dated.",
+      "Management dashboards, KPI packs delivered to WhatsApp or email, plain-language commentary and anomaly alerts. Every figure is traceable to its source system.",
     origin: "LassElans market intelligence reports",
   },
   {
@@ -81,7 +63,7 @@ export const categories: Category[] = [
   { slug: "tax-compliance", name: "Tax & statutory compliance", group: "money", division: "automate", summary: "eTIMS checks, pre-filing variance reports and a deadline guardian for KRA, NSSF, SHIF, Housing Levy and county licences.", intro: "Kenyan compliance is increasingly data-driven: KRA now compares what you declare with what the eTIMS and customs systems already know. These solutions find the gaps before KRA does. They support your tax adviser; they are not tax advice." },
   { slug: "collections-credit", name: "Collections & credit", group: "money", division: "automate", summary: "Respectful, consistent reminders across WhatsApp, SMS, email and voice, with promise-to-pay tracking and clean escalation.", intro: "Collections fail when they are inconsistent: some customers are chased daily, others forgotten. Automated reminders that follow a fair, documented ladder recover more and protect relationships. Every flow is built to conduct rules: no threats, no unlawful third-party contact." },
   { slug: "sales-crm", name: "Sales & CRM", group: "customers", division: "converse", summary: "Answer every lead in minutes, qualify it consistently and keep the pipeline honest.", intro: "Most lost deals are not lost on price; they are lost to slow replies and forgotten follow-ups. These solutions make the first response instant and the follow-up automatic, while your salespeople keep the conversations that need a human." },
-  { slug: "marketing-operations", name: "Marketing operations", group: "customers", division: "grow", summary: "Campaign reporting, lead routing, consent-aware broadcasts and review requests without manual exports.", intro: "Marketing teams lose hours every week assembling reports and moving leads between tools. These automations do the plumbing so the team can work on the message." },
+  { slug: "marketing-operations", name: "Marketing operations", group: "customers", division: "automate", summary: "Campaign reporting, lead routing, consent-aware broadcasts and review requests without manual exports.", intro: "Marketing teams lose hours every week assembling reports and moving leads between tools. These automations do the plumbing so the team can work on the message." },
   { slug: "customer-service", name: "Customer service & AI receptionists", group: "customers", division: "converse", summary: "WhatsApp, web chat, Instagram and voice agents that resolve routine questions and hand over cleanly.", intro: "Customers in East Africa expect an answer on WhatsApp, often in the evening, in English or Swahili. AI agents trained on your own catalogue, prices and policies can answer the routine questions at any hour, and pass the rest to your team with the full conversation attached." },
   { slug: "bookings-appointments", name: "Bookings & appointments", group: "customers", division: "converse", summary: "Book, remind, take deposits by M-Pesa and rebook no-shows automatically.", intro: "Every missed appointment is an empty chair, bed or slot you cannot resell. Automated booking, reminders and deposits reduce no-shows and free your front desk." },
   { slug: "hr-recruitment", name: "HR & recruitment administration", group: "people", division: "automate", summary: "Job ads, CV screening support, interview scheduling, onboarding and an HR helpdesk. People make the decisions.", intro: "HR teams spend most of their week on administration. These workflows take the administration, never the decision: candidate scoring is structured, excludes protected attributes and is always reviewed by a person." },
@@ -160,9 +142,6 @@ export const pricePoints: PricePoint[] = [
   { key: "scale.monthly", label: "Elans Scale monthly", amount: 120000, currency: "KES", token: "{{PRICE_SCALE_MONTHLY}}", confirmed: false },
   { key: "enterprise.setup", label: "Elans Enterprise setup", amount: null, currency: "KES", token: "quoted", confirmed: true },
   { key: "enterprise.monthly", label: "Elans Enterprise monthly", amount: null, currency: "KES", token: "quoted", confirmed: true },
-  { key: "grow.essentials", label: "Grow Essentials retainer (monthly)", amount: 75000, currency: "KES", token: "{{PRICE_GROW_ESSENTIALS}}", confirmed: false },
-  { key: "grow.momentum", label: "Grow Momentum retainer (monthly)", amount: 180000, currency: "KES", token: "{{PRICE_GROW_MOMENTUM}}", confirmed: false },
-  { key: "grow.market_leader", label: "Grow Market Leader retainer (monthly)", amount: 380000, currency: "KES", token: "{{PRICE_GROW_MARKET_LEADER}}", confirmed: false },
   { key: "session.strategy", label: "Strategy Session (60–90 min)", amount: 15000, currency: "KES", token: "{{PRICE_STRATEGY_SESSION}}", confirmed: false },
   { key: "session.support", label: "Additional Client Support Session (60 min)", amount: 7500, currency: "KES", token: "{{PRICE_SUPPORT_SESSION}}", confirmed: false },
   { key: "diagnostic", label: "Automation Diagnostic (credited against a build)", amount: 60000, currency: "KES", token: "{{PRICE_DIAGNOSTIC}}", confirmed: false },
@@ -242,10 +221,4 @@ export const packages: Package[] = [
     exclusions: ["Agreed per contract"],
     terms: ["Quoted after discovery"],
   },
-];
-
-export const growTiers: GrowTier[] = [
-  { key: "essentials", name: "Essentials", forWho: "Businesses building a consistent presence", priceKey: "grow.essentials", includes: ["Growth plan on the MADA Growth Engine™", "Local SEO & Google Business Profile", "Social calendar: 12 posts a month via Elans Studio", "Monthly report"] },
-  { key: "momentum", name: "Momentum", forWho: "Businesses ready to scale acquisition", priceKey: "grow.momentum", includes: ["Everything in Essentials", "Paid media on two platforms (ad spend billed separately)", "AI Visibility (GEO) programme", "Email & WhatsApp lifecycle flows", "Fortnightly optimisation calls"] },
-  { key: "market_leader", name: "Market Leader", forWho: "Brands competing for category leadership", priceKey: "grow.market_leader", includes: ["Everything in Momentum", "Up to four paid platforms", "Conversion optimisation & A/B testing", "Competitor & AI-visibility benchmarking from Elans Intelligence", "Quarterly strategy board"] },
 ];

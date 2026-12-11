@@ -13,7 +13,6 @@ export const templates: Template[] = [
   { slug: "lead-response-60s", name: "60-second Lead Response", division: "converse", industry: "cross-industry", fn: "sales-crm", problem: "Leads answered too late.", workflow: "Lead event → reply on lead's channel → qualifying questions → score → book meeting → CRM sync.", integrations: ["meta-ads", "whatsapp-business", "hubspot", "google-workspace"], complexity: "low", prerequisites: ["Lead sources", "Qualification criteria"], setupTime: "2–4 weeks", securityClass: "internal", pricingModel: "Monthly", version: "0.1.0", maintenance: "planned", solution: "instant-lead-response" },
   { slug: "kpi-morning-pack", name: "Morning KPI Pack", division: "intelligence", industry: "cross-industry", fn: "business-intelligence", problem: "Owners lack daily visibility.", workflow: "Nightly sync → KPI calculation → commentary → 7am WhatsApp delivery.", integrations: ["pos", "quickbooks", "whatsapp-business"], complexity: "low", prerequisites: ["Data access", "KPI definitions"], setupTime: "2–3 weeks", securityClass: "internal", pricingModel: "Monthly", version: "0.1.0", maintenance: "planned", solution: "kpi-pack-whatsapp" },
   { slug: "dsar-workflow", name: "Data Subject Request Workflow", division: "automate", industry: "cross-industry", fn: "compliance-workflow", problem: "Access and erasure requests handled late or not at all.", workflow: "Request → identity check → deadline → data location → DPO approval → response → suppression update.", integrations: ["rest-webhooks", "email-intake"], complexity: "medium", prerequisites: ["System inventory", "Named DPO"], setupTime: "3–5 weeks", securityClass: "restricted", pricingModel: "Setup + monthly", version: "1.0.0", maintenance: "active", solution: "dpa-operations" },
-  { slug: "content-approval-loop", name: "Content Approval Loop", division: "studio", industry: "cross-industry", fn: "marketing-operations", problem: "Content production stalls without a clear approval path.", workflow: "Request → AI drafts → editor review → client approval → scheduled publishing → performance capture.", integrations: ["instagram-facebook", "meta-ads"], complexity: "low", prerequisites: ["Brand kit"], setupTime: "1–2 weeks", securityClass: "internal", pricingModel: "Included in Studio bundles", version: "0.9.0", maintenance: "beta" },
   { slug: "donor-report-assembly", name: "Donor Report Assembly", division: "automate", industry: "ngos", fn: "ngo-humanitarian", problem: "Reporting season overload.", workflow: "Field data → cleaning → indicator mapping → narrative draft → programme lead approval → export to donor template.", integrations: ["google-workspace", "csv-excel"], complexity: "medium", prerequisites: ["Log-frames", "Data sources"], setupTime: "4–6 weeks", securityClass: "confidential", pricingModel: "Setup + monthly", version: "0.1.0", maintenance: "planned", solution: "donor-reporting" },
 ];
 
@@ -116,32 +115,6 @@ Model low, base and high cases. If the low case does not work, the project is ri
 
 ## The Elans calculator
 Our [ROI calculator](/roi) shows every formula and keeps capacity and cash separate. It is an estimate, not a guarantee.`,
-  },
-  {
-    slug: "geo-explained",
-    title: "Generative Engine Optimisation (GEO), explained for East African businesses",
-    kind: "guide",
-    category: "GEO / AI visibility",
-    summary: "What GEO is, how it differs from SEO and five things to do this month.",
-    readingMinutes: 6,
-    published: "2026-10-12",
-    related: ["ai-readable-product-data"],
-    body: `**Short answer:** GEO is the practice of making your business accurately described and cited in AI-generated answers from tools like ChatGPT, Gemini, Perplexity and Google's AI answers.
-
-## Why it matters
-More people now ask AI assistants for recommendations. Studies suggest that the sources AI assistants cite often differ from the top Google results, so good SEO alone does not guarantee you appear.
-
-## How GEO differs from SEO
-- **Entities over keywords:** AI systems need a clear, consistent description of who you are.
-- **Quotable answers:** concise, factual answers are easier to cite.
-- **Corroboration:** consistent information across trusted sources builds confidence.
-
-## Five things to do this month
-1. Make your name, address and phone number identical everywhere.
-2. Write a clear one-paragraph description of your business on your site.
-3. Add FAQ content that answers real customer questions in the first sentence.
-4. Add Organization and Service structured data.
-5. Run our free [AI Visibility Check](/growth/ai-visibility-check) to see a sample snapshot.`,
   },
   {
     slug: "odpc-ready-marketing",

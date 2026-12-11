@@ -4,8 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { getCatalogue } from "@/lib/content";
 import { seed } from "@/content/seed";
 import { completeness } from "@/lib/content/completeness";
-import { ButtonLink, Callout, Card, CheckList, Container, Eyebrow, Faqs, Section, TextLink, cx } from "@/components/ui/primitives";
-import { Icon } from "@/components/ui/Icon";
+import { ButtonLink, Callout, CheckList, Container, Eyebrow, Faqs, Section, TextLink } from "@/components/ui/primitives";
 import { IntegrationBadge, StatusBadge, IllustrativeTag } from "@/components/ui/Status";
 import { BeforeAfter, FlowLegend } from "@/components/ui/WorkflowDiagram";
 import { PageHeader } from "@/components/site/PageHeader";
@@ -49,7 +48,6 @@ export default async function SolutionPage({ params }: Props) {
   const division = cat.divisions.find((d) => d.key === s.division);
   const integrations = s.integrations.map((slug) => cat.integrations.find((i) => i.slug === slug)).filter(Boolean) as typeof cat.integrations;
   const related = s.related.map((r) => cat.solutions.find((x) => x.slug === r)).filter(Boolean) as typeof cat.solutions;
-  const relatedGrowth = s.related.map((r) => cat.growthServices.find((x) => x.slug === r)).filter(Boolean) as typeof cat.growthServices;
   const relatedPacks = cat.packs.filter((p) => p.includes.includes(s.slug));
   const industries = s.industries.map((i) => cat.industries.find((x) => x.slug === i)).filter(Boolean) as typeof cat.industries;
   const templates = cat.templates.filter((t) => t.solution === s.slug);
@@ -100,7 +98,7 @@ export default async function SolutionPage({ params }: Props) {
           </>
         }
         aside={
-          <Card className="bg-white">
+          <div className="border-y border-line py-1">
             <dl className="divide-y divide-line text-sm">
               {[
                 ["Starting price", <PackageFrom key="p" cat={cat} pkg={s.pricing.package} />],
@@ -115,15 +113,15 @@ export default async function SolutionPage({ params }: Props) {
                 </div>
               ))}
             </dl>
-          </Card>
+          </div>
         }
       />
 
-      <div className="rule-blend border-b bg-white/70">
+      <div className="border-b bg-paper">
         <Container>
           <nav aria-label="On this page" className="-mx-4 flex gap-1 overflow-x-auto px-4 py-2 text-sm">
             {sections.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="whitespace-nowrap rounded-full px-3 py-1.5 text-muted hover:bg-sand/60 hover:text-espresso">
+              <a key={id} href={`#${id}`} className="whitespace-nowrap px-3 py-1.5 text-muted underline-offset-4 hover:text-espresso hover:underline">
                 {label}
               </a>
             ))}
@@ -142,11 +140,11 @@ export default async function SolutionPage({ params }: Props) {
           <section id="problem" className="grid scroll-mt-24 lg:scroll-mt-[8.5rem] gap-8 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <Eyebrow>1 · Problem statement</Eyebrow>
-              <h2 className="mt-2 font-display text-3xl font-bold">The problem</h2>
+              <h2 className="mt-2 font-display text-3xl">The problem</h2>
               <p className="mt-4 text-lg leading-relaxed text-text">{s.problem}</p>
             </div>
-            <div className="rounded-[var(--radius-card)] bg-teal-50 p-6">
-              <Eyebrow>2 · Businesses most affected</Eyebrow>
+            <div className="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <Eyebrow>2 · Who it&apos;s for</Eyebrow>
               <CheckList className="mt-4 text-[0.95rem]" items={s.affected} />
             </div>
           </section>
@@ -154,7 +152,7 @@ export default async function SolutionPage({ params }: Props) {
           <section id="workflow" className="scroll-mt-24 lg:scroll-mt-[8.5rem]">
             <Eyebrow>3–4 · Current vs automated workflow</Eyebrow>
             <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-3xl font-bold">Before & after</h2>
+              <h2 className="font-display text-3xl">Before & after</h2>
               <FlowLegend />
             </div>
             <BeforeAfter className="mt-6" before={s.manualFlow} after={s.automatedFlow} />
@@ -162,28 +160,28 @@ export default async function SolutionPage({ params }: Props) {
 
           <section id="capabilities" className="scroll-mt-24 lg:scroll-mt-[8.5rem]">
             <Eyebrow>5 · Main capabilities</Eyebrow>
-            <h2 className="mt-2 font-display text-3xl font-bold">What it does</h2>
-            <ul className="mt-6 grid gap-3 md:grid-cols-2">
-              {s.capabilities.map((cap) => (
-                <li key={cap} className="flex gap-3 rounded-2xl border border-line bg-white p-4">
-                  <Icon name="bolt" className="mt-0.5 shrink-0 text-copper" size={18} />
+            <h2 className="mt-2 font-display text-3xl">What it does</h2>
+            <ol className="mt-6 grid border-t border-line md:grid-cols-2 md:gap-x-10">
+              {s.capabilities.map((cap, i) => (
+                <li key={cap} className="flex gap-4 border-b border-line py-4">
+                  <span className="w-5 shrink-0 font-mono text-sm text-muted">{i + 1}</span>
                   <span>{cap}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </section>
 
           <section id="data" className="grid scroll-mt-24 lg:scroll-mt-[8.5rem] gap-8 lg:grid-cols-2">
             <div>
               <Eyebrow>6 · Required data</Eyebrow>
-              <h2 className="mt-2 font-display text-3xl font-bold">What we need from you</h2>
+              <h2 className="mt-2 font-display text-3xl">What we need from you</h2>
               <CheckList className="mt-5" items={s.dataRequired} />
             </div>
             <div>
               <Eyebrow>Integrations (real status)</Eyebrow>
-              <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
+              <ul className="mt-4 divide-y divide-line border-y border-line">
                 {integrations.map((i) => (
-                  <li key={i.slug} className="flex items-start justify-between gap-3 px-4 py-3">
+                  <li key={i.slug} className="flex items-start justify-between gap-3 py-3">
                     <span>
                       <span className="block text-sm font-medium text-heading">{i.name}</span>
                       {i.note && <span className="block text-xs text-muted">{i.note}</span>}
@@ -201,19 +199,18 @@ export default async function SolutionPage({ params }: Props) {
           <section id="results" className="grid scroll-mt-24 lg:scroll-mt-[8.5rem] gap-8 lg:grid-cols-2">
             <div>
               <Eyebrow>7 · Expected operational benefits</Eyebrow>
-              <h2 className="mt-2 font-display text-3xl font-bold">Benefits</h2>
+              <h2 className="mt-2 font-display text-3xl">Benefits</h2>
               <CheckList className="mt-5" items={s.benefits} />
               <p className="mt-4 text-xs text-muted">Benefits are described qualitatively. We measure your actual results against a baseline captured before go-live.</p>
             </div>
-            <div className="rounded-[var(--radius-card)] surface-brand p-6 text-sand">
-              <Eyebrow tone="light">8 · Success indicators</Eyebrow>
-              <p className="mt-3 text-sm text-sand/70">Owner metric</p>
-              <p className="font-display text-xl font-bold text-ivory">{s.ownerMetric}</p>
-              <ul className="mt-5 space-y-2 text-sm">
+            <div className="border-l-2 border-wine-700 pl-6">
+              <Eyebrow>8 · How we measure it</Eyebrow>
+              <p className="mt-3 text-sm text-muted">The one number we report to you</p>
+              <p className="mt-1 font-display text-xl text-heading">{s.ownerMetric}</p>
+              <p className="mt-5 text-sm text-muted">Also tracked</p>
+              <ul className="mt-2 space-y-1.5 text-sm">
                 {s.successIndicators.map((x) => (
-                  <li key={x} className="flex gap-2">
-                    <Icon name="chart" size={16} className="mt-0.5 text-copper" /> {x}
-                  </li>
+                  <li key={x}>{x}</li>
                 ))}
               </ul>
             </div>
@@ -221,51 +218,49 @@ export default async function SolutionPage({ params }: Props) {
 
           <section id="approvals" className="scroll-mt-24 lg:scroll-mt-[8.5rem]">
             <Eyebrow>9 · Human approval points</Eyebrow>
-            <h2 className="mt-2 font-display text-3xl font-bold">What people stay in control of</h2>
-            <ul className="mt-6 grid gap-3 md:grid-cols-2">
+            <h2 className="mt-2 font-display text-3xl">What people stay in control of</h2>
+            <ul className="mt-6 grid border-t border-line md:grid-cols-2 md:gap-x-10">
               {s.approvalPoints.map((a) => (
-                <li key={a} className="flex gap-3 rounded-2xl border border-espresso/15 bg-white p-4">
-                  <Icon name="shield" className="mt-0.5 shrink-0 text-brown" size={18} />
-                  <span>{a}</span>
-                </li>
+                <li key={a} className="border-b border-line py-4">{a}</li>
               ))}
             </ul>
           </section>
 
-          <section id="delivery" className="grid scroll-mt-24 lg:scroll-mt-[8.5rem] gap-6 lg:grid-cols-3">
-            <Card>
-              <Eyebrow>10 · Complexity</Eyebrow>
-              <p className="mt-2 text-2xl font-semibold capitalize text-heading">{s.complexity}</p>
-              <div className="mt-3 flex gap-1" aria-hidden>
-                {["low", "medium", "high"].map((lvl, i) => (
-                  <span key={lvl} className={cx("h-2 flex-1 rounded-full", i <= ["low", "medium", "high"].indexOf(s.complexity) ? "bg-brown" : "bg-sand")} />
-                ))}
+          <section id="delivery" className="scroll-mt-24 lg:scroll-mt-[8.5rem]">
+            <Eyebrow>10–12 · Delivery</Eyebrow>
+            <h2 className="mt-2 font-display text-3xl">Effort, time and cost</h2>
+            <dl className="mt-6 divide-y divide-line border-y border-line">
+              <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
+                <dt className="text-sm text-muted">Complexity</dt>
+                <dd className="capitalize text-heading">{s.complexity}</dd>
               </div>
-            </Card>
-            <Card>
-              <Eyebrow>11 · Indicative timeline</Eyebrow>
-              <p className="mt-2 text-2xl font-semibold text-heading">{s.timeline}</p>
-              <p className="mt-2 text-sm text-muted">From signed design to the start of the supervised Prove period.</p>
-            </Card>
-            <Card>
-              <Eyebrow>12 · Pricing approach</Eyebrow>
-              <p className="mt-2 text-sm text-text">{s.pricing.approach}</p>
-              <div className="mt-3">
-                <PackageFrom cat={cat} pkg={s.pricing.package} />
+              <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
+                <dt className="text-sm text-muted">Indicative timeline</dt>
+                <dd>
+                  <span className="text-heading">{s.timeline}</span>
+                  <span className="block text-sm text-muted">From signed design to the start of the supervised Prove period.</span>
+                </dd>
               </div>
-              {pkg && (
-                <Link href={`/pricing/${pkg.key}`} className="mt-3 inline-block text-sm font-semibold text-copper-ink hover:underline">
-                  What {pkg.name} includes →
-                </Link>
-              )}
-            </Card>
+              <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
+                <dt className="text-sm text-muted">How it&apos;s priced</dt>
+                <dd>
+                  <p>{s.pricing.approach}</p>
+                  <div className="mt-2"><PackageFrom cat={cat} pkg={s.pricing.package} /></div>
+                  {pkg && (
+                    <Link href={`/pricing/${pkg.key}`} className="mt-2 inline-block text-sm text-copper-ink underline underline-offset-4">
+                      What {pkg.name} includes →
+                    </Link>
+                  )}
+                </dd>
+              </div>
+            </dl>
           </section>
 
           <section aria-labelledby="demo-h" className="rounded-[var(--radius-card)] border border-dashed border-copper/60 bg-copper/5 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <Eyebrow>13 · Demo</Eyebrow>
-                <h2 id="demo-h" className="mt-2 font-display text-2xl font-bold">
+                <h2 id="demo-h" className="mt-2 font-display text-2xl">
                   See it working
                 </h2>
                 <p className="mt-2 max-w-xl text-sm text-muted">
@@ -290,7 +285,7 @@ export default async function SolutionPage({ params }: Props) {
           <section id="faqs" className="grid scroll-mt-24 lg:scroll-mt-[8.5rem] gap-8 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <Eyebrow>14 · FAQs</Eyebrow>
-              <h2 className="mt-2 font-display text-3xl font-bold">Questions about {s.name}</h2>
+              <h2 className="mt-2 font-display text-3xl">Questions about {s.name}</h2>
             </div>
             <Faqs items={s.faqs} />
           </section>
@@ -300,7 +295,7 @@ export default async function SolutionPage({ params }: Props) {
       {(related.length > 0 || industries.length > 0) && (
         <Section tone="sand" labelledBy="related-h">
           <Container>
-            <h2 id="related-h" className="font-display text-2xl font-bold">
+            <h2 id="related-h" className="font-display text-2xl">
               Related solutions
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -312,20 +307,20 @@ export default async function SolutionPage({ params }: Props) {
             </ul>
             <div className="mt-10 grid gap-8 md:grid-cols-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-copper-ink">Industries</p>
+                <p className="text-xs font-medium text-muted">Industries</p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {industries.map((i) => (
                     <li key={i.slug}>
-                      <Link href={`/industries/${i.slug}`} className="inline-block rounded-full bg-white px-3 py-1 text-sm ring-1 ring-line hover:ring-sand-strong">
+                      <Link href={`/industries/${i.slug}`} className="inline-block rounded-full bg-surface px-3 py-1 text-sm ring-1 ring-line hover:ring-sand-strong">
                         {i.short}
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
-              {(relatedPacks.length > 0 || relatedGrowth.length > 0) && (
+              {relatedPacks.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-copper-ink">Packs & services</p>
+                  <p className="text-xs font-medium text-muted">Industry packs</p>
                   <ul className="mt-2 space-y-1">
                     {relatedPacks.map((p) => (
                       <li key={p.slug}>
@@ -334,19 +329,12 @@ export default async function SolutionPage({ params }: Props) {
                         </Link>
                       </li>
                     ))}
-                    {relatedGrowth.map((g) => (
-                      <li key={g.slug}>
-                        <Link href={`/growth/${g.slug}`} className="text-sm hover:underline">
-                          {g.name}
-                        </Link>
-                      </li>
-                    ))}
                   </ul>
                 </div>
               )}
               {templates.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-copper-ink">Templates</p>
+                  <p className="text-xs font-medium text-muted">Templates</p>
                   <ul className="mt-2 space-y-1">
                     {templates.map((t) => (
                       <li key={t.slug}>

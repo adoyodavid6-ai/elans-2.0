@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Page not found", robots: { index: fa
 
 export default function NotFound() {
   return (
-    <main id="main" className="bg-ivory">
+    <main id="main" className="bg-bg">
       <StatusPage code="Error 404" title="We can't find that page">
         <p>The link may be out of date or the address mistyped. Try the home page, browse our solutions, or run the free AI Opportunity Assessment.</p>
       </StatusPage>

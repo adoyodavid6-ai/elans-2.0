@@ -14,6 +14,7 @@ import { processInvoice } from "@/lib/solutions/etims/workflow";
 import { generateInvoices } from "@/lib/solutions/etims/samples";
 import { importStatement, type StatementRow } from "@/lib/solutions/recon/workflow";
 import { converseRespond } from "@/lib/solutions/converse/agent";
+import { handleCustomerReply, runCollectionsSweep } from "@/lib/solutions/collections/agent";
 import { normaliseMsisdn } from "@/lib/integrations/mpesa";
 import { requestMpesaPayment, requestPaystackPayment, settlePayment } from "@/lib/payments";
 import { clientIp } from "@/lib/request";
@@ -375,4 +376,54 @@ export async function updateProfile(fd: FormData) {
   await withDb({ tenantId: c.tenantId, userId: c.user.id }, (tx) => tx`update users set name = ${name} where id = ${c.user.id}`);
   await flash("Profile saved");
   revalidatePath("/portal/settings");
+}
+
+// ───────────── Collections & Receivables agent (D-051) ─────────────
+export async function runCollectionsNow(instanceId: string) {
+  const c = await portal();
+  if (!canApprove(c.role) && !c.isDemo) return;
+  if (!rateLimit(`collections-run:${c.user.id}`, 10, 10 * 60_000).ok) {
+    await flash("Please wait a few minutes before running the agent again");
+    return;
+  }
+  const r = await c.db(async (tx) => {
+    const inst = await loadInstance(tx, instanceId);
+    if (!inst || inst.solution_slug !== "collections-receivables") return null;
+    const res = await runCollectionsSweep(tx, inst, { trigger: "manual" });
+    await audit(tx, { tenantId: c.tenantId, actorId: c.user.id, actorLabel: label(c), action: "automation.run_now", entity: "engine_instance", entityId: instanceId, meta: { runId: res.runId } });
+    return res;
+  });
+  if (!r) return;
+  const n = (s: string) => r.outcome?.actions.filter((a) => a.status === s).length ?? 0;
+  await flash(r.ok === false ? `The run stopped: ${r.error ?? "see run history"}` : `Collections round done: ${n("awaiting_approval")} reminder(s) waiting for you, ${n("done")} done`);
+  revalidatePath(`/portal/automations/${instanceId}`);
+  revalidatePath("/portal/approvals");
+}
+
+export async function simulateCollectionsReply(instanceId: string, fd: FormData) {
+  const c = await portal();
+  const phone = String(fd.get("phone") ?? "").trim();
+  const text = String(fd.get("text") ?? "").trim().slice(0, 1000);
+  if (!phone || !text) return;
+  if (!rateLimit(`collections-sim:${c.user.id}`, 30, 10 * 60_000).ok) return;
+  const r = await c.db(async (tx) => {
+    const inst = await loadInstance(tx, instanceId);
+    if (!inst || inst.solution_slug !== "collections-receivables") return null;
+    return handleCustomerReply(tx, inst, { phone, text, messageRef: `sim:${c.user.id}:${Date.now()}` });
+  });
+  await flash(!r ? "Agent not found" : r.matched ? "Reply handled: see the activity log and Approvals" : "No overdue invoice is linked to that phone number");
+  revalidatePath(`/portal/automations/${instanceId}`);
+}
+
+export async function decideCollectionsEscalation(itemId: string, fd: FormData) {
+  const c = await portal();
+  if (!canApprove(c.role)) return;
+  const decision = String(fd.get("decision") ?? "accept") === "stop" ? "reject" : "accept";
+  const note = String(fd.get("note") ?? "").trim().slice(0, 500);
+  await c.db(async (tx) => {
+    await applyReviewDecision(tx, itemId, { decision, correction: JSON.stringify({ note }), by: label(c) });
+    await audit(tx, { tenantId: c.tenantId, actorId: c.user.id, actorLabel: label(c), action: "review.decided", entity: "review_item", entityId: itemId, meta: { decision, kind: "collections.escalation" } });
+  });
+  await flash(decision === "reject" ? "Reminders stopped for this invoice" : "Noted: the agent may continue on this invoice");
+  revalidatePath("/portal/approvals");
 }

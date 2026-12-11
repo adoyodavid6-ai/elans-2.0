@@ -39,14 +39,14 @@ export default async function ResourcePage({ params }: Props) {
             <Markdown source={r.body} />
             {r.faqs && (
               <div className="mt-10">
-                <h2 className="mb-4 font-display text-2xl font-bold">Questions</h2>
+                <h2 className="mb-4 font-display text-2xl">Questions</h2>
                 <Faqs items={r.faqs} />
               </div>
             )}
           </article>
           {related.length > 0 && (
             <aside className="space-y-4 self-start">
-              <p className="text-xs font-semibold uppercase tracking-wide text-copper-ink">Related solutions</p>
+              <p className="text-xs font-medium text-muted">Related solutions</p>
               {related.map((s) => <SolutionCard key={s.slug} s={s} cat={cat} />)}
             </aside>
           )}

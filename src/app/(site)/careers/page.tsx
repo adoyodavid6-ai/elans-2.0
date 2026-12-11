@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CheckList, Container, EmptyState, Eyebrow, Section, ButtonLink } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/site/PageHeader";
 
-export const metadata: Metadata = { title: "Careers", description: "Work at Elans: automation engineers, growth marketers and delivery consultants building accountable AI systems in Nairobi.", alternates: { canonical: "/careers" } };
+export const metadata: Metadata = { title: "Careers", description: "Work at Elans: automation engineers, systems integrators and delivery consultants building accountable AI systems in Nairobi.", alternates: { canonical: "/careers" } };
 
 export default function Careers() {
   return (
@@ -14,7 +14,7 @@ export default function Careers() {
             <Eyebrow>Open roles</Eyebrow>
             <div className="mt-4">
               <EmptyState icon="users" title="No open roles right now" action={<ButtonLink href="/contact?topic=careers" variant="secondary">Introduce yourself</ButtonLink>}>
-                We expect to hire automation engineers, a growth marketer and a delivery consultant as client work grows.
+                We expect to hire automation engineers, a systems integration engineer and a delivery consultant as client work grows.
               </EmptyState>
             </div>
           </div>

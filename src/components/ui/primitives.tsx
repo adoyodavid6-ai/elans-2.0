@@ -11,50 +11,55 @@ export function Container({ className, children, wide }: { className?: string; c
 }
 
 export function Section({ className, children, tone = "default", id, labelledBy }: { className?: string; children: ReactNode; tone?: "default" | "sand" | "teal" | "dark" | "white"; id?: string; labelledBy?: string }) {
-  const tones = { default: "", sand: "bg-sand/55", teal: "bg-teal-50", dark: "surface-brand text-sand", white: "bg-white" };
+  const tones = { default: "", sand: "border-y border-line bg-sand", teal: "border-y border-line bg-sand", dark: "surface-brand text-muted", white: "bg-surface" };
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cx("py-16 sm:py-24", tones[tone], className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cx("py-14 sm:py-20", tones[tone], className)}>
       {children}
     </section>
   );
 }
 
 export function Eyebrow({ children, className, tone = "default" }: { children: ReactNode; className?: string; tone?: "default" | "light" }) {
-  return <p className={cx("text-[0.78rem] font-semibold uppercase tracking-[0.14em]", tone === "light" ? "text-copper" : "text-copper-ink", className)}>{children}</p>;
+  return (
+    <p className={cx("flex items-center gap-2.5 text-[0.82rem] font-medium", tone === "light" ? "text-white/80" : "text-muted", className)}>
+      <span aria-hidden className={cx("h-px w-6", tone === "light" ? "bg-surface/50" : "bg-brown")} />
+      {children}
+    </p>
+  );
 }
 
 export function Heading({ as: As = "h2", children, className, id, size = "lg" }: { as?: "h1" | "h2" | "h3"; children: ReactNode; className?: string; id?: string; size?: "xl" | "lg" | "md" | "sm" }) {
   const sizes = {
-    xl: "text-[2.4rem] leading-[1.05] sm:text-6xl lg:text-[4.4rem]",
-    lg: "text-3xl leading-tight sm:text-[2.6rem]",
-    md: "text-2xl leading-snug sm:text-3xl",
+    xl: "text-[2.35rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem]",
+    lg: "text-[1.9rem] leading-[1.15] sm:text-[2.35rem]",
+    md: "text-2xl leading-snug sm:text-[1.75rem]",
     sm: "text-xl leading-snug",
   };
   return (
-    <As id={id} className={cx("font-display font-bold tracking-tight", sizes[size], className)}>
+    <As id={id} className={cx("font-display", sizes[size], className)}>
       {children}
     </As>
   );
 }
 
 export function Lead({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cx("text-lg leading-relaxed text-muted sm:text-xl", className)}>{children}</p>;
+  return <p className={cx("text-[1.075rem] leading-relaxed text-muted sm:text-lg", className)}>{children}</p>;
 }
 
 type Variant = "primary" | "secondary" | "ghost" | "light" | "outline-light" | "danger";
 const variants: Record<Variant, string> = {
-  primary: "bg-brown text-white hover:bg-brown-hover shadow-[var(--shadow-soft)]",
-  secondary: "bg-white text-espresso ring-1 ring-inset ring-line hover:ring-sand-strong hover:bg-ivory",
-  ghost: "text-espresso hover:bg-sand/60",
-  light: "bg-ivory text-espresso hover:bg-white",
-  "outline-light": "text-ivory ring-1 ring-inset ring-ivory/40 hover:bg-white/10",
+  primary: "bg-brown text-white hover:bg-brown-hover",
+  secondary: "bg-surface text-espresso ring-1 ring-inset ring-espresso/25 hover:ring-espresso/60",
+  ghost: "text-espresso underline decoration-espresso/30 underline-offset-4 hover:decoration-espresso",
+  light: "bg-bg text-espresso hover:bg-surface",
+  "outline-light": "text-ivory ring-1 ring-inset ring-ivory/40 hover:bg-surface/10",
   danger: "bg-danger text-white hover:opacity-90",
 };
-const sizes = { sm: "h-9 px-3.5 text-sm", md: "h-11 px-5 text-[0.95rem]", lg: "h-13 px-6 text-base" };
+const sizes = { sm: "h-9 px-3 text-sm", md: "h-10 px-4 text-[0.95rem]", lg: "h-12 px-5 text-base" };
 
 export function ButtonLink({ href, variant = "primary", size = "md", children, className, icon, ...rest }: { href: string; variant?: Variant; size?: keyof typeof sizes; children: ReactNode; className?: string; icon?: string } & Omit<ComponentProps<typeof Link>, "href">) {
   return (
-    <Link href={href} className={cx("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-colors", variants[variant], sizes[size], className)} {...rest}>
+    <Link href={href} className={cx("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[3px] font-medium transition-colors", variants[variant], sizes[size], className)} {...rest}>
       {children}
       {icon && <Icon name={icon} size={18} />}
     </Link>
@@ -63,7 +68,7 @@ export function ButtonLink({ href, variant = "primary", size = "md", children, c
 
 export function Button({ variant = "primary", size = "md", children, className, icon, ...rest }: { variant?: Variant; size?: keyof typeof sizes; icon?: string } & ComponentProps<"button">) {
   return (
-    <button className={cx("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55", variants[variant], sizes[size], className)} {...rest}>
+    <button className={cx("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[3px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-55", variants[variant], sizes[size], className)} {...rest}>
       {children}
       {icon && <Icon name={icon} size={18} />}
     </button>
@@ -72,24 +77,24 @@ export function Button({ variant = "primary", size = "md", children, className, 
 
 export function TextLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={cx("inline-flex items-center gap-1.5 font-semibold text-copper-ink underline-offset-4 hover:underline", className)}>
+    <Link href={href} className={cx("inline-flex items-center gap-1 font-medium text-brown underline decoration-brown/30 underline-offset-4 hover:decoration-brown", className)}>
       {children}
-      <Icon name="arrow-right" size={16} />
+      <span aria-hidden>→</span>
     </Link>
   );
 }
 
 export function Card({ children, className, as: As = "div", interactive }: { children: ReactNode; className?: string; as?: "div" | "article" | "li"; interactive?: boolean }) {
   return (
-    <As className={cx("rounded-[var(--radius-card)] border border-line bg-surface p-6", interactive && "transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]", className)}>
+    <As className={cx("rounded-[var(--radius-card)] border border-line bg-surface p-6", interactive && "transition-colors hover:border-espresso/40", className)}>
       {children}
     </As>
   );
 }
 
 export function Pill({ children, className, tone = "sand" }: { children: ReactNode; className?: string; tone?: "sand" | "dark" | "copper" | "white" }) {
-  const t = { sand: "bg-sand text-espresso", dark: "surface-brand text-ivory", copper: "bg-copper/15 text-copper-ink", white: "bg-white text-espresso ring-1 ring-line" };
-  return <span className={cx("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium", t[tone], className)}>{children}</span>;
+  const t = { sand: "bg-sand text-espresso", dark: "surface-brand text-ivory", copper: "bg-copper/15 text-copper-ink", white: "bg-surface text-espresso ring-1 ring-line" };
+  return <span className={cx("inline-flex items-center gap-1 rounded-[2px] px-1.5 py-0.5 text-xs font-medium", t[tone], className)}>{children}</span>;
 }
 
 export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
@@ -120,9 +125,7 @@ export function CheckList({ items, className, tone = "default" }: { items: React
     <ul className={cx("space-y-2.5", className)}>
       {items.map((it, i) => (
         <li key={i} className="flex gap-3">
-          <span className={cx("mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full", tone === "light" ? "bg-copper/25 text-copper" : "bg-sand text-brown")}>
-            <Icon name="check" size={13} strokeWidth={2.5} />
-          </span>
+          <span aria-hidden className={cx("mt-[0.7em] h-px w-3 shrink-0", tone === "light" ? "bg-surface/60" : "bg-brown")} />
           <span>{it}</span>
         </li>
       ))}
@@ -140,7 +143,7 @@ export function Callout({ tone = "info", title, children, className }: { tone?: 
   };
   const icon = { info: "info", warning: "alert", success: "check", danger: "alert", neutral: "info" }[tone];
   return (
-    <div role={tone === "danger" ? "alert" : undefined} className={cx("flex gap-3 rounded-2xl border p-4 text-sm", t[tone], className)}>
+    <div role={tone === "danger" ? "alert" : undefined} className={cx("flex gap-3 rounded-[3px] border p-4 text-sm", t[tone], className)}>
       <Icon name={icon} size={18} className="mt-0.5 shrink-0" />
       <div className="space-y-1">
         {title && <p className="font-semibold">{title}</p>}
@@ -152,9 +155,9 @@ export function Callout({ tone = "info", title, children, className }: { tone?: 
 
 export function Stat({ label, value, hint, className }: { label: string; value: ReactNode; hint?: ReactNode; className?: string }) {
   return (
-    <div className={cx("rounded-2xl border border-line bg-surface p-4", className)}>
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
-      <p className="mt-1.5 font-display text-2xl font-bold text-heading">{value}</p>
+    <div className={cx("rounded-[3px] border border-line bg-surface p-4", className)}>
+      <p className="text-xs font-medium text-muted">{label}</p>
+      <p className="mt-1.5 font-mono text-2xl font-medium text-heading tabular-nums">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
@@ -175,14 +178,15 @@ export function EmptyState({ icon = "inbox", title, children, action }: { icon?:
 
 export function Faqs({ items, className }: { items: { q: string; a: string }[]; className?: string }) {
   return (
-    <div className={cx("divide-y divide-line rounded-2xl border border-line bg-surface", className)}>
+    <div className={cx("divide-y divide-line border-y border-line", className)}>
       {items.map((f, i) => (
-        <details key={i} className="group p-5 [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-heading">
+        <details key={i} className="group py-4 [&_summary::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-medium text-heading">
             {f.q}
-            <Icon name="chevron-down" size={18} className="mt-1 shrink-0 transition group-open:rotate-180" />
+            <span aria-hidden className="mt-0.5 shrink-0 font-mono text-muted group-open:hidden">+</span>
+            <span aria-hidden className="mt-0.5 hidden shrink-0 font-mono text-muted group-open:inline">−</span>
           </summary>
-          <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
+          <p className="mt-2 max-w-[68ch] leading-relaxed text-muted">{f.a}</p>
         </details>
       ))}
     </div>

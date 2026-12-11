@@ -4,7 +4,7 @@ import { withDb, INTERNAL_TENANT_ID } from "@/lib/db";
 import { CONTENT_TYPES } from "@/lib/content";
 import { PageTitle, Panel } from "@/components/app/AppShell";
 
-const LABELS: Record<string, string> = { solution: "Solutions", category: "Solution categories", industry: "Industries", pack: "Industry packs", growth: "Growth services", frontier: "Frontier topics", template: "Templates", integration: "Integrations", resource: "Resources", example: "Illustrative examples", package: "Packages", grow_tier: "Marketing retainer tiers", division: "Divisions" };
+const LABELS: Record<string, string> = { solution: "Solutions", category: "Solution categories", industry: "Industries", pack: "Industry packs", template: "Templates", integration: "Integrations", resource: "Resources", example: "Illustrative examples", package: "Packages", grow_tier: "Marketing retainer tiers", division: "Divisions" };
 
 export default async function ContentIndex() {
   const u = await requireStaff();

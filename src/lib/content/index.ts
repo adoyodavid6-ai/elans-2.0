@@ -2,7 +2,7 @@ import "server-only";
 import { seed } from "@/content/seed";
 import type { SiteSettings } from "@/content/seed/settings";
 import type {
-  Category, Division, FrontierTopic, GrowthService, GrowTier, IllustrativeExample, Industry, IndustryPack,
+  Category, Division, IllustrativeExample, Industry, IndustryPack,
   Integration, Package, PricePoint, Resource, Solution, Template,
 } from "@/content/types";
 import { dbConfigured, withDb } from "@/lib/db";
@@ -21,14 +21,11 @@ export interface Catalogue {
   solutions: Solution[];
   industries: Industry[];
   packs: IndustryPack[];
-  growthServices: GrowthService[];
-  frontierTopics: FrontierTopic[];
   templates: Template[];
   integrations: Integration[];
   resources: Resource[];
   examples: IllustrativeExample[];
   packages: Package[];
-  growTiers: GrowTier[];
   pricePoints: PricePoint[];
   settings: SiteSettings;
   weights: { id: number | null; weights: Weights };
@@ -39,14 +36,11 @@ export const CONTENT_TYPES = {
   category: "categories",
   industry: "industries",
   pack: "packs",
-  growth: "growthServices",
-  frontier: "frontierTopics",
   template: "templates",
   integration: "integrations",
   resource: "resources",
   example: "examples",
   package: "packages",
-  grow_tier: "growTiers",
   division: "divisions",
 } as const;
 export type ContentTypeKey = keyof typeof CONTENT_TYPES;
@@ -67,14 +61,11 @@ function fromSeed(): Catalogue {
     solutions: seed.solutions,
     industries: seed.industries,
     packs: seed.packs,
-    growthServices: seed.growthServices,
-    frontierTopics: seed.frontierTopics,
     templates: seed.templates,
     integrations: seed.integrations,
     resources: seed.resources,
     examples: seed.examples,
     packages: seed.packages,
-    growTiers: seed.growTiers,
     pricePoints: seed.pricePoints,
     settings: seed.settings,
     weights: { id: null, weights: DEFAULT_WEIGHTS },

@@ -8,7 +8,6 @@ import { Turnstile } from "./Turnstile";
 const TOPICS = [
   ["general", "General enquiry"],
   ["quote", "Request a quotation"],
-  ["grow", "Growth & marketing"],
   ["template", "Template implementation"],
   ["partnership", "Partnership / white-label"],
   ["support", "Existing client support"],

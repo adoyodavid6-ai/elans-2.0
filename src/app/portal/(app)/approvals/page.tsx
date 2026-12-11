@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { portal } from "@/lib/portal";
 import { canApprove } from "@/lib/auth";
-import { decideApproval, decideClientReview, decideContent } from "@/app/portal/actions";
+import { decideApproval, decideClientReview, decideCollectionsEscalation, decideContent } from "@/app/portal/actions";
 import { Badge, PageTitle, Panel } from "@/components/app/AppShell";
 import { relTime } from "@/lib/ops/data";
 import { EmptyState } from "@/components/ui/primitives";
@@ -15,14 +15,16 @@ export default async function Approvals() {
   const d = await c.db(async (tx) => ({
     approvals: await tx<{ id: string; action_type: string; title: string; summary: string; proposed: { message?: string; channel?: string; to?: string; supplierName?: string }; created_at: Date; name: string; run_id: string | null }[]>`
       select a.id, a.action_type, a.title, a.summary, a.proposed, a.created_at, e.name, a.run_id from approvals a join engine_instances e on e.id = a.engine_instance_id where a.status = 'pending' order by a.created_at limit 50`,
-    reviews: await tx<{ id: string; kind: string; title: string; payload: { candidates?: Cand[]; row?: { amount: number; reference?: string } }; sla_due_at: Date; created_at: Date }[]>`
+    reviews: await tx<{ id: string; kind: string; title: string; payload: { candidates?: Cand[]; row?: { amount: number; reference?: string }; reason?: string; daysOverdue?: number; balance?: number }; sla_due_at: Date; created_at: Date }[]>`
       select id, kind, title, payload, sla_due_at, created_at from review_items where status = 'open' and queue = 'client' order by sla_due_at limit 50`,
     elansReviews: await tx<{ n: number }[]>`select count(*)::int as n from review_items where status = 'open' and queue = 'elans'`,
     content: await tx<{ id: string; kind: string; title: string; body: string | null; ai_generated: boolean; scheduled_for: Date | null; campaign: string | null }[]>`
       select s.id, s.kind, s.title, s.body, s.ai_generated, s.scheduled_for, c.name as campaign from studio_items s left join campaigns c on c.id = s.campaign_id where s.status = 'awaiting_client' order by s.created_at limit 50`,
     recent: await tx<{ title: string; status: string; decided_by: string | null; decided_at: Date | null }[]>`select title, status, decided_by, decided_at from approvals where status <> 'pending' order by decided_at desc nulls last limit 8`,
   }));
-  const total = d.approvals.length + d.reviews.length + d.content.length;
+  const escalations = d.reviews.filter((r) => r.kind === "collections.escalation");
+  const payments = d.reviews.filter((r) => r.kind !== "collections.escalation");
+  const total = d.approvals.length + payments.length + escalations.length + d.content.length;
   return (
     <>
       <PageTitle title="Approvals" description="Nothing customer-facing or financial happens without a person, unless you have opted in to autonomy for that action type. Edit a message before approving if you like." />
@@ -55,10 +57,31 @@ export default async function Approvals() {
             </ul>
           </Panel>
         )}
-        {d.reviews.length > 0 && (
-          <Panel title={`Payments to confirm (${d.reviews.length})`}>
+        {escalations.length > 0 && (
+          <Panel title={`Invoices for your team (${escalations.length})`}>
+            <p className="mb-3 text-sm text-muted">The collections agent has stopped on these and will not contact the customer until you decide.</p>
             <ul className="space-y-4">
-              {d.reviews.map((r) => (
+              {escalations.map((r) => (
+                <li key={r.id} className="rounded-xl border border-line p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold">{r.title}</p><Badge tone={r.sla_due_at < new Date() ? "bad" : "neutral"}>due {relTime(r.sla_due_at)}</Badge></div>
+                  <p className="mt-1 text-sm">{r.payload.reason}</p>
+                  <form action={decideCollectionsEscalation.bind(null, r.id)} className="mt-3 space-y-2">
+                    <label htmlFor={`n-${r.id}`} className="sr-only">Note</label>
+                    <input id={`n-${r.id}`} name="note" maxLength={500} placeholder="Note (optional): what you agreed with the customer" className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" />
+                    <div className="flex flex-wrap gap-2">
+                      <button name="decision" value="resume" disabled={!can} className="rounded-lg bg-success px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Handled: agent may continue</button>
+                      <button name="decision" value="stop" disabled={!can} className="rounded-lg px-4 py-2 text-sm font-semibold ring-1 ring-line disabled:opacity-50">Stop reminders for this invoice</button>
+                    </div>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+        {payments.length > 0 && (
+          <Panel title={`Payments to confirm (${payments.length})`}>
+            <ul className="space-y-4">
+              {payments.map((r) => (
                 <li key={r.id} className="rounded-xl border border-line p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold">{r.title}</p><Badge tone={r.sla_due_at < new Date() ? "bad" : "neutral"}>due {relTime(r.sla_due_at)}</Badge></div>
                   <form action={decideClientReview.bind(null, r.id)} className="mt-3 space-y-2">

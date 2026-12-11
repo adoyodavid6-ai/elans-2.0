@@ -17,12 +17,12 @@ export function organisationLd(s: SiteSettings) {
     url: site(),
     logo: `${site()}/icon.svg`,
     description:
-      "Elans is an AI automation and growth company based in Nairobi, Kenya. It finds operational and growth inefficiencies in businesses, builds AI automation, AI agents and marketing systems to close them, and runs them against measurable results.",
+      "Elans is an AI automation and digital transformation company based in Nairobi, Kenya. It finds where businesses lose time, cash and customers, builds AI automation, AI agents and digital systems to close those gaps, and runs them against measurable results.",
     areaServed: ["Kenya", "East Africa", "Worldwide"],
     address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
     ...(s.email ? { email: s.email } : {}),
     ...(s.phone ? { telephone: s.phone } : {}),
-    knowsAbout: ["AI automation", "AI agents", "WhatsApp Business automation", "KRA eTIMS compliance", "M-Pesa reconciliation", "Generative Engine Optimisation", "Growth marketing"],
+    knowsAbout: ["AI automation", "AI agents", "WhatsApp Business automation", "KRA eTIMS compliance", "M-Pesa reconciliation", "Digital transformation", "Process automation", "Data migration"],
   };
 }
 

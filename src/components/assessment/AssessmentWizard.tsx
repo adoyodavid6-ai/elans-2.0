@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import {
   answersSchema, BUDGETS, COMPANY_SIZES, contactSchema, CUSTOMER_IMPACTS, ERROR_FREQUENCIES, ERROR_IMPACTS, FREQUENCIES, FUNCTIONS,
-  GROWTH_GOALS, SOFTWARE, STEP_FIELDS, TOTAL_STEPS, URGENCY,
+  DIGITAL_GAPS, SOFTWARE, STEP_FIELDS, TOTAL_STEPS, URGENCY,
 } from "@/lib/core/assessment";
 import { saveAssessmentProgress, submitAssessment } from "@/app/actions/assessment";
 import { Icon } from "@/components/ui/Icon";
@@ -49,7 +49,7 @@ const STEP_TITLES = [
   "Volume and time",
   "Errors and rework",
   "Customer impact",
-  "Growth goals",
+  "Systems and data",
   "Outcome and timing",
   "Where to send your report",
 ];
@@ -57,7 +57,7 @@ const STEP_TITLES = [
 export function AssessmentWizard({ industries, initial }: { industries: IndustryOpt[]; initial: { answers: Answers; step: number; id?: string; token?: string } }) {
   const router = useRouter();
   const [step, setStep] = useState(Math.min(Math.max(initial.step || 1, 1), TOTAL_STEPS));
-  const [answers, setAnswers] = useState<Answers>({ country: "Kenya", software: [], tasks: [], customerImpact: [], growthGoals: [], functions: [], budget: "unsure", people: 1, ...initial.answers });
+  const [answers, setAnswers] = useState<Answers>({ country: "Kenya", software: [], tasks: [], customerImpact: [], digitalGaps: [], functions: [], budget: "unsure", people: 1, ...initial.answers });
   const [ids, setIds] = useState<{ id?: string; token?: string }>({ id: initial.id, token: initial.token });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [contact, setContact] = useState({ name: "", email: "", phone: "", organisation: "", role: "", consentReport: false, consentMarketing: false });
@@ -160,8 +160,8 @@ export function AssessmentWizard({ industries, initial }: { industries: Industry
         </div>
       </div>
 
-      <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[var(--shadow-soft)] sm:p-10">
-        <h2 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-bold outline-none sm:text-3xl">
+      <div className="rounded-[4px] border border-line bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-10">
+        <h2 ref={headingRef} tabIndex={-1} className="font-display text-2xl outline-none sm:text-3xl">
           {STEP_TITLES[step - 1]}
         </h2>
 
@@ -270,8 +270,8 @@ export function AssessmentWizard({ industries, initial }: { industries: Industry
               </>
             )}
             {step === 8 && (
-              <Q label="Which growth goals matter to you?" optional>
-                <Chips options={GROWTH_GOALS} values={answers.growthGoals as string[]} onToggle={(v) => toggle("growthGoals", v)} />
+              <Q label="Which of these sound like your business today?" optional hint="Optional. It tells us whether digital transformation work should come before, or alongside, automation.">
+                <Chips options={DIGITAL_GAPS} values={answers.digitalGaps as string[]} onToggle={(v) => toggle("digitalGaps", v)} />
               </Q>
             )}
             {step === 9 && (
@@ -354,7 +354,7 @@ export function AssessmentWizard({ industries, initial }: { industries: Industry
       </div>
 
       {resumeUrl && step < TOTAL_STEPS && (
-        <div className="mt-4 flex flex-col items-start gap-2 rounded-2xl border border-line bg-white/70 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col items-start gap-2 rounded-2xl border border-line bg-surface/70 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="text-muted">
             <Icon name="clock" size={15} className="mr-1 inline" />
             Progress saved. Continue later from this private link.
@@ -374,7 +374,7 @@ export function AssessmentWizard({ industries, initial }: { industries: Industry
   );
 }
 
-const inputCls = "block h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[0.95rem] focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40";
+const inputCls = "block h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-[0.95rem] focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40";
 
 function friendly(field: string) {
   const m: Record<string, string> = {
@@ -430,7 +430,7 @@ function Chips({ options, values = [], onToggle }: { options: readonly { key: st
       {options.map((o) => {
         const on = values.includes(o.key);
         return (
-          <button key={o.key} type="button" aria-pressed={on} onClick={() => onToggle(o.key)} className={cx("inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition", on ? "border-brown bg-brown text-white" : "border-line bg-white text-espresso hover:border-sand-strong")}>
+          <button key={o.key} type="button" aria-pressed={on} onClick={() => onToggle(o.key)} className={cx("inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition", on ? "border-brown bg-brown text-white" : "border-line bg-surface text-espresso hover:border-sand-strong")}>
             {on && <Icon name="check" size={14} />}
             {o.label}
           </button>

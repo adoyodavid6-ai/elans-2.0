@@ -55,7 +55,7 @@ export default async function TemplatePage({ params }: Props) {
                 {t.integrations.map((slug) => {
                   const i = cat.integrations.find((x) => x.slug === slug);
                   return i ? (
-                    <li key={slug} className="flex items-center justify-between rounded-xl border border-line bg-white px-4 py-2.5 text-sm">
+                    <li key={slug} className="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">
                       {i.name} <IntegrationBadge status={i.status} />
                     </li>
                   ) : null;

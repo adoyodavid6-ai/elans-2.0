@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 
 export type FormState = { ok: boolean; message?: string; errors?: Record<string, string>; data?: Record<string, unknown> } | null;
 
-const inputCls = "block w-full rounded-xl border border-line bg-white px-3.5 text-[0.95rem] text-text placeholder:text-muted/70 focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40 aria-[invalid=true]:border-danger";
+const inputCls = "block w-full rounded-xl border border-line bg-surface px-3.5 text-[0.95rem] text-text placeholder:text-muted/70 focus:border-brown focus:outline-none focus:ring-2 focus:ring-copper/40 aria-[invalid=true]:border-danger";
 
 export function Field({ label, name, hint, error, required, children, className }: { label: ReactNode; name: string; hint?: ReactNode; error?: string; required?: boolean; children: ReactNode; className?: string }) {
   return (

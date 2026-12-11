@@ -35,15 +35,32 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       feature: { title: "Industry Packs", body: "Bundled solutions for hospitals, SACCOs, schools, landlords, retailers and more.", href: "/industries#packs", cta: "Browse packs" },
     },
     {
-      key: "growth",
-      label: "Growth & Marketing",
-      href: "/growth",
+      key: "transformation",
+      label: "Digital Transformation",
+      href: "/solutions/digital-transformation",
       groups: [
-        { title: "Elans Grow", links: cat.growthServices.filter((g) => g.division === "grow").map((g) => ({ href: `/growth/${g.slug}`, label: g.name.replace(/ \(.*\)$/, "") })) },
-        { title: "Studio · Relate", links: cat.growthServices.filter((g) => g.division === "studio" || g.division === "relate").map((g) => ({ href: `/growth/${g.slug}`, label: g.name.replace(/ \(.*\)$/, "") })) },
-        { title: "Intelligence · Free tools", links: [...cat.growthServices.filter((g) => g.division === "intelligence").map((g) => ({ href: `/growth/${g.slug}`, label: g.name })), { href: "/growth/ai-visibility-check", label: "Free AI Visibility Check" }, { href: "/roi/whatsapp-after-hours", label: "WhatsApp leakage calculator" }, { href: "/frontier", label: "Frontier: emerging needs" }] },
+        {
+          title: "Digital transformation",
+          links: cat.solutions.filter((s) => s.category === "digital-transformation").map((s) => ({ href: `/solutions/${s.category}/${s.slug}`, label: s.name.replace(/ & .*$/, "") })),
+        },
+        {
+          title: "Custom systems & data",
+          links: cat.categories
+            .filter((c) => ["custom-agents", "business-intelligence", "records-management", "document-intelligence"].includes(c.slug))
+            .map((c) => ({ href: `/solutions/${c.slug}`, label: c.name }))
+            .concat([{ href: "/integrations", label: "Integrations" }]),
+        },
+        {
+          title: "Free tools",
+          links: [
+            { href: "/assessment", label: "AI Opportunity Assessment" },
+            { href: "/roi", label: "ROI calculators" },
+            { href: "/roi/whatsapp-after-hours", label: "WhatsApp leakage calculator" },
+            { href: "/templates", label: "Automation templates" },
+          ],
+        },
       ],
-      feature: { title: "Are AI assistants recommending you?", body: "Run the free AI Visibility Check for a sample snapshot of how AI answers describe your business.", href: "/growth/ai-visibility-check", cta: "Run the check" },
+      feature: { title: "Paper, spreadsheets or an old system?", body: "Start with a Digital Transformation Roadmap: a prioritised, costed plan where each step pays for the next.", href: "/solutions/digital-transformation/digital-transformation-roadmap", cta: "See the roadmap" },
     },
     {
       key: "company",

@@ -16,13 +16,13 @@ export default async function IntegrationsPage() {
       <PageHeader crumbs={[{ href: "/", label: "Home" }, { label: "Integrations" }]} eyebrow="Integration directory" title="What we connect to, honestly labelled" lead="Statuses come straight from our records. We never imply an official partnership or certification with any vendor." />
       <Section className="pt-10">
         <Container>
-          <dl className="mb-10 grid gap-3 md:grid-cols-3">
+          <dl className="mb-10 grid gap-x-8 gap-y-4 md:grid-cols-3">
             {[
               ["supported", "Supported", "Adaptor implemented and tested in the Elans platform against the provider's sandbox or file format."],
               ["planned", "Planned", "Designed; built or certified for production when the first client needs it, or awaiting provider approval."],
               ["custom_assessment", "Custom assessment", "Depends on your specific system, version or hosting; assessed in the Diagnostic."],
             ].map(([k, l, d]) => (
-              <div key={k} className="rounded-2xl border border-line bg-white p-4">
+              <div key={k} className="border-t border-espresso/70 pt-4 pb-2">
                 <dt><IntegrationBadge status={k as "supported"} /></dt>
                 <dd className="mt-2 text-sm text-muted"><span className="sr-only">{l}: </span>{d}</dd>
               </div>
@@ -31,10 +31,10 @@ export default async function IntegrationsPage() {
           <div className="space-y-10">
             {groups.map((g) => (
               <section key={g} aria-labelledby={`g-${g}`}>
-                <h2 id={`g-${g}`} className="font-display text-2xl font-bold">{g}</h2>
-                <ul className="mt-4 grid gap-3 md:grid-cols-2">
+                <h2 id={`g-${g}`} className="font-display text-2xl">{g}</h2>
+                <ul className="mt-4 grid border-t border-line md:grid-cols-2 md:gap-x-10">
                   {cat.integrations.filter((i) => i.category === g).map((i) => (
-                    <li key={i.slug} className="flex items-start justify-between gap-4 rounded-2xl border border-line bg-white p-4">
+                    <li key={i.slug} className="flex items-start justify-between gap-4 border-b border-line py-3.5">
                       <div>
                         <p className="font-semibold text-heading">{i.name}</p>
                         {i.note && <p className="mt-1 text-sm text-muted">{i.note}</p>}

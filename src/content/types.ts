@@ -13,8 +13,6 @@ export type PublishState = "draft" | "published";
 export type DivisionKey =
   | "automate"
   | "converse"
-  | "grow"
-  | "studio"
   | "relate"
   | "intelligence"
   | "partners";
@@ -112,7 +110,6 @@ export interface Industry {
   leakage: string[]; // where revenue/time leaks
   repetitiveTasks: string[];
   solutions: string[]; // ordered by fit
-  growth: string[]; // growth & marketing opportunities
   architecture: Flow;
   integrations: string[];
   kpis: string[];
@@ -132,33 +129,6 @@ export interface IndustryPack {
   outcomes: string[];
   package: PackageKey | "quoted";
   idealFor: string;
-}
-
-export interface GrowthService {
-  slug: string;
-  name: string;
-  division: DivisionKey;
-  status: Status;
-  summary: string;
-  problem: string;
-  approach: { title: string; detail: string }[];
-  deliverables: string[];
-  kpis: string[];
-  guardrails: string[];
-  pricing: { approach: string; tier: GrowTierKey | "quoted" | PackageKey };
-  faqs: Faq[];
-}
-
-export interface FrontierTopic {
-  slug: string;
-  name: string;
-  status: Status;
-  summary: string;
-  changing: string;
-  affects: string[];
-  doNow: string[];
-  offer: string;
-  related: string[]; // solution or growth slugs (prefixed "s:" or "g:")
 }
 
 export interface Template {
@@ -190,7 +160,6 @@ export interface Integration {
 }
 
 export type PackageKey = "launch" | "growth" | "scale" | "enterprise";
-export type GrowTierKey = "essentials" | "momentum" | "market_leader";
 
 export interface PricePoint {
   key: string; // e.g. "launch.setup"
@@ -218,14 +187,6 @@ export interface Package {
   allowances: string[];
   exclusions: string[];
   terms: string[];
-}
-
-export interface GrowTier {
-  key: GrowTierKey;
-  name: string;
-  forWho: string;
-  priceKey: string;
-  includes: string[];
 }
 
 export interface Resource {
@@ -257,8 +218,6 @@ export type ContentType =
   | "category"
   | "industry"
   | "pack"
-  | "growth"
-  | "frontier"
   | "template"
   | "integration"
   | "resource"

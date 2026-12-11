@@ -88,14 +88,12 @@ export const CUSTOMER_IMPACTS = [
   { key: "none", label: "Customers aren't really affected" },
 ] as const;
 
-export const GROWTH_GOALS = [
-  { key: "more_leads", label: "More enquiries and leads", service: "paid-media" },
-  { key: "conversion", label: "Convert more enquiries into sales", service: "conversion-optimisation" },
-  { key: "retention", label: "More repeat customers", service: "relationship-intelligence" },
-  { key: "ai_visibility", label: "Be recommended by AI assistants and Google", service: "ai-visibility-geo" },
-  { key: "content", label: "Consistent content and social presence", service: "content-studio" },
-  { key: "local", label: "Be found locally (Google Maps, 'near me')", service: "local-seo" },
-  { key: "messaging", label: "Market by WhatsApp / email without breaking privacy rules", service: "email-whatsapp-marketing" },
+export const DIGITAL_GAPS = [
+  { key: "paper", label: "Key work still runs on paper forms, registers or chits", solution: "paper-to-digital-processes" },
+  { key: "spreadsheets", label: "Spreadsheets are effectively our system", solution: "spreadsheet-to-system" },
+  { key: "legacy", label: "An old or unsupported system we need to replace or connect", solution: "legacy-modernisation-migration" },
+  { key: "disconnected", label: "Our systems don't talk to each other, and there is no overall plan", solution: "digital-transformation-roadmap" },
+  { key: "adoption", label: "Staff work around the systems we already pay for", solution: "digital-adoption-enablement" },
 ] as const;
 
 export const URGENCY = [
@@ -133,7 +131,7 @@ export const answersSchema = z.object({
   errorNotes: z.string().max(600).optional().default(""),
   customerImpact: z.array(z.enum(keys(CUSTOMER_IMPACTS))).default([]),
   customerNotes: z.string().max(600).optional().default(""),
-  growthGoals: z.array(z.enum(keys(GROWTH_GOALS))).default([]),
+  digitalGaps: z.array(z.enum(keys(DIGITAL_GAPS))).default([]),
   outcome: z.string().max(600).optional().default(""),
   urgency: z.enum(keys(URGENCY)),
   budget: z.enum(keys(BUDGETS)).default("unsure"),
@@ -160,7 +158,7 @@ export const STEP_FIELDS: Record<number, (keyof AssessmentAnswers)[]> = {
   5: ["frequency", "volumePerMonth", "minutesPerTask", "people"],
   6: ["errorFrequency", "errorImpact", "errorNotes"],
   7: ["customerImpact", "customerNotes"],
-  8: ["growthGoals"],
+  8: ["digitalGaps"],
   9: ["outcome", "urgency", "budget"],
 };
 export const TOTAL_STEPS = 10;

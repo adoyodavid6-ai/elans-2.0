@@ -13,7 +13,7 @@ export default function ErrorScreen({ error, reset }: { error: Error & { digest?
       actions={
         <>
           <button type="button" onClick={reset} className="inline-flex h-11 items-center rounded-full bg-brown px-5 text-sm font-semibold text-white hover:bg-brown-hover">Try again</button>
-          <a href="/portal" className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-espresso ring-1 ring-line">Back to the overview</a>
+          <a href="/portal" className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-espresso ring-1 ring-line">Back to the overview</a>
         </>
       }
     >

@@ -26,11 +26,11 @@ export default async function Confirmation({ params }: Props) {
   return (
     <Section>
       <Container className="max-w-2xl">
-        <div className="rounded-[2rem] border border-line bg-white p-6 text-center sm:p-10">
+        <div className="rounded-[4px] border border-line bg-surface p-6 text-center sm:p-10">
           <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${confirmed ? "bg-success-bg text-success" : "bg-warning-bg text-warning"}`}>
             <Icon name={confirmed ? "check" : "clock"} size={28} />
           </span>
-          <h1 className="mt-4 font-display text-3xl font-bold">{confirmed ? "You're booked" : "Waiting for payment"}</h1>
+          <h1 className="mt-4 font-display text-3xl">{confirmed ? "You're booked" : "Waiting for payment"}</h1>
           <p className="mt-2 text-muted">
             {meta?.name} · {when} EAT · {meta?.minutes} minutes
           </p>

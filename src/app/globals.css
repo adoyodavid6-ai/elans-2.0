@@ -1,89 +1,84 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Elans design tokens: wine theme (brand #6A012A, page #FCFCFC).
-   Token names predate the theme change (D-034): "brown" = brand wine,
-   "espresso" = deepest wine, "copper" = rose accent, "sand" = wine tint,
-   "ivory" = page background. Contrast (WCAG 2.2) on #FCFCFC:
-   espresso 18.4:1 · brown 12.4:1 · copper-ink 8.6:1 · graphite 15.1:1
-   copper 4.0:1 → large text (≥24px / 19px bold) and non-text UI only
-   (copper is 4.6:1 on espresso sections). White on brown 12.7:1.
+   Elans design tokens: midnight navy and teal (D-054).
+   Token names predate the theme (D-034/D-053) and are kept so every page follows:
+   "brown" = brand fill (teal), "copper"/"copper-ink" = accent/link teal,
+   "espresso"/"ivory" = strongest light text, "sand" = raised navy panel,
+   "wine-*" = the brand scale (now teal, dark tints at the low end).
+   Contrast (WCAG 2.2) on page #060B1A: text #C9D6EA 13.6:1 · heading #EAF1FB 17.4:1 ·
+   muted #8FA3C2 7.6:1 · link #5EEAD4 13.2:1. Brand fill #2DD4BF carries dark text #04201D (10.2:1).
    ------------------------------------------------------------------ */
 :root {
-  /* wine scale */
-  --wine-950: #2b0012;
-  --wine-900: #3f001b;
-  --wine-800: #540122;
-  --wine-700: #6a012a; /* brand */
-  --wine-600: #8c1d47;
-  --wine-500: #c25b80;
-  --wine-300: #e6a3ba;
-  --wine-200: #f0d6df;
-  --wine-100: #f6ecf0;
-  --wine-50: #fbf6f8;
+  color-scheme: dark;
+  /* brand scale (teal) */
+  --wine-950: #031614;
+  --wine-900: #062A27;
+  --wine-800: #0F766E;
+  --wine-700: #2DD4BF; /* brand */
+  --wine-600: #5EEAD4;
+  --wine-500: #14B8A6;
+  --wine-300: #99F6E4;
+  --wine-200: #134E4A;
+  --wine-100: #0E2A3A;
+  --wine-50: #0A1730;
 
-  /* teal scale (secondary: pale panels and blended rules; wine stays dominant) */
-  --teal-800: #005f5f;
-  --teal-700: #007d7d;
-  --teal-300: #7fcfcf;
-  --teal-100: #dcefef;
-  --teal-50: #eef7f7;
-  /* teal → wine blend used for the header accent line and horizontal rules */
-  --blend: linear-gradient(90deg, var(--teal-700), var(--wine-700));
-  --blend-soft: linear-gradient(90deg, rgb(0 125 125 / 0.45), rgb(106 1 42 / 0.45));
-  --blend-light: linear-gradient(90deg, var(--teal-300), var(--wine-300));
+  /* navy surfaces */
+  --navy-950: #060B1A;
+  --navy-900: #091228;
+  --navy-800: #0C1630;
+  --navy-700: #0F1B3A;
+  --navy-600: #1A2A4D;
+  --navy-500: #24375F;
+  --cyan: #22D3EE;
 
-  --espresso: var(--wine-950);
+  --paper: var(--navy-950);
+  --paper-2: var(--navy-800);
+  --paper-3: var(--navy-700);
+  --ink: #EAF1FB;
+  --teal-800: #C9D6EA;
+  --teal-700: #C9D6EA;
+  --teal-300: var(--navy-500);
+  --teal-100: var(--navy-700);
+  --teal-50: var(--navy-800);
+  --blend: linear-gradient(90deg, var(--wine-700), var(--cyan));
+  --blend-soft: linear-gradient(90deg, var(--navy-600), var(--navy-500));
+  --blend-light: linear-gradient(90deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.18));
+  --rule: var(--navy-600);
+
+  --espresso: var(--ink);
   --brown: var(--wine-700);
-  --brown-hover: var(--wine-800);
-  --copper: var(--wine-500);
+  --brown-hover: var(--wine-600);
+  --on-brand: #04201D;
+  --copper: var(--wine-700);
   --copper-ink: var(--wine-600);
-  --ivory: #fcfcfc;
-  --sand: var(--wine-100);
-  --sand-strong: var(--wine-200);
-  --graphite: #242424;
+  --ivory: var(--ink);
+  --sand: var(--navy-700);
+  --sand-strong: var(--navy-600);
+  --graphite: #C9D6EA;
   --white: #ffffff;
 
-  --success: #1f6f4a;
-  --success-bg: #e3f2ea;
-  --warning: #8a5a00;
-  --warning-bg: #fbf0d9;
-  --danger: #a1281f;
-  --danger-bg: #f9e3e0;
-  --info: #1d4f7a;
-  --info-bg: #e2edf7;
+  --success: #34D399;
+  --success-bg: rgb(52 211 153 / 0.12);
+  --warning: #FBBF24;
+  --warning-bg: rgb(251 191 36 / 0.12);
+  --danger: #F87171;
+  --danger-bg: rgb(248 113 113 / 0.12);
+  --info: #38BDF8;
+  --info-bg: rgb(56 189 248 / 0.12);
 
-  /* semantic surface tokens (portal/console flip these in dark mode) */
-  --bg: var(--ivory);
-  --surface: var(--white);
-  --surface-2: var(--wine-50);
+  --bg: var(--navy-950);
+  --surface: var(--navy-800);
+  --surface-2: var(--navy-900);
   --text: var(--graphite);
-  --text-muted: #5e5257;
-  --heading: var(--espresso);
-  --border: #ecdfe4;
-  --ring: var(--copper);
+  --text-muted: #8FA3C2;
+  --heading: var(--ink);
+  --border: var(--rule);
+  --ring: var(--wine-700);
 }
 
-[data-theme="dark"] {
-  --bg: #170b10;
-  --surface: #1f1218;
-  --surface-2: #2a1820;
-  --text: #f0e6ea;
-  --text-muted: #bfaab3;
-  --heading: #fbf2f5;
-  --border: #3d2530;
-  --brown: #a8325f;
-  --brown-hover: #b8406e;
-  --copper-ink: #f0a6c0;
-  --success-bg: #173426;
-  --success: #7fd1a8;
-  --warning-bg: #3a2c10;
-  --warning: #f0c36b;
-  --danger-bg: #3d1a17;
-  --danger: #f2a199;
-  --info-bg: #15283a;
-  --info: #9cc6ec;
-}
+/* The portal/console "dark" toggle: the whole product is dark now, so it keeps the same values. */
+[data-theme="dark"] { --bg: var(--navy-950); }
 
 @theme inline {
   --color-espresso: var(--espresso);
@@ -92,6 +87,14 @@
   --color-copper: var(--copper);
   --color-copper-ink: var(--copper-ink);
   --color-ivory: var(--ivory);
+  --color-on-brand: var(--on-brand);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+  --color-navy-500: var(--navy-500);
+  --color-cyan: var(--cyan);
   --color-sand: var(--sand);
   --color-sand-strong: var(--sand-strong);
   --color-graphite: var(--graphite);
@@ -126,22 +129,28 @@
   --color-info: var(--info);
   --color-info-bg: var(--info-bg);
 
-  /* One family throughout (D-042): Plus Jakarta Sans, variable 200–800. */
-  --font-display: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* D-054: one modern sans for headings and body (Inter), mono for figures (JetBrains Mono). */
+  --font-display: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-card: 1.25rem;
-  --shadow-soft: 0 1px 2px rgb(43 0 18 / 0.06), 0 8px 24px -12px rgb(43 0 18 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(43 0 18 / 0.08), 0 24px 48px -24px rgb(43 0 18 / 0.35);
+  /* Soft, modern corners and a teal glow on lift. */
+  --radius-card: 14px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
+  --shadow-soft: 0 1px 0 rgb(255 255 255 / 0.03) inset;
+  --shadow-lift: 0 0 0 1px rgb(45 212 191 / 0.18), 0 20px 50px -24px rgb(20 184 166 / 0.45);
 }
 
-/* Dark brand surfaces (sections, footer, feature panels): #6A012A. The rose accent is lifted to
-   wine-300 inside them so accent text stays readable (6.3:1); white text is 12.7:1. */
+/* Feature panels and bands: deep navy with a teal glow (D-054). */
 @utility surface-brand {
-  background-color: var(--wine-700);
-  --copper: var(--wine-300);
-  --copper-ink: var(--wine-300);
-  --ring: var(--wine-300);
+  background: radial-gradient(600px 260px at 50% 0%, rgb(45 212 191 / 0.22), transparent), linear-gradient(180deg, #0C2240, #081530);
+  border: 1px solid var(--navy-500);
+  --copper: var(--wine-600);
+  --copper-ink: var(--wine-600);
+  --ring: var(--wine-600);
 }
 
 /* Horizontal rules in the teal → wine blend. Use on elements with a single top or bottom border
@@ -152,6 +161,8 @@
 @utility bg-blend { background-image: var(--blend); }
 
 @layer base {
+/* Borders default to the hairline colour, not the text colour (Tailwind v4 default). */
+*, ::before, ::after { border-color: var(--border); }
 html { -webkit-text-size-adjust: 100%; }
 body {
   background: var(--bg);
@@ -162,8 +173,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4 { color: var(--heading); text-wrap: balance; }
-/* Display text: bolder and slightly tighter, as the sans replaces a serif for headings. */
-.font-display { letter-spacing: -0.022em; }
+/* Serif display text: normal weight carries it; no artificial tightening. */
+.font-display { letter-spacing: -0.035em; }
+h1.font-display, h2.font-display, h3.font-display, p.font-display { font-weight: 660 !important; }
+/* Brand fills carry dark ink, not white (white on teal fails contrast). */
+.bg-brown.text-white, .bg-brown .text-white { color: var(--on-brand); }
+a { text-underline-offset: 3px; }
+::selection { background: rgb(45 212 191 / 0.35); color: #fff; }
 /* Aligned figures in tables and money values. */
 table, .tabular-nums { font-variant-numeric: tabular-nums; }
 /* Fieldsets default to min-width: min-content, so a scrolling row inside one (e.g. booking dates)
@@ -187,7 +203,7 @@ p { text-wrap: pretty; }
 
 /* Long-form copy (resources, legal) */
 .prose-elans { max-width: 70ch; line-height: 1.7; }
-.prose-elans h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; font-size: 1.6rem; margin: 2.25rem 0 0.75rem; }
+.prose-elans h2 { font-family: var(--font-display); font-weight: 660; letter-spacing: -0.03em; font-size: 1.6rem; margin: 2.25rem 0 0.75rem; }
 .prose-elans h3 { font-weight: 650; font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
 .prose-elans p, .prose-elans ul, .prose-elans ol { margin: 0 0 1rem; }
 .prose-elans ul { list-style: disc; padding-left: 1.25rem; }
@@ -212,7 +228,7 @@ p { text-wrap: pretty; }
 
 @media print {
   .no-print { display: none !important; }
-  body { background: #fff; }
+  body { background: #fff; color: #111; }
   .print-break { break-before: page; }
 }
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getCatalogue } from "@/lib/content";
 import { Callout, CheckList, Container, Eyebrow, Section } from "@/components/ui/primitives";
-import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FinalCta } from "@/components/site/FinalCta";
 
@@ -26,13 +25,10 @@ export default async function Trust() {
           <Callout tone="neutral" title="Certifications">
             Elans does not currently hold SOC 2, ISO 27001 or similar certifications, and we will not display them until we do. We are happy to complete your security questionnaire.
           </Callout>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
             {sections.map((s) => (
-              <section key={s.title} className="rounded-[var(--radius-card)] border border-line bg-white p-6" aria-labelledby={`t-${s.icon}`}>
-                <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-sand text-brown"><Icon name={s.icon} /></span>
-                  <h2 id={`t-${s.icon}`} className="text-xl font-semibold text-heading">{s.title}</h2>
-                </div>
+              <section key={s.title} className="border-t border-espresso/70 pt-4 pb-2" aria-labelledby={`t-${s.icon}`}>
+                <h2 id={`t-${s.icon}`} className="font-display text-2xl text-heading">{s.title}</h2>
                 <CheckList className="mt-5 text-[0.95rem]" items={s.items} />
               </section>
             ))}
@@ -42,7 +38,7 @@ export default async function Trust() {
       <Section tone="sand">
         <Container className="max-w-3xl">
           <Eyebrow>Responsible disclosure</Eyebrow>
-          <h2 className="mt-2 font-display text-3xl font-bold">Found a security issue?</h2>
+          <h2 className="mt-2 font-display text-3xl">Found a security issue?</h2>
           <p className="mt-3 text-muted">Please report it through our contact form with the topic &quot;Security&quot;. We will acknowledge within two business days and keep you informed.</p>
         </Container>
       </Section>

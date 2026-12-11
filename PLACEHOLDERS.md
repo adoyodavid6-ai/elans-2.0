@@ -16,7 +16,6 @@ Ordered by the **earliest stage it blocks**. P0 = needed before or during Stage 
 | P1 | `{{PRICE_LAUNCH_SETUP}}` / `{{PRICE_LAUNCH_MONTHLY}}` | Pricing page | KES 120,000 / KES 20,000 | | |
 | P1 | `{{PRICE_GROWTH_SETUP}}` / `{{PRICE_GROWTH_MONTHLY}}` | Pricing page | KES 350,000 / KES 60,000 | | |
 | P1 | `{{PRICE_SCALE_SETUP}}` / `{{PRICE_SCALE_MONTHLY}}` | Pricing page | KES 600,000 / KES 120,000 + usage | | |
-| P1 | `{{PRICE_GROW_ESSENTIALS}}` / `_MOMENTUM` / `_MARKET_LEADER` | Pricing, Growth pages | — | | |
 | P1 | `{{PRICE_STRATEGY_SESSION}}`, `{{PRICE_DIAGNOSTIC}}`, `{{PRICE_SUPPORT_SESSION}}` | Pricing, Sessions | — | | |
 | P1 | `{{DISCOVERY_CALL_FREE?}}` | CTAs, Sessions | Free, 20 min, qualification only | | |
 | P1 | `{{CASE_STUDY_DATE}}` | Case Studies page | — (or hide date line) | | |

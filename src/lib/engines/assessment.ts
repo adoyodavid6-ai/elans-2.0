@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 import type { Catalogue } from "@/lib/content";
 import {
-  BUDGETS, COMPANY_SIZES, CUSTOMER_IMPACTS, ERROR_FREQUENCIES, ERROR_IMPACTS, FREQUENCIES, FUNCTIONS, GROWTH_GOALS, SOFTWARE, URGENCY,
+  BUDGETS, COMPANY_SIZES, CUSTOMER_IMPACTS, ERROR_FREQUENCIES, ERROR_IMPACTS, FREQUENCIES, DIGITAL_GAPS, FUNCTIONS, SOFTWARE, URGENCY,
   type AssessmentAnswers,
 } from "@/lib/core/assessment";
 import { detectExclusions, rankOpportunities, recommendPackage, CRITERIA, type ScoredOpportunity } from "@/lib/core/scoring";
@@ -33,7 +33,8 @@ export interface ReportSections {
   toldUs: { label: string; value: string }[];
   estimates: { label: string; value: string; formula: string }[];
   opportunities: ReportOpportunity[];
-  growth: { slug: string; name: string; href: string; hypothesis: string }[];
+  /** Digital transformation starting points (older reports stored `growth` instead and have no `digital`). */
+  digital?: { slug: string; name: string; href: string; hypothesis: string }[];
   exclusions: { topic: string; reason: string }[];
   package: { key: string; name: string; reason: string };
   nextSteps: string[];
@@ -53,7 +54,7 @@ const HOURLY_BY_SIZE: Record<string, number> = { "1-5": 450, "6-20": 550, "21-50
 const hypothesisSchema = z.object({
   summary: z.string().describe("Two or three sentences: the overall picture for this business, phrased as hypotheses to validate."),
   opportunities: z.array(z.object({ slug: z.string(), hypothesis: z.string().describe("One or two sentences on why this could help THIS business and what must be validated. No numbers that were not provided.") })),
-  growth: z.array(z.object({ slug: z.string(), hypothesis: z.string() })),
+  digital: z.array(z.object({ slug: z.string(), hypothesis: z.string() })),
 });
 
 function rulesHypothesis(a: AssessmentAnswers, o: ReportOpportunity, catSolution?: Catalogue["solutions"][number]) {
@@ -117,14 +118,18 @@ export async function buildReport(
     return { ...base, hypothesis: rulesHypothesis(a, base, s) };
   });
 
-  const growth = a.growthGoals
-    .map((g) => GROWTH_GOALS.find((x) => x.key === g))
+  const digital = a.digitalGaps
+    .map((g) => DIGITAL_GAPS.find((x) => x.key === g))
     .filter(Boolean)
+    .map((g) => ({ gap: g!, sol: cat.solutions.find((x) => x.slug === g!.solution) }))
+    .filter((x) => x.sol)
     .slice(0, 3)
-    .map((g) => {
-      const svc = cat.growthServices.find((s) => s.slug === g!.service)!;
-      return { slug: svc.slug, name: svc.name, href: `/growth/${svc.slug}`, hypothesis: `You want to ${g!.label.toLowerCase()}. ${svc.summary} To validate: your current channels, budget and baseline numbers.` };
-    });
+    .map(({ gap, sol }) => ({
+      slug: sol!.slug,
+      name: sol!.name,
+      href: `/solutions/${sol!.category}/${sol!.slug}`,
+      hypothesis: `You told us: ${gap.label.charAt(0).toLowerCase()}${gap.label.slice(1)}. ${sol!.summary} To validate: which processes and records are affected, who uses them, and what must keep running during the change.`,
+    }));
 
   let summary = `Your answers point to ${opportunities.length ? `${opportunities[0].name} as the strongest starting point` : "no single catalogue solution as a clear fit, which usually means a custom design"}. These are hypotheses based on your answers. A Strategy Session or Automation Diagnostic would confirm volumes, data quality and the right owner metric.`;
   let generator = "rules";
@@ -138,7 +143,7 @@ export async function buildReport(
       maxTokens: 2500,
       instructions:
         "You write short, careful hypotheses for a preliminary automation report for a business in Kenya/East Africa. Use UK English. Never invent figures, savings or guarantees. Phrase everything as a hypothesis to validate. Do not give legal, tax, clinical or credit advice. Keep each hypothesis under 60 words.",
-      task: `Write a summary and one hypothesis for each listed opportunity and growth service. Opportunities: ${JSON.stringify(opportunities.map((o) => ({ slug: o.slug, name: o.name, rationale: o.rationale })))}. Growth services: ${JSON.stringify(growth.map((g) => ({ slug: g.slug, name: g.name })))}.`,
+      task: `Write a summary and one hypothesis for each listed automation opportunity and digital transformation service. Opportunities: ${JSON.stringify(opportunities.map((o) => ({ slug: o.slug, name: o.name, rationale: o.rationale })))}. Digital transformation services: ${JSON.stringify(digital.map((g) => ({ slug: g.slug, name: g.name })))}.`,
       untrusted: { industry: industry?.name, companySize: a.companySize, functions: a.functions, tasks: a.tasks, tasksOther: a.tasksOther, frequency: a.frequency, volumePerMonth: a.volumePerMonth, minutesPerTask: a.minutesPerTask, errorFrequency: a.errorFrequency, errorImpact: a.errorImpact, customerImpact: a.customerImpact, outcome: a.outcome },
       schema: hypothesisSchema,
     });
@@ -148,8 +153,8 @@ export async function buildReport(
         const o = opportunities.find((x) => x.slug === h.slug);
         if (o && h.hypothesis.length > 20) o.hypothesis = h.hypothesis;
       }
-      for (const h of ai.data.growth) {
-        const g = growth.find((x) => x.slug === h.slug);
+      for (const h of ai.data.digital) {
+        const g = digital.find((x) => x.slug === h.slug);
         if (g && h.hypothesis.length > 20) g.hypothesis = h.hypothesis;
       }
       generator = `${ai.meta.model} · ${ai.meta.promptKey}@${ai.meta.promptVersion}`;
@@ -166,7 +171,7 @@ export async function buildReport(
     { label: "How often", value: `${label(FREQUENCIES, a.frequency)}, about ${formatNumber(a.volumePerMonth)} times a month, ${a.minutesPerTask} minutes each, ${a.people} people involved` },
     { label: "Errors and rework", value: `${label(ERROR_FREQUENCIES, a.errorFrequency)}; impact: ${label(ERROR_IMPACTS, a.errorImpact)}` },
     { label: "Customer impact", value: a.customerImpact.map((c) => label(CUSTOMER_IMPACTS, c)).join(", ") || "None reported" },
-    { label: "Growth goals", value: a.growthGoals.map((g) => label(GROWTH_GOALS, g)).join(", ") || "None selected" },
+    { label: "Systems and data", value: a.digitalGaps.map((g) => label(DIGITAL_GAPS, g)).join(", ") || "None selected" },
     { label: "Urgency and budget", value: `${label(URGENCY, a.urgency)}; ${label(BUDGETS, a.budget)}` },
     ...(a.outcome ? [{ label: "Desired outcome", value: a.outcome }] : []),
   ];
@@ -181,7 +186,7 @@ export async function buildReport(
     toldUs,
     estimates,
     opportunities,
-    growth,
+    digital,
     exclusions,
     package: { key: pkg.key, name: pkgObj.name, reason: pkg.reason },
     nextSteps: [

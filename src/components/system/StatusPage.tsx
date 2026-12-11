@@ -15,7 +15,7 @@ export function StatusPage({ code, title, children, actions }: { code: string; t
           {actions ?? (
             <>
               <Link href="/" className="inline-flex h-11 items-center rounded-full bg-brown px-5 text-sm font-semibold text-white hover:bg-brown-hover">Go to the home page</Link>
-              <Link href="/solutions" className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-espresso ring-1 ring-line hover:bg-sand/40">Browse solutions</Link>
+              <Link href="/solutions" className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-espresso ring-1 ring-line hover:bg-sand/40">Browse solutions</Link>
               <Link href="/contact" className="inline-flex h-11 items-center rounded-full px-5 text-sm font-semibold text-copper-ink hover:underline">Contact us</Link>
             </>
           )}

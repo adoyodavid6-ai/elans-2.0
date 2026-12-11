@@ -72,7 +72,7 @@ describe("opportunity scoring", () => {
   const answers: AssessmentAnswers = answersSchema.parse({
     industry: "education", companySize: "51-200", functions: ["payments", "collections"], software: ["mpesa-daraja", "csv-excel"],
     tasks: ["Matching fee payments", "Chasing fee balances"], frequency: "daily", volumePerMonth: 1500, minutesPerTask: 4, people: 2,
-    errorFrequency: "often", errorImpact: "medium", customerImpact: ["complaints"], growthGoals: ["retention"], urgency: "now",
+    errorFrequency: "often", errorImpact: "medium", customerImpact: ["complaints"], digitalGaps: ["spreadsheets"], urgency: "now",
   });
   it("ranks the obviously relevant solutions first", () => {
     const fit = seed.industries.find((i) => i.slug === "education")!.solutions;
@@ -84,7 +84,7 @@ describe("opportunity scoring", () => {
     const a = answersSchema.parse({
       industry: "general-smes", companySize: "21-50", functions: ["transformation", "records"], software: ["paper", "csv-excel"],
       tasks: ["Paper forms for approvals", "Too many spreadsheets that one person knows"], frequency: "daily", volumePerMonth: 400, minutesPerTask: 10, people: 3,
-      errorFrequency: "often", errorImpact: "medium", customerImpact: [], growthGoals: [], urgency: "quarter",
+      errorFrequency: "often", errorImpact: "medium", customerImpact: [], digitalGaps: [], urgency: "quarter",
     });
     const fit = seed.industries.find((i) => i.slug === "general-smes")!.solutions;
     const top = rankOpportunities(seed.solutions, a, DEFAULT_WEIGHTS, 5, fit).map((o) => o.solution);

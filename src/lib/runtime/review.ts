@@ -4,7 +4,9 @@ import { onExtractionReviewed } from "@/lib/solutions/etims/workflow";
 import { onMatchReviewed } from "@/lib/solutions/recon/workflow";
 import { sendSupplierRequest } from "@/lib/solutions/etims/workflow";
 import { sendReceipt } from "@/lib/solutions/recon/workflow";
-import { settleRunIfDone } from "./engine";
+import { loadInstance, settleRunIfDone } from "./engine";
+import { actionPerformer, actionRejectedHandler } from "@/lib/agents/registry";
+import { onEscalationDecided } from "@/lib/solutions/collections/agent";
 
 /** Applies a human review decision and continues the workflow that was waiting on it. */
 export async function applyReviewDecision(tx: Tx, itemId: string, d: { decision: "accept" | "correct" | "reject"; correction?: string; by: string }) {
@@ -23,6 +25,9 @@ export async function applyReviewDecision(tx: Tx, itemId: string, d: { decision:
     await onExtractionReviewed(tx, item as never, { decision: d.decision, corrected: parsed as never });
   } else if (item.kind === "recon.match") {
     await onMatchReviewed(tx, item as never, { decision: d.decision, receivableId: parsed.receivableId as string | undefined });
+  } else if (item.kind === "collections.escalation") {
+    await onEscalationDecided(tx, item, { resume: d.decision !== "reject", note: String(parsed.note ?? ""), by: d.by });
+    await settleRunIfDone(tx, item.run_id);
   } else {
     await settleRunIfDone(tx, item.run_id);
   }
@@ -38,6 +43,12 @@ export async function applyApprovalDecision(tx: Tx, approvalId: string, d: { app
   if (d.approve) {
     if (a.action_type === "etims.supplier_request") await sendSupplierRequest(tx, a.tenant_id, a.engine_instance_id, proposed as never);
     if (a.action_type === "recon.send_receipt") await sendReceipt(tx, proposed.txnId as string, (proposed.to as string) ?? null, proposed.message as string);
+  }
+  // Agent Kit actions (D-051): performed or remembered as rejected by the agent that proposed them.
+  const agentAction = d.approve ? actionPerformer(a.action_type) : actionRejectedHandler(a.action_type);
+  if (agentAction && a.engine_instance_id) {
+    const inst = await loadInstance(tx, a.engine_instance_id);
+    if (inst) await agentAction(tx, inst, proposed, { runId: a.run_id, by: d.by });
   }
   if (a.run_id) await settleRunIfDone(tx, a.run_id);
   return { ok: true, message: d.approve ? "Approved and sent" : "Rejected" };
