@@ -17,7 +17,13 @@ if (!adminUrl || !appUrl) throw new Error("Set DATABASE_URL and DATABASE_ADMIN_U
 
 const target = new URL(adminUrl);
 const dbName = target.pathname.slice(1);
-const appRole = decodeURIComponent(new URL(appUrl).username);
+// Poolers that route by username (Supabase Supavisor) use "<role>.<project-ref>"; the role itself is the part before the dot.
+const poolerRole = (u: string) => {
+  const url = new URL(u);
+  const name = decodeURIComponent(url.username);
+  return url.hostname.endsWith(".pooler.supabase.com") ? name.split(".")[0] : name;
+};
+const appRole = poolerRole(appUrl);
 const appPassword = decodeURIComponent(new URL(appUrl).password);
 
 async function main() {
@@ -53,7 +59,7 @@ async function main() {
   const role = await db`select 1 from pg_roles where rolname = ${appRole}`;
   if (!role.length) await db.unsafe(`create role "${appRole}" login password '${appPassword.replace(/'/g, "''")}' nobypassrls`);
   else if (urls.derived) await db.unsafe(`alter role "${appRole}" with login password '${appPassword.replace(/'/g, "''")}' nobypassrls`); // keep in sync with SESSION_SECRET
-  if (appRole === decodeURIComponent(target.username)) console.warn("WARNING: the app connection uses the owner role, so row-level security is bypassed. Use a separate app role (see README).");
+  if (appRole === poolerRole(adminUrl!)) console.warn("WARNING: the app connection uses the owner role, so row-level security is bypassed. Use a separate app role (see README).");
   await db`create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())`;
   const dir = path.join(process.cwd(), "db", "migrations");
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
