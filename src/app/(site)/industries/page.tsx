@@ -18,10 +18,10 @@ export default async function IndustriesPage() {
       <PageHeader crumbs={[{ href: "/", label: "Home" }, { label: "Industries" }]} eyebrow="Industry pathways" title="Built around how your sector works" lead="Each industry page sets out the specific challenges, the leaks, the automations that pay back first and the compliance points that matter, in Kenya and beyond." />
       <Section className="pt-10 sm:pt-12">
         <Container>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {cat.industries.map((i) => (
               <li key={i.slug}>
-                <Link href={`/industries/${i.slug}`} className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
+                <Link href={`/industries/${i.slug}`} className="group flex h-full flex-col border-t border-espresso/70 pt-4 pb-2">
                   <h2 className="text-lg font-semibold text-heading group-hover:underline">{i.name}</h2>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{i.summary}</p>
                   <p className="mt-4 flex items-center gap-1 text-sm font-semibold text-copper-ink">
@@ -36,15 +36,15 @@ export default async function IndustriesPage() {
       <Section tone="sand" id="packs" labelledBy="packs-h">
         <Container>
           <Eyebrow>Industry Packs</Eyebrow>
-          <h2 id="packs-h" className="mt-2 font-display text-3xl font-bold">
+          <h2 id="packs-h" className="mt-2 font-display text-3xl">
             Bundled solutions for your sector
           </h2>
           <p className="mt-3 max-w-2xl text-muted">Packs combine the solutions that work best together in a sector, delivered as one programme with one owner metric per workflow.</p>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             {cat.packs.map((p) => (
-              <li key={p.slug} className="relative flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6">
+              <li key={p.slug} className="relative flex flex-col border-t border-espresso/70 pt-4 pb-2">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-copper-ink">{cat.industries.find((i) => i.slug === p.industry)?.short}</p>
+                  <p className="text-xs font-medium text-muted">{cat.industries.find((i) => i.slug === p.industry)?.short}</p>
                   <StatusBadge status={p.status} />
                 </div>
                 <h3 className="mt-2 text-lg font-semibold text-heading">
@@ -53,7 +53,7 @@ export default async function IndustriesPage() {
                   </Link>
                 </h3>
                 <p className="mt-2 flex-1 text-sm text-muted">{p.summary}</p>
-                <div className="rule-blend-soft mt-4 border-t pt-3">
+                <div className="mt-4 border-t pt-3">
                   <PackageFrom cat={cat} pkg={p.package} compact className="text-xs" />
                 </div>
               </li>

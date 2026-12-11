@@ -61,13 +61,13 @@ export default async function SolutionsPage() {
       </Section>
       <Section tone="sand" labelledBy="by-function">
         <Container>
-          <h2 id="by-function" className="font-display text-2xl font-bold">
+          <h2 id="by-function" className="font-display text-2xl">
             Browse by business function
           </h2>
           <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {cat.categoryGroups.map((g) => (
               <div key={g.key}>
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-copper-ink">{g.name}</p>
+                <p className="text-xs font-medium text-muted">{g.name}</p>
                 <ul className="mt-2 space-y-1.5">
                   {cat.categories
                     .filter((c) => c.group === g.key)

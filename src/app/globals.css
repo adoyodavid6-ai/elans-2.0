@@ -22,26 +22,31 @@
   --wine-100: #f6ecf0;
   --wine-50: #fbf6f8;
 
-  /* teal scale (secondary: pale panels and blended rules; wine stays dominant) */
-  --teal-800: #005f5f;
-  --teal-700: #007d7d;
-  --teal-300: #7fcfcf;
-  --teal-100: #dcefef;
-  --teal-50: #eef7f7;
-  /* teal → wine blend used for the header accent line and horizontal rules */
-  --blend: linear-gradient(90deg, var(--teal-700), var(--wine-700));
-  --blend-soft: linear-gradient(90deg, rgb(0 125 125 / 0.45), rgb(106 1 42 / 0.45));
-  --blend-light: linear-gradient(90deg, var(--teal-300), var(--wine-300));
+  /* Neutral "paper" scale (D-053). The old teal names now point at neutrals so existing
+     panels read as plain paper; rules are solid hairlines, not gradients. */
+  --paper: #fbfaf7;
+  --paper-2: #f4f1ec;
+  --paper-3: #e9e4dc;
+  --ink: #1d1a17;
+  --teal-800: #3b3632;
+  --teal-700: #3b3632;
+  --teal-300: #cfc8be;
+  --teal-100: var(--paper-3);
+  --teal-50: var(--paper-2);
+  --blend: linear-gradient(90deg, var(--rule), var(--rule));
+  --blend-soft: linear-gradient(90deg, var(--rule), var(--rule));
+  --blend-light: linear-gradient(90deg, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.25));
+  --rule: #ddd6cc;
 
-  --espresso: var(--wine-950);
+  --espresso: var(--ink);
   --brown: var(--wine-700);
   --brown-hover: var(--wine-800);
   --copper: var(--wine-500);
   --copper-ink: var(--wine-600);
-  --ivory: #fcfcfc;
-  --sand: var(--wine-100);
-  --sand-strong: var(--wine-200);
-  --graphite: #242424;
+  --ivory: var(--paper);
+  --sand: var(--paper-2);
+  --sand-strong: var(--paper-3);
+  --graphite: #2a2622;
   --white: #ffffff;
 
   --success: #1f6f4a;
@@ -58,9 +63,9 @@
   --surface: var(--white);
   --surface-2: var(--wine-50);
   --text: var(--graphite);
-  --text-muted: #5e5257;
-  --heading: var(--espresso);
-  --border: #ecdfe4;
+  --text-muted: #5f5952;
+  --heading: var(--ink);
+  --border: var(--rule);
   --ring: var(--copper);
 }
 
@@ -126,13 +131,19 @@
   --color-info: var(--info);
   --color-info-bg: var(--info-bg);
 
-  /* One family throughout (D-042): Plus Jakarta Sans, variable 200–800. */
-  --font-display: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* D-053: serif headings (Source Serif 4), plain sans body (IBM Plex Sans), mono for figures. */
+  --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-card: 1.25rem;
-  --shadow-soft: 0 1px 2px rgb(43 0 18 / 0.06), 0 8px 24px -12px rgb(43 0 18 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(43 0 18 / 0.08), 0 24px 48px -24px rgb(43 0 18 / 0.35);
+  /* Small corners and flat surfaces everywhere (the Tailwind radius scale is capped too). */
+  --radius-card: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+  --shadow-soft: none;
+  --shadow-lift: 0 1px 0 var(--rule), 0 10px 24px -18px rgb(29 26 23 / 0.35);
 }
 
 /* Dark brand surfaces (sections, footer, feature panels): #6A012A. The rose accent is lifted to
@@ -152,6 +163,8 @@
 @utility bg-blend { background-image: var(--blend); }
 
 @layer base {
+/* Borders default to the hairline colour, not the text colour (Tailwind v4 default). */
+*, ::before, ::after { border-color: var(--border); }
 html { -webkit-text-size-adjust: 100%; }
 body {
   background: var(--bg);
@@ -162,8 +175,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4 { color: var(--heading); text-wrap: balance; }
-/* Display text: bolder and slightly tighter, as the sans replaces a serif for headings. */
-.font-display { letter-spacing: -0.022em; }
+/* Serif display text: normal weight carries it; no artificial tightening. */
+.font-display { letter-spacing: -0.01em; font-optical-sizing: auto; }
+h1.font-display, h2.font-display, h3.font-display, p.font-display { font-weight: 560 !important; }
+a { text-underline-offset: 3px; }
+::selection { background: var(--wine-200); color: var(--ink); }
 /* Aligned figures in tables and money values. */
 table, .tabular-nums { font-variant-numeric: tabular-nums; }
 /* Fieldsets default to min-width: min-content, so a scrolling row inside one (e.g. booking dates)
@@ -187,7 +203,7 @@ p { text-wrap: pretty; }
 
 /* Long-form copy (resources, legal) */
 .prose-elans { max-width: 70ch; line-height: 1.7; }
-.prose-elans h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; font-size: 1.6rem; margin: 2.25rem 0 0.75rem; }
+.prose-elans h2 { font-family: var(--font-display); font-weight: 560; letter-spacing: -0.01em; font-size: 1.6rem; margin: 2.25rem 0 0.75rem; }
 .prose-elans h3 { font-weight: 650; font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
 .prose-elans p, .prose-elans ul, .prose-elans ol { margin: 0 0 1rem; }
 .prose-elans ul { list-style: disc; padding-left: 1.25rem; }

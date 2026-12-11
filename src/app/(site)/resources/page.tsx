@@ -24,9 +24,9 @@ export default async function Resources() {
               <li key={c}><Pill tone="white">{c}</Pill></li>
             ))}
           </ul>
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {list.map((r) => (
-              <li key={r.slug} className="relative flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6 transition hover:shadow-[var(--shadow-soft)]">
+              <li key={r.slug} className="relative flex flex-col border-t border-espresso/70 pt-4 pb-2">
                 <div className="flex items-center gap-2 text-xs text-muted">
                   <Pill tone="copper">{KIND[r.kind]}</Pill> {r.readingMinutes} min read
                 </div>

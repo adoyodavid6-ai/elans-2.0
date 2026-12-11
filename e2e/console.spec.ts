@@ -92,6 +92,7 @@ test.describe("staff console", () => {
   test("command palette opens with the keyboard", async ({ page }, info) => {
     test.skip(isMobile(page), "keyboard shortcut is for desktop");
     await signIn(page, await account("admin", `${info.project.name}-kbd`));
+    await page.waitForLoadState("networkidle");
     await page.keyboard.press("ControlOrMeta+k");
     await expect(page.getByPlaceholder(/Search|Type/).first()).toBeVisible();
   });

@@ -16,7 +16,7 @@ export function MiniRoi({ setup, monthly }: { setup: number; monthly: number }) 
         <label htmlFor={id} className="text-sm font-medium text-sand">
           {label}
         </label>
-        <output htmlFor={id} className="font-display text-lg font-bold text-ivory">
+        <output htmlFor={id} className="font-display text-lg text-ivory">
           {formatNumber(value)}
           {suffix}
         </output>
@@ -25,7 +25,7 @@ export function MiniRoi({ setup, monthly }: { setup: number; monthly: number }) 
     </div>
   );
   return (
-    <div className="grid gap-8 rounded-[2rem] surface-brand p-6 text-sand lg:grid-cols-2 lg:p-10">
+    <div className="grid gap-8 rounded-[4px] surface-brand p-6 text-sand lg:grid-cols-2 lg:p-10">
       <div className="space-y-6">
         {field("roi-tasks", "Times the task happens each month", tasks, setTasks, 50, 5000, 50, "")}
         {field("roi-min", "Minutes per task", minutes, setMinutes, 1, 60, 1, " min")}
@@ -40,8 +40,8 @@ export function MiniRoi({ setup, monthly }: { setup: number; monthly: number }) 
           ["Payback", r.paybackMonths === null ? "Not reached" : `${formatNumber(r.paybackMonths, 1)} months`, "On these inputs"],
         ].map(([l, v, h]) => (
           <div key={l} className="rounded-2xl bg-white/6 p-4 ring-1 ring-white/10">
-            <p className="text-xs uppercase tracking-wide text-sand/70">{l}</p>
-            <p className="mt-1 font-display text-2xl font-bold text-ivory">{v}</p>
+            <p className="text-xs text-sand/70">{l}</p>
+            <p className="mt-1 font-display text-2xl text-ivory">{v}</p>
             <p className="text-xs text-sand/85">{h}</p>
           </div>
         ))}

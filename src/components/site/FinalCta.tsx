@@ -1,25 +1,27 @@
+import Link from "next/link";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 
-export function FinalCta({ title = "Find your three biggest automation opportunities this week.", body = "Ten minutes, free, with a scored report you keep. Or talk it through with us in a Strategy Session." }: { title?: string; body?: string }) {
+/** Closing note on inner pages: a plain line of text and two ways forward, not a coloured banner. */
+export function FinalCta({ title = "Want to know where automation would pay back first?", body = "The free assessment takes about ten minutes and gives you a scored report. Or book a call and talk it through." }: { title?: string; body?: string }) {
   return (
-    <section className="bg-brown text-ivory" aria-labelledby="final-cta-h">
-      <Container className="flex flex-col items-start gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
+    <section className="border-t border-line bg-sand" aria-labelledby="final-cta-h">
+      <Container wide className="flex flex-col items-start gap-6 py-12 sm:py-14 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <h2 id="final-cta-h" className="font-display text-3xl font-bold leading-tight text-ivory sm:text-4xl">
+          <h2 id="final-cta-h" className="font-display text-[1.75rem] leading-tight text-heading">
             {title}
           </h2>
-          <p className="mt-3 text-lg text-sand/85">{body}</p>
+          <p className="mt-2 text-muted">{body}</p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/assessment" variant="light" size="lg" icon="arrow-right">
-            Start the assessment
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <ButtonLink href="/assessment">Take the free assessment</ButtonLink>
+          <ButtonLink href="/sessions" variant="secondary">
+            Book a call
           </ButtonLink>
-          <ButtonLink href="/sessions" variant="outline-light" size="lg">
-            Book a session
-          </ButtonLink>
+          <Link href="/contact" className="text-sm text-muted underline decoration-espresso/30 hover:text-espresso sm:ml-2">
+            or send a message
+          </Link>
         </div>
       </Container>
     </section>
   );
 }
-

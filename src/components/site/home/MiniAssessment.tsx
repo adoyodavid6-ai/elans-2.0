@@ -38,12 +38,12 @@ export function MiniAssessment({ industries, options }: { industries: { slug: st
   }, [pain, industry, options]);
 
   return (
-    <div className="grid gap-8 rounded-[2rem] border border-line bg-white p-6 shadow-[var(--shadow-soft)] lg:grid-cols-[1fr_1.1fr] lg:p-10">
+    <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
       <div>
-        <label htmlFor="mini-industry" className="text-sm font-semibold text-heading">
+        <label htmlFor="mini-industry" className="text-sm font-medium text-heading">
           1. Your industry
         </label>
-        <select id="mini-industry" value={industry} onChange={(e) => setIndustry(e.target.value)} className="mt-2 h-12 w-full rounded-xl border border-line bg-ivory px-3 text-[0.95rem]">
+        <select id="mini-industry" value={industry} onChange={(e) => setIndustry(e.target.value)} className="mt-2 h-11 w-full rounded-[3px] border border-espresso/25 bg-white px-3 text-[0.95rem]">
           {industries.map((i) => (
             <option key={i.slug} value={i.slug}>
               {i.short}
@@ -51,7 +51,7 @@ export function MiniAssessment({ industries, options }: { industries: { slug: st
           ))}
         </select>
         <fieldset className="mt-6">
-          <legend className="text-sm font-semibold text-heading">2. Your biggest headache right now</legend>
+          <legend className="text-sm font-medium text-heading">2. What costs you most right now</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {PAINS.map((p) => (
               <button
@@ -59,9 +59,9 @@ export function MiniAssessment({ industries, options }: { industries: { slug: st
                 type="button"
                 aria-pressed={pain === p.key}
                 onClick={() => setPain(p.key)}
-                className={cx("flex items-center gap-2.5 rounded-xl border px-3 py-3 text-left text-sm font-medium transition", pain === p.key ? "border-brown bg-brown text-white" : "border-line bg-ivory text-espresso hover:border-sand-strong")}
+                className={cx("flex items-center gap-2.5 rounded-[3px] border px-3 py-2.5 text-left text-sm transition-colors", pain === p.key ? "border-brown bg-brown text-white" : "border-espresso/20 bg-white text-espresso hover:border-espresso/50")}
               >
-                <Icon name={p.icon} size={18} />
+                <span aria-hidden className={cx("h-3.5 w-3.5 shrink-0 rounded-full border", pain === p.key ? "border-white bg-white/90" : "border-espresso/40")} />
                 {p.label}
               </button>
             ))}
@@ -69,29 +69,28 @@ export function MiniAssessment({ industries, options }: { industries: { slug: st
         </fieldset>
       </div>
       <div aria-live="polite" className="flex flex-col">
-        <p className="text-sm font-semibold text-heading">3. Where we would start</p>
+        <p className="text-sm font-medium text-heading">3. Where we would usually start</p>
         {!pain ? (
-          <div className="mt-2 flex flex-1 items-center justify-center rounded-2xl border border-dashed border-line bg-ivory p-8 text-center text-sm text-muted">Pick a headache to see the solutions that usually help first.</div>
+          <div className="mt-2 flex flex-1 items-center border-y border-dashed border-line py-8 text-sm text-muted">Pick a problem on the left.</div>
         ) : (
-          <ul className="mt-2 space-y-3">
+          <ol className="mt-2 divide-y divide-line border-y border-line">
             {results.map((r, i) => (
               <li key={r.slug}>
-                <Link href={r.href} className="group flex gap-4 rounded-2xl border border-line bg-ivory p-4 hover:border-sand-strong hover:bg-white">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full surface-brand font-display text-sm font-bold text-ivory">{i + 1}</span>
+                <Link href={r.href} className="group flex gap-4 py-4">
+                  <span className="w-5 shrink-0 font-mono text-sm text-muted">{i + 1}.</span>
                   <span>
-                    <span className="block font-semibold text-heading group-hover:underline">{r.name}</span>
+                    <span className="block font-medium text-heading group-hover:text-brown group-hover:underline">{r.name}</span>
                     <span className="mt-0.5 block text-sm text-muted">{r.summary}</span>
                   </span>
                 </Link>
               </li>
             ))}
-          </ul>
+          </ol>
         )}
         <div className="mt-auto pt-6">
-          <Link href={`/assessment?industry=${industry}`} className="inline-flex h-11 items-center gap-2 rounded-full bg-brown px-5 text-sm font-semibold text-white hover:bg-brown-hover">
-            Get your full scored report (free, 10 minutes) <Icon name="arrow-right" size={16} />
+          <Link href={`/assessment?industry=${industry}`} className="inline-flex h-10 items-center rounded-[3px] bg-brown px-4 text-sm font-medium text-white hover:bg-brown-hover">
+            Get the full scored report (free, about 10 minutes)
           </Link>
-          <p className="mt-2 text-xs text-muted">This quick view is a starting point, not a recommendation. The full assessment scores each opportunity and shows its reasoning.</p>
         </div>
       </div>
     </div>

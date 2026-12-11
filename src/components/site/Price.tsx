@@ -11,8 +11,8 @@ export function priceLabel(cat: Catalogue, key: string) {
 
 export function IndicativeTag() {
   return (
-    <abbr title="Suggested starting price, pending final confirmation. Your quote confirms the actual price." className="ml-1 inline-block cursor-help whitespace-nowrap rounded bg-sand px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-muted no-underline">
-      Indicative
+    <abbr title="Suggested starting price, pending final confirmation. Your quote confirms the actual price." className="ml-1.5 inline-block cursor-help whitespace-nowrap text-xs italic text-muted no-underline">
+      indicative
     </abbr>
   );
 }

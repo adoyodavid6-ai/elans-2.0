@@ -4,34 +4,46 @@ import type { SiteSettings } from "@/content/seed/settings";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   const cols = [
-    { title: "Solutions", links: [["/solutions", "All solutions"], ["/solutions/tax-compliance/etims-compliance-reconciliation", "eTIMS compliance"], ["/solutions/customer-service/whatsapp-sales-support-agent", "WhatsApp agents"], ["/solutions/payments-reconciliation/mpesa-bank-reconciliation", "M-Pesa reconciliation"], ["/solutions/digital-transformation", "Digital transformation"], ["/templates", "Template library"], ["/integrations", "Integrations"]] },
-    { title: "Industries", links: [["/industries/healthcare", "Healthcare"], ["/industries/saccos-lenders", "SACCOs & lenders"], ["/industries/education", "Education"], ["/industries/property-management", "Property"], ["/industries/retail-ecommerce", "Retail"], ["/industries", "All industries"]] },
-    { title: "Transformation & tools", links: [["/solutions/digital-transformation/digital-transformation-roadmap", "Transformation roadmap"], ["/solutions/digital-transformation/spreadsheet-to-system", "Spreadsheet to system"], ["/solutions/custom-agents", "Custom AI agents"], ["/assessment", "AI Opportunity Assessment"], ["/roi", "ROI calculators"], ["/resources", "Resources"]] },
-    { title: "Company", links: [["/about", "About"], ["/how-it-works", "How it works"], ["/case-studies", "Case studies"], ["/partners", "Partners"], ["/trust", "Trust & security"], ["/careers", "Careers"], ["/contact", "Contact"]] },
+    { title: "Work we do", links: [["/solutions", "All solutions"], ["/solutions/tax-compliance/etims-compliance-reconciliation", "eTIMS checks"], ["/solutions/payments-reconciliation/mpesa-bank-reconciliation", "M-Pesa reconciliation"], ["/solutions/customer-service/whatsapp-sales-support-agent", "WhatsApp agents"], ["/solutions/digital-transformation", "Digital transformation"], ["/solutions/custom-agents", "Custom systems"]] },
+    { title: "Industries", links: [["/industries/healthcare", "Healthcare"], ["/industries/saccos-lenders", "SACCOs & lenders"], ["/industries/education", "Schools"], ["/industries/property-management", "Property"], ["/industries/retail-ecommerce", "Retail"], ["/industries", "All industries"]] },
+    { title: "Before you buy", links: [["/assessment", "Free assessment"], ["/roi", "ROI calculators"], ["/pricing", "Pricing"], ["/templates", "Templates"], ["/integrations", "Integrations"], ["/resources", "Guides"]] },
+    { title: "Elans", links: [["/about", "About"], ["/how-it-works", "How we work"], ["/trust", "Security & privacy"], ["/partners", "Partners"], ["/careers", "Careers"], ["/contact", "Contact"]] },
   ];
   return (
-    <footer className="no-print surface-brand rule-blend-light border-t text-sand" aria-labelledby="footer-heading">
+    <footer className="no-print border-t border-line bg-sand" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
-      <div className="mx-auto max-w-[88rem] px-4 pb-28 pt-16 sm:px-6 md:pb-12 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
-          <div>
-            <Wordmark tone="light" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-sand/80">{settings.tagline} AI automation and digital transformation for businesses in Kenya, East Africa and beyond.</p>
-            <p className="mt-4 text-sm text-sand/70">{settings.address}</p>
-            {settings.email && <p className="text-sm text-sand/70">{settings.email}</p>}
-            <Link href="/contact" className="mt-4 inline-block text-sm font-semibold text-copper hover:underline">
-              Contact us →
-            </Link>
+      <div className="mx-auto max-w-[88rem] px-4 pb-28 pt-14 sm:px-6 md:pb-10 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+          <div className="max-w-xs text-sm leading-relaxed text-muted">
+            <Wordmark />
+            <p className="mt-4">AI automation and digital transformation for businesses in Kenya and East Africa.</p>
+            <p className="mt-3">
+              {settings.address}
+              {settings.email && (
+                <>
+                  <br />
+                  <a href={`mailto:${settings.email}`} className="text-espresso underline decoration-espresso/30 hover:decoration-espresso">
+                    {settings.email}
+                  </a>
+                </>
+              )}
+              {settings.phone && (
+                <>
+                  <br />
+                  {settings.phone}
+                </>
+              )}
+            </p>
           </div>
           {cols.map((c) => (
             <div key={c.title}>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-copper">{c.title}</p>
-              <ul className="mt-3 space-y-2">
+              <p className="text-sm font-medium text-heading">{c.title}</p>
+              <ul className="mt-3 space-y-1.5">
                 {c.links.map(([href, label]) => (
                   <li key={href}>
-                    <Link href={href} className="text-sm text-sand/85 hover:text-ivory">
+                    <Link href={href} className="text-sm text-muted hover:text-espresso hover:underline">
                       {label}
                     </Link>
                   </li>
@@ -40,15 +52,15 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             </div>
           ))}
         </div>
-        <div className="rule-blend-light mt-12 flex flex-col gap-4 border-t pt-6 text-xs text-sand/65 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-5 text-xs text-muted md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} Elans{settings.legalEntity ? ` · ${settings.legalEntity}` : ""}. We do not use client data to train AI models.
+            © {new Date().getFullYear()} Elans{settings.legalEntity ? ` · ${settings.legalEntity}` : ""}. Client data is never used to train AI models.
             {settings.odpcRegistration ? ` ODPC registration ${settings.odpcRegistration}.` : ""}
           </p>
           <ul className="flex flex-wrap gap-4">
             {[["/legal/privacy", "Privacy"], ["/legal/terms", "Terms"], ["/legal/cookies", "Cookies"], ["/legal/dpa", "Data processing"], ["/legal/acceptable-use", "Acceptable use"]].map(([h, l]) => (
               <li key={h}>
-                <Link href={h} className="hover:text-ivory">
+                <Link href={h} className="hover:text-espresso hover:underline">
                   {l}
                 </Link>
               </li>
@@ -62,12 +74,12 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
 export function MobileCtaBar() {
   return (
-    <div className="no-print rule-blend fixed inset-x-0 bottom-0 z-30 border-t bg-ivory/95 p-3 backdrop-blur md:hidden">
+    <div className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ivory/95 p-3 backdrop-blur md:hidden">
       <div className="flex gap-2">
-        <Link href="/assessment" className="flex h-11 flex-1 items-center justify-center rounded-full bg-brown text-sm font-semibold text-white">
-          Find opportunities
+        <Link href="/assessment" className="flex h-11 flex-1 items-center justify-center rounded-[3px] bg-brown text-sm font-medium text-white">
+          Free assessment
         </Link>
-        <Link href="/sessions" className="flex h-11 flex-1 items-center justify-center rounded-full bg-white text-sm font-semibold text-espresso ring-1 ring-line">
+        <Link href="/sessions" className="flex h-11 flex-1 items-center justify-center rounded-[3px] bg-white text-sm font-medium text-espresso ring-1 ring-inset ring-espresso/25">
           Book a call
         </Link>
       </div>

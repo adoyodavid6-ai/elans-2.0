@@ -37,7 +37,7 @@ export function TreeMark({ concept = "a", size = 32, title, onBrand = false }: {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" {...label}>
       {/* On #6A012A surfaces the tile is lifted with a translucent white so the mark keeps its edge. */}
-      <rect width="48" height="48" rx="12" fill={onBrand ? "#FFFFFF" : "#6A012A"} fillOpacity={onBrand ? 0.14 : 1} />
+      <rect width="48" height="48" rx="7" fill={onBrand ? "#FFFFFF" : "#6A012A"} fillOpacity={onBrand ? 0.14 : 1} />
       <circle cx="24" cy="17" r="10.5" fill="#E6A3BA" />
       <circle cx="16.5" cy="21" r="6" fill="#E6A3BA" />
       <circle cx="31.5" cy="21" r="6" fill="#E6A3BA" />
@@ -51,8 +51,8 @@ export function TreeMark({ concept = "a", size = 32, title, onBrand = false }: {
 export function Wordmark({ concept = "a", className = "", tone = "dark" }: { concept?: LogoConcept; className?: string; tone?: "dark" | "light" }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <TreeMark concept={concept} size={32} onBrand={tone === "light"} />
-      <span className={`font-display text-[1.4rem] font-extrabold tracking-[-0.03em] ${tone === "light" ? "text-ivory" : "text-espresso"}`}>
+      <TreeMark concept={concept} size={28} onBrand={tone === "light"} />
+      <span className={`font-display text-[1.45rem] font-semibold tracking-[-0.01em] ${tone === "light" ? "text-ivory" : "text-espresso"}`}>
         Elans
       </span>
     </span>
