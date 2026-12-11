@@ -66,7 +66,7 @@ export function Header({ menus }: { menus: MegaMenu[] }) {
   ];
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-ivory">
       <div className="relative mx-auto flex h-16 max-w-[88rem] items-center gap-6 px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Elans home" className="shrink-0">
           <Wordmark />
