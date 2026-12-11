@@ -137,6 +137,64 @@ export async function generateStructured<S extends z.ZodType>(opts: {
   }
 }
 
+export type AgentTurnResult =
+  | { ok: true; message: Anthropic.Message; meta: AiCallMeta }
+  | { ok: false; reason: "unavailable" | "budget" | "refusal" | "error"; detail?: string };
+
+/**
+ * One turn of an agent's tool loop (used by the Agent Kit in src/lib/agents). The kit owns the loop, so every
+ * tool call can be checked, gated for approval and written to the run ledger before the next turn.
+ * Tools are strict (inputs always match their schema); tool choice stays "auto", because current models
+ * reject forced tool choice. Spend is metered against the same monthly budgets as every other call.
+ */
+export async function agentTurn(opts: {
+  promptKey: string;
+  promptVersion: string;
+  system: string;
+  messages: Anthropic.MessageParam[];
+  tools: Anthropic.Tool[];
+  model?: "primary" | "fast";
+  effort?: "low" | "medium" | "high";
+  budgetScope: "public" | "tenant" | "internal";
+}): Promise<AgentTurnResult> {
+  if (!aiAvailable()) return { ok: false, reason: "unavailable" };
+  if (spent(opts.budgetScope) >= budgetFor(opts.budgetScope)) return { ok: false, reason: "budget" };
+  const model = MODELS[opts.model ?? "primary"];
+  const started = Date.now();
+  try {
+    const res = await anthropic().messages.create({
+      model,
+      max_tokens: 16000,
+      system: [{ type: "text", text: opts.system, cache_control: { type: "ephemeral" } }],
+      tools: opts.tools,
+      tool_choice: { type: "auto" },
+      output_config: { effort: opts.effort ?? "medium" },
+      messages: opts.messages,
+    });
+    const cost = costUsd(model, res.usage.input_tokens, res.usage.output_tokens);
+    addSpend(opts.budgetScope, cost);
+    if (res.stop_reason === "refusal") return { ok: false, reason: "refusal" };
+    return {
+      ok: true,
+      message: res,
+      meta: {
+        promptKey: opts.promptKey,
+        promptVersion: opts.promptVersion,
+        model,
+        inputHash: sha256(JSON.stringify(opts.messages.at(-1) ?? null)).slice(0, 24),
+        inputTokens: res.usage.input_tokens,
+        outputTokens: res.usage.output_tokens,
+        costUsd: cost,
+        durationMs: Date.now() - started,
+      },
+    };
+  } catch (e) {
+    if (e instanceof Anthropic.RateLimitError) return { ok: false, reason: "error", detail: "rate_limited" };
+    if (e instanceof Anthropic.APIError) return { ok: false, reason: "error", detail: `api_${e.status}` };
+    return { ok: false, reason: "error", detail: (e as Error).message };
+  }
+}
+
 /** Free-text answer with the server-side web search tool (used for the AI Visibility Check sample). */
 export async function answerWithWebSearch(question: string, budgetScope: "public" | "internal"): Promise<AiResult<{ text: string; sources: { url: string; title: string }[] }>> {
   if (!aiAvailable()) return { ok: false, reason: "unavailable" };

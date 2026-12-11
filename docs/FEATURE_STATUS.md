@@ -56,6 +56,7 @@ accreditation exist. **Needs credentials** = code path exists, switched off unti
 | Image/PDF invoice extraction | Needs credentials | Uses Claude vision with `ANTHROPIC_API_KEY`; without it every field goes to human review |
 | M-Pesa & bank reconciliation (CSV import, matching, confirmations, receipts) | Working (CSV) / Needs credentials (live Daraja feed) | |
 | WhatsApp Sales & Support agent with simulator and take-over | Working (simulator) / Needs credentials (WhatsApp Cloud API) | Meta business verification required |
+| Collections & Receivables agent (daily round of overdue invoices, staged English/Swahili reminders you approve, customer-reply handling: promises, disputes, "already paid", hand-off to your team) | Working (rules mode) / Needs credentials (AI mode) | Built on the Agent Kit (D-051). Claude chooses the steps when `ANTHROPIC_API_KEY` is set; policy checks run in code either way. Reminders go out over the outbox (WhatsApp delivery needs Meta credentials) |
 | Approvals with editable messages; autonomy per action type; kill switches (automation and account) | Working | |
 | Workflow health, run step ledger (audit trail) | Working | |
 | Campaigns & Studio content sign-off | Working | Content generation itself is done by the Elans team |

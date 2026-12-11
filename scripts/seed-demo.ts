@@ -6,6 +6,8 @@ import { DEMO_BUYER_PIN, generateInvoices } from "@/lib/solutions/etims/samples"
 import { importStatement, type StatementRow } from "@/lib/solutions/recon/workflow";
 import { converseRespond, type ConverseConfig } from "@/lib/solutions/converse/agent";
 import { applyApprovalDecision, applyReviewDecision } from "@/lib/runtime/review";
+import { handleCustomerReply, runCollectionsSweep } from "@/lib/solutions/collections/agent";
+import { eatDate } from "@/lib/solutions/collections/policy";
 
 /**
  * Illustrative demo tenant ("Demo Hardware & Supplies Ltd"). Rebuilt on every seed.
@@ -78,6 +80,16 @@ const RECEIVABLES = [
   ["INV-1044", "Omondi & Sons", "254703030303", "ACC-2219", 54000],
 ] as const;
 
+// The collections agent's debtor book: older unpaid invoices from before the reconciliation pilot.
+const DEBTORS = [
+  ["INV-1012", "Wanjiku Hardware Stores", "254710987654", 84500, 68],
+  ["INV-1018", "Mwangi Contractors", "254720456789", 37200, 44],
+  ["INV-1021", "Achieng Fundi Works", "254731222333", 15800, 29],
+  ["INV-1025", "Kipchumba Farm Supplies", "254742555666", 22400, 19],
+  ["INV-1027", "Halima Interiors", "254753777888", 9600, 8],
+  ["INV-1029", "Baraka Welding", "254764999000", 13250, 4],
+] as const;
+
 async function chat(tx: Tx, inst: EngineInstance, tenantId: string, lines: string[], i: number) {
   const [conv] = await tx<{ id: string }[]>`insert into conversations (tenant_id, engine_instance_id, channel, visitor_ref, meta, created_at, updated_at)
     values (${tenantId}, ${inst.id}, 'whatsapp', ${`+2547${String(10000000 + i * 1234567).slice(0, 8)}`}, ${tx.json({ simulated: true })}, now() - ${`${(7 - i) * 9} hours`}::interval, now() - ${`${(7 - i) * 9} hours`}::interval) returning id`;
@@ -105,7 +117,7 @@ export async function seedDemoTenant(db: postgres.Sql, tenantId: string) {
   delete process.env.ANTHROPIC_API_KEY; // the demo is built in rules mode: deterministic and free
   await db.begin(async (tx) => {
     await tx`select set_config('app.tenant_id', ${tenantId}, true)`;
-    for (const t of ["follow_ups", "relationship_profiles", "studio_items", "campaigns", "recon_transactions", "recon_receivables",
+    for (const t of ["collection_events", "follow_ups", "relationship_profiles", "studio_items", "campaigns", "recon_transactions", "recon_receivables",
       "etims_suppliers", "etims_invoices", "incidents", "approvals", "review_items", "run_steps", "runs", "connections", "engine_instances",
       "ticket_messages", "tickets", "documents", "invoices", "usage_events", "subscriptions", "onboarding_tasks", "projects", "dpa_requests",
       "messages", "handoffs", "conversations", "outbox", "audit_log", "invites"]) {
@@ -132,11 +144,26 @@ export async function seedDemoTenant(db: postgres.Sql, tenantId: string) {
     for (const inv of invoices.slice(0, 26)) await processInvoice(tx, etims, { source: inv.id.charCodeAt(inv.id.length - 1) % 2 ? "whatsapp" : "email", filename: `${inv.id}.txt (synthetic)`, text: inv.text });
 
     // Recon: receivables then a statement import.
-    for (const [number, name, phone, acct, amount] of RECEIVABLES) {
+    // Due dates relative to today so the collections agent always has a realistic spread of ages.
+    const DUE_DAYS_AGO = [75, 52, 40, 33, 26, 18, 12, 9, 5, 3, 2, 1, -5];
+    for (const [i, [number, name, phone, acct, amount]] of RECEIVABLES.entries()) {
       await tx`insert into recon_receivables (tenant_id, engine_instance_id, number, customer_name, customer_phone, account_ref, amount, balance, due_date)
-        values (${tenantId}, ${recon.id}, ${number}, ${name}, ${phone}, ${acct}, ${amount}, ${amount}, '2026-10-31')`;
+        values (${tenantId}, ${recon.id}, ${number}, ${name}, ${phone}, ${acct}, ${amount}, ${amount}, current_date - ${DUE_DAYS_AGO[i] ?? 10}::int)`;
     }
     await importStatement(tx, recon, STATEMENT, "mpesa_statement");
+
+    // Collections: the agent's daily round (rules mode, at 10:00 Nairobi time) and two customer replies.
+    const collections = await ins("collections-receivables", "Collections & Receivables Agent", "Days sales outstanding (DSO): 48 days in the Sept 2026 debtor book", null, null,
+      { businessName: BUSINESS, paybill: CONVERSE_CONFIG.paybill, channel: "whatsapp", language: "auto", minDaysBetweenContacts: 3, maxDaysOverdue: 60, quietStartHour: 20, quietEndHour: 8 },
+      { "collections.send_reminder": "approve", "collections.send_reply": "auto" }, "proving");
+    for (const [number, name, phone, amount, daysAgo] of DEBTORS) {
+      await tx`insert into recon_receivables (tenant_id, engine_instance_id, number, customer_name, customer_phone, account_ref, amount, balance, due_date)
+        values (${tenantId}, ${collections.id}, ${number}, ${name}, ${phone}, ${`ACC-${number.slice(4)}`}, ${amount}, ${amount}, current_date - ${daysAgo}::int)`;
+    }
+    const tenAm = new Date(`${eatDate(new Date())}T07:00:00Z`);
+    await runCollectionsSweep(tx, collections, { trigger: "manual", now: tenAm, forceRules: true });
+    await handleCustomerReply(tx, collections, { phone: "254720456789", text: "Pole kwa kuchelewa, nitalipa ijumaa", messageRef: "demo-1", now: tenAm, forceRules: true });
+    await handleCustomerReply(tx, collections, { phone: "254731222333", text: "I already paid this last week, code TJK2AB34CD", messageRef: "demo-2", now: tenAm, forceRules: true });
 
     // Converse: scripted customer chats answered by the real agent.
     for (const [i, lines] of CHATS.entries()) await chat(tx, agent, tenantId, lines, i);

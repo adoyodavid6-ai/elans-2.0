@@ -67,7 +67,11 @@ run("row-level security", () => {
   });
 
   it("runtime tables are isolated too", async () => {
-    const rows = await as(A, (tx) => tx`select id from engine_instances union all select id from etims_invoices union all select id from conversations`);
+    const rows = await as(A, (tx) => tx`select id from engine_instances union all select id from etims_invoices union all select id from conversations union all select id from collection_events`);
     expect(rows.length).toBe(0);
+  });
+
+  it("the agents' scheduler function refuses to run outside system context", async () => {
+    await expect(as(A, (tx) => tx`select * from collections_instances()`)).rejects.toThrow(/not permitted/);
   });
 });

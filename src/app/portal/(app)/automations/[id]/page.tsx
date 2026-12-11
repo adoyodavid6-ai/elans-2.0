@@ -7,6 +7,7 @@ import { Badge, PageTitle, Panel, Table } from "@/components/app/AppShell";
 import { relTime } from "@/lib/ops/data";
 import { EtimsWorkspace } from "@/components/portal/EtimsWorkspace";
 import { ReconWorkspace } from "@/components/portal/ReconWorkspace";
+import { CollectionsWorkspace } from "@/components/portal/CollectionsWorkspace";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> };
 
@@ -14,13 +15,17 @@ const ACTIONS: Record<string, { key: string; label: string; help: string }[]> = 
   "etims-compliance-reconciliation": [{ key: "etims.supplier_request", label: "Send supplier correction requests", help: "WhatsApp/email to suppliers whose invoices fail the eTIMS check" }],
   "mpesa-bank-reconciliation": [{ key: "recon.send_receipt", label: "Send customer receipts", help: "WhatsApp/SMS receipt after a payment is matched" }],
   "whatsapp-sales-support-agent": [{ key: "converse.reply", label: "Reply to customers", help: "Answers grounded in your catalogue; discounts and refunds always go to a person" }],
+  "collections-receivables": [
+    { key: "collections.send_reminder", label: "Send payment reminders", help: "Polite reminders for overdue invoices; policy rules (stages, spacing, quiet hours, no threats) apply either way" },
+    { key: "collections.send_reply", label: "Reply to customers about invoices", help: "Short acknowledgements of promises, payment claims and disputes" },
+  ],
 };
 
 export default async function AutomationPage({ params, searchParams }: Props) {
   const { id } = await params;
   const { tab } = await searchParams;
   const c = await portal();
-  const keyword = { etims: "etims-compliance-reconciliation", reconciliation: "mpesa-bank-reconciliation", whatsapp: "whatsapp-sales-support-agent" }[id];
+  const keyword = { etims: "etims-compliance-reconciliation", reconciliation: "mpesa-bank-reconciliation", whatsapp: "whatsapp-sales-support-agent", collections: "collections-receivables" }[id];
   if (keyword) {
     const inst = await c.db(async (tx) => (await tx<{ id: string }[]>`select id from engine_instances where solution_slug = ${keyword} limit 1`)[0]);
     if (inst) redirect(`/portal/automations/${inst.id}`);
@@ -52,6 +57,7 @@ export default async function AutomationPage({ params, searchParams }: Props) {
       </nav>
       {active === "work" && inst.solution_slug === "etims-compliance-reconciliation" && <EtimsWorkspace ctx={c} instanceId={id} />}
       {active === "work" && inst.solution_slug === "mpesa-bank-reconciliation" && <ReconWorkspace ctx={c} instanceId={id} />}
+      {active === "work" && inst.solution_slug === "collections-receivables" && <CollectionsWorkspace ctx={c} instanceId={id} />}
       {active === "work" && inst.solution_slug === "whatsapp-sales-support-agent" && (
         <Panel><p className="text-sm">This agent&apos;s conversations live in <Link href="/portal/conversations" className="font-semibold text-copper-ink underline">Agents & Conversations</Link>, including the WhatsApp simulator, handovers and take-over.</p></Panel>
       )}
