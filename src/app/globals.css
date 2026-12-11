@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Elans design tokens: wine theme (brand #6A012A, page #FCFCFC).
+   Token names predate the theme change (D-034): "brown" = brand wine,
+   "espresso" = deepest wine, "copper" = rose accent, "sand" = wine tint,
+   "ivory" = page background. Contrast (WCAG 2.2) on #FCFCFC:
+   espresso 18.4:1 · brown 12.4:1 · copper-ink 8.6:1 · graphite 15.1:1
+   copper 4.0:1 → large text (≥24px / 19px bold) and non-text UI only
+   (copper is 4.6:1 on espresso sections). White on brown 12.7:1.
+   ------------------------------------------------------------------ */
+:root {
+  /* wine scale */
+  --wine-950: #2b0012;
+  --wine-900: #3f001b;
+  --wine-800: #540122;
+  --wine-700: #6a012a; /* brand */
+  --wine-600: #8c1d47;
+  --wine-500: #c25b80;
+  --wine-300: #e6a3ba;
+  --wine-200: #f0d6df;
+  --wine-100: #f6ecf0;
+  --wine-50: #fbf6f8;
+
+  /* teal scale (secondary: pale panels and blended rules; wine stays dominant) */
+  --teal-800: #005f5f;
+  --teal-700: #007d7d;
+  --teal-300: #7fcfcf;
+  --teal-100: #dcefef;
+  --teal-50: #eef7f7;
+  /* teal → wine blend used for the header accent line and horizontal rules */
+  --blend: linear-gradient(90deg, var(--teal-700), var(--wine-700));
+  --blend-soft: linear-gradient(90deg, rgb(0 125 125 / 0.45), rgb(106 1 42 / 0.45));
+  --blend-light: linear-gradient(90deg, var(--teal-300), var(--wine-300));
+
+  --espresso: var(--wine-950);
+  --brown: var(--wine-700);
+  --brown-hover: var(--wine-800);
+  --copper: var(--wine-500);
+  --copper-ink: var(--wine-600);
+  --ivory: #fcfcfc;
+  --sand: var(--wine-100);
+  --sand-strong: var(--wine-200);
+  --graphite: #242424;
+  --white: #ffffff;
+
+  --success: #1f6f4a;
+  --success-bg: #e3f2ea;
+  --warning: #8a5a00;
+  --warning-bg: #fbf0d9;
+  --danger: #a1281f;
+  --danger-bg: #f9e3e0;
+  --info: #1d4f7a;
+  --info-bg: #e2edf7;
+
+  /* semantic surface tokens (portal/console flip these in dark mode) */
+  --bg: var(--ivory);
+  --surface: var(--white);
+  --surface-2: var(--wine-50);
+  --text: var(--graphite);
+  --text-muted: #5e5257;
+  --heading: var(--espresso);
+  --border: #ecdfe4;
+  --ring: var(--copper);
+}
+
+[data-theme="dark"] {
+  --bg: #170b10;
+  --surface: #1f1218;
+  --surface-2: #2a1820;
+  --text: #f0e6ea;
+  --text-muted: #bfaab3;
+  --heading: #fbf2f5;
+  --border: #3d2530;
+  --brown: #a8325f;
+  --brown-hover: #b8406e;
+  --copper-ink: #f0a6c0;
+  --success-bg: #173426;
+  --success: #7fd1a8;
+  --warning-bg: #3a2c10;
+  --warning: #f0c36b;
+  --danger-bg: #3d1a17;
+  --danger: #f2a199;
+  --info-bg: #15283a;
+  --info: #9cc6ec;
+}
+
+@theme inline {
+  --color-espresso: var(--espresso);
+  --color-brown: var(--brown);
+  --color-brown-hover: var(--brown-hover);
+  --color-copper: var(--copper);
+  --color-copper-ink: var(--copper-ink);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-sand-strong: var(--sand-strong);
+  --color-graphite: var(--graphite);
+  --color-wine-950: var(--wine-950);
+  --color-wine-900: var(--wine-900);
+  --color-wine-800: var(--wine-800);
+  --color-wine-700: var(--wine-700);
+  --color-wine-600: var(--wine-600);
+  --color-wine-500: var(--wine-500);
+  --color-wine-300: var(--wine-300);
+  --color-wine-200: var(--wine-200);
+  --color-wine-100: var(--wine-100);
+  --color-wine-50: var(--wine-50);
+  --color-teal-800: var(--teal-800);
+  --color-teal-700: var(--teal-700);
+  --color-teal-300: var(--teal-300);
+  --color-teal-100: var(--teal-100);
+  --color-teal-50: var(--teal-50);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-heading: var(--heading);
+  --color-line: var(--border);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  /* One family throughout (D-042): Plus Jakarta Sans, variable 200–800. */
+  --font-display: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(43 0 18 / 0.06), 0 8px 24px -12px rgb(43 0 18 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(43 0 18 / 0.08), 0 24px 48px -24px rgb(43 0 18 / 0.35);
+}
+
+/* Dark brand surfaces (sections, footer, feature panels): #6A012A. The rose accent is lifted to
+   wine-300 inside them so accent text stays readable (6.3:1); white text is 12.7:1. */
+@utility surface-brand {
+  background-color: var(--wine-700);
+  --copper: var(--wine-300);
+  --copper-ink: var(--wine-300);
+  --ring: var(--wine-300);
+}
+
+/* Horizontal rules in the teal → wine blend. Use on elements with a single top or bottom border
+   (border-image ignores border-radius, so never on rounded boxes). */
+@utility rule-blend { border-image: var(--blend) 1; }
+@utility rule-blend-soft { border-image: var(--blend-soft) 1; }
+@utility rule-blend-light { border-image: var(--blend-light) 1; }
+@utility bg-blend { background-image: var(--blend); }
+
+@layer base {
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { color: var(--heading); text-wrap: balance; }
+/* Display text: bolder and slightly tighter, as the sans replaces a serif for headings. */
+.font-display { letter-spacing: -0.022em; }
+/* Aligned figures in tables and money values. */
+table, .tabular-nums { font-variant-numeric: tabular-nums; }
+/* Fieldsets default to min-width: min-content, so a scrolling row inside one (e.g. booking dates)
+   would stretch the form past the screen. Let them shrink like any block. */
+fieldset { min-width: 0; }
+/* Grid items may shrink below their content's min width (prevents mobile overflow). */
+.grid > * { min-width: 0; }
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute; left: -999px; top: 0.5rem; z-index: 100;
+  background: var(--espresso); color: var(--ivory); padding: 0.75rem 1rem; border-radius: 0.5rem;
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* Long-form copy (resources, legal) */
+.prose-elans { max-width: 70ch; line-height: 1.7; }
+.prose-elans h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; font-size: 1.6rem; margin: 2.25rem 0 0.75rem; }
+.prose-elans h3 { font-weight: 650; font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+.prose-elans p, .prose-elans ul, .prose-elans ol { margin: 0 0 1rem; }
+.prose-elans ul { list-style: disc; padding-left: 1.25rem; }
+.prose-elans ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-elans li { margin: 0.35rem 0; }
+.prose-elans a { color: var(--copper-ink); text-decoration: underline; text-underline-offset: 3px; }
+.prose-elans strong { color: var(--heading); }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes flow-dash { to { stroke-dashoffset: -24; } }
+.flow-line { stroke-dasharray: 6 6; animation: flow-dash 1.6s linear infinite; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-break { break-before: page; }
+}
+
+/* Documents (quotations, contracts, receipts): A4/Letter page on screen and in print. */
+.doc-page { width: 100%; max-width: 210mm; min-height: 297mm; padding: 14mm; box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 12px 32px -16px rgb(0 0 0 / 0.25); overflow: hidden; }
+.doc-page[data-paper="Letter"] { max-width: 8.5in; min-height: 11in; }
+.doc-md p { margin: 0 0 0.5rem; }
+.doc-md p:last-child { margin-bottom: 0; }
+.doc-md ul { list-style: disc; padding-left: 1.2rem; }
+.doc-md strong { font-weight: 700; }
+@media print {
+  @page { size: A4; margin: 0; }
+  /* Only on pages that contain a document; other pages (reports) print normally. */
+  body:has(.doc-print-root) * { visibility: hidden; }
+  body:has(.doc-print-root) .doc-print-root, body:has(.doc-print-root) .doc-print-root * { visibility: visible; }
+  body:has(.doc-print-root) .doc-print-root { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  .doc-page { box-shadow: none; max-width: none; width: 210mm; min-height: 297mm; }
+  .doc-page[data-paper="Letter"] { width: 8.5in; min-height: 11in; }
+}
