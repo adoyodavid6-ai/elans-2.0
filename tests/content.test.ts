@@ -3,7 +3,6 @@ import { seed } from "@/content/seed";
 import { completeness } from "@/lib/content/completeness";
 
 const solutionSlugs = new Set(seed.solutions.map((s) => s.slug));
-const growthSlugs = new Set(seed.growthServices.map((g) => g.slug));
 const packSlugs = new Set(seed.packs.map((p) => p.slug));
 const industrySlugs = new Set(seed.industries.map((i) => i.slug));
 const integrationSlugs = new Set(seed.integrations.map((i) => i.slug));
@@ -29,7 +28,7 @@ describe("catalogue integrity", () => {
       for (const i of s.industries) if (!industrySlugs.has(i)) problems.push(`${s.slug}: industry ${i}`);
       for (const i of s.integrations) if (!integrationSlugs.has(i)) problems.push(`${s.slug}: integration ${i}`);
       for (const r of s.related)
-        if (!solutionSlugs.has(r) && !growthSlugs.has(r) && !packSlugs.has(r)) problems.push(`${s.slug}: related ${r}`);
+        if (!solutionSlugs.has(r) && !packSlugs.has(r)) problems.push(`${s.slug}: related ${r}`);
     }
     for (const ind of seed.industries) {
       for (const s of ind.solutions) if (!solutionSlugs.has(s)) problems.push(`${ind.slug}: solution ${s}`);
@@ -44,20 +43,14 @@ describe("catalogue integrity", () => {
       for (const i of t.integrations) if (!integrationSlugs.has(i)) problems.push(`template ${t.slug}: integration ${i}`);
       if (t.solution && !solutionSlugs.has(t.solution)) problems.push(`template ${t.slug}: solution ${t.solution}`);
     }
-    for (const f of seed.frontierTopics)
-      for (const r of f.related) {
-        const [kind, slug] = r.split(":");
-        if (kind === "s" ? !solutionSlugs.has(slug) : !growthSlugs.has(slug)) problems.push(`frontier ${f.slug}: ${r}`);
-      }
     for (const r of seed.resources) for (const s of r.related) if (!solutionSlugs.has(s)) problems.push(`resource ${r.slug}: ${s}`);
     for (const e of seed.examples) if (!solutionSlugs.has(e.solution)) problems.push(`example ${e.slug}: ${e.solution}`);
     expect(problems).toEqual([]);
   });
 
-  it("has 21 industries, 11 packs, 10 frontier topics and 29 categories (28 + digital transformation)", () => {
+  it("has 21 industries, 11 packs and 29 categories (28 + digital transformation)", () => {
     expect(seed.industries.length).toBe(21);
     expect(seed.packs.length).toBe(11);
-    expect(seed.frontierTopics.length).toBe(10);
     expect(seed.categories.length).toBe(29);
   });
 
@@ -71,5 +64,15 @@ describe("catalogue integrity", () => {
     for (const banned of ["soc 2", "iso 27001", "certified partner", "trusted by", "official partner"]) {
       expect(text.includes(banned), banned).toBe(false);
     }
+  });
+
+  it("is an AI automation and digital transformation catalogue only (D-052)", () => {
+    const divisions = seed.divisions.map((d) => d.key as string);
+    expect(divisions).not.toContain("grow");
+    expect(divisions).not.toContain("studio");
+    for (const s of seed.solutions) expect(divisions, s.slug).toContain(s.division);
+    expect(seed.solutions.filter((s) => s.category === "digital-transformation").length).toBe(5);
+    const text = JSON.stringify(seed);
+    for (const gone of [/\/growth\b/, /\/frontier\b/, /Elans Grow\b/, /Elans Studio\b/]) expect(gone.test(text), String(gone)).toBe(false);
   });
 });

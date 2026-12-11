@@ -7,7 +7,7 @@ import { test } from "@playwright/test";
  */
 test.skip(!process.env.E2E_DIAGNOSE, "diagnostic only");
 
-const PAGES = ["/", "/resources", "/roi/master", "/assessment", "/case-studies", "/growth/ai-visibility-check", "/solutions", "/pricing", "/portal", "/portal/automations", "/portal/conversations"];
+const PAGES = ["/", "/resources", "/roi/master", "/assessment", "/case-studies", "/solutions/digital-transformation", "/solutions", "/pricing", "/portal", "/portal/automations", "/portal/conversations"];
 
 test("hydration mismatch diagnostic", async ({ page, context }) => {
   test.setTimeout(600_000);

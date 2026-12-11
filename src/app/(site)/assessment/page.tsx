@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { AssessmentWizard } from "@/components/assessment/AssessmentWizard";
 import { Icon } from "@/components/ui/Icon";
 
-export const metadata: Metadata = { title: "AI Opportunity Assessment (free)", description: "A free 10-minute assessment that scores your automation and growth opportunities with the Elans Opportunity Score and explains its reasoning. Contact details only at the end.", alternates: { canonical: "/assessment" } };
+export const metadata: Metadata = { title: "AI Opportunity Assessment (free)", description: "A free 10-minute assessment that scores your automation and digital transformation opportunities with the Elans Opportunity Score and explains its reasoning. Contact details only at the end.", alternates: { canonical: "/assessment" } };
 
 type Props = { searchParams: Promise<Record<string, string | undefined>> };
 

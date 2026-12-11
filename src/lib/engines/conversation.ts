@@ -32,7 +32,7 @@ export function detectLang(text: string): Lang {
 
 const T = {
   greeting: {
-    en: "Hello! I'm the Elans assistant. I can explain our automation and growth solutions, prices, or help you book a call. What does your business do?",
+    en: "Hello! I'm the Elans assistant. I can explain our AI automation and digital transformation solutions, prices, or help you book a call. What does your business do?",
     sw: "Habari! Mimi ni msaidizi wa Elans. Ninaweza kueleza huduma zetu za automation na ukuaji wa biashara, bei, au kukusaidia kupanga mazungumzo. Biashara yako inafanya nini?",
   },
   handoverOpen: {
@@ -85,7 +85,6 @@ function corpus(cat: Catalogue): Doc[] {
   for (const s of cat.solutions)
     docs.push({ title: s.name, body: `${s.summary} Typical timeline ${s.timeline}; status: ${({ live: "Live", pilot: "Pilot", planned: "Planned", custom: "Custom assessment" } as Record<string, string>)[s.status] ?? s.status}`, href: `/solutions/${s.category}/${s.slug}`, tokens: tokens([s.name, s.name, s.summary, ...s.keywords].join(" ")), weight: 1.3, keywords: s.keywords });
   for (const i of cat.industries) docs.push({ title: `${i.name}`, body: `${i.summary} ${i.context}`, href: `/industries/${i.slug}`, tokens: tokens([i.name, i.short, i.summary, ...i.repetitiveTasks].join(" ")) });
-  for (const g of cat.growthServices) docs.push({ title: g.name, body: `${g.summary} ${g.problem}`, href: `/growth/${g.slug}`, tokens: tokens([g.name, g.summary, g.problem].join(" ")) });
   for (const r of cat.resources) docs.push({ title: r.title, body: r.summary, href: `/resources/${r.slug}`, tokens: tokens([r.title, r.summary, r.category].join(" ")) });
   for (const s of cat.solutions) for (const f of s.faqs) docs.push({ title: `${s.name}: ${f.q}`, body: f.a, href: `/solutions/${s.category}/${s.slug}#faqs`, tokens: tokens(`${f.q} ${s.name}`), weight: 0.6 });
   return docs;
@@ -165,7 +164,7 @@ export async function respond(cat: Catalogue, message: string, ctx: { awaitingCa
       model: "fast",
       maxTokens: 800,
       instructions: [
-        "You are the Elans website assistant. Elans is an AI automation and growth company in Nairobi, Kenya.",
+        "You are the Elans website assistant. Elans is an AI automation and digital transformation company in Nairobi, Kenya. It does not offer marketing, advertising, SEO or content production.",
         "Answer ONLY from the CONTEXT provided. If the context does not answer the question, say so and set handover=true.",
         "Never invent prices, timelines, clients, case studies, statistics or certifications. Never give legal, tax, medical or credit advice.",
         "Reply in the visitor's language: English (UK spelling) or Swahili. Tolerate Sheng and mixed language.",

@@ -162,7 +162,7 @@ export default async function ReportPage({ params }: Props) {
             )}
           </section>
 
-          <section className="mt-12 grid gap-6 lg:grid-cols-2" aria-label="Estimates and growth">
+          <section className="mt-12 grid gap-6 lg:grid-cols-2" aria-label="Estimates and digital transformation">
             <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
               <Kind k="estimate" />
               <h2 className="mt-2 font-display text-2xl font-bold">Indicative ROI inputs</h2>
@@ -177,12 +177,12 @@ export default async function ReportPage({ params }: Props) {
               </ul>
             </div>
             <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
-              <Eyebrow>Growth opportunities</Eyebrow>
-              {r.growth.length === 0 ? (
-                <p className="mt-3 text-sm text-muted">You did not select growth goals. Explore <Link href="/growth" className="underline">Elans Grow</Link> any time.</p>
+              <Eyebrow>Digital transformation</Eyebrow>
+              {!(r.digital ?? []).length ? (
+                <p className="mt-3 text-sm text-muted">Nothing here points to digital transformation work before automation. If paper, spreadsheets or old systems are holding you back, see <Link href="/solutions/digital-transformation" className="underline">Digital transformation</Link>.</p>
               ) : (
                 <ul className="mt-3 space-y-4">
-                  {r.growth.map((g) => (
+                  {(r.digital ?? []).map((g) => (
                     <li key={g.slug}>
                       <Link href={g.href} className="font-semibold text-heading hover:underline">{g.name}</Link>
                       <div className="mt-1.5 rounded-xl border border-dashed border-espresso/30 p-3 text-sm">

@@ -16,16 +16,13 @@ Legend — **Src**: `DB` record-driven · `Static` hand-built page · `App` inte
 | `/industries` | Industry index | DB | 3 | |
 | `/industries/[industry]` | Industry page (21) | DB | 3 | CTA pre-fills assessment `?industry=` |
 | `/industries/[industry]/packs/[pack]` **[+]** | Industry Pack detail (11) | DB | 3 | Packs needed a home; §4 had none |
-| `/growth` | Growth & marketing hub | DB | 3 | |
-| `/growth/[service]` | Grow / Studio / Relate / Intelligence service | DB | 3 | |
-| `/growth/ai-visibility-check` **[+]** | Free AI Visibility Check (lead magnet) | App | 4 | Labelled "sample snapshot" |
-| `/frontier` · `/frontier/[topic]` | Emerging needs hub (10) | DB | 3 | Status usually Pilot/Planned |
+| ~~`/growth`, `/growth/[service]`, `/growth/ai-visibility-check`, `/frontier`~~ | Removed (D-052): Elans sells AI automation and digital transformation only | — | — | Return 404 |
 | `/templates` · `/templates/[template]` | Template library (public view) | DB | 3 | "Request implementation", never "instant" |
 | `/how-it-works` | The Elans Method | Static | 3 | |
 | `/assessment` | AI Opportunity Assessment (10 steps, save & resume) | App | 4 | Contact details last; Turnstile |
 | `/assessment/resume/[token]` **[+]** | Resume link target | App | 4 | Signed, expiring token |
 | `/assessment/report/[id]` | Preliminary report (web + PDF) | App | 4 | Unguessable id + consent; `noindex` |
-| `/roi` · `/roi/[calculator]` | Master + 8 specialist calculators | App | 4 | Formulas visible; low/base/high |
+| `/roi` · `/roi/[calculator]` | Master + 6 specialist calculators | App | 4 | Formulas visible; low/base/high |
 | `/pricing` | Packages, retainers, sessions | DB | 3 | All prices from `price_points` |
 | `/pricing/[package]` **[+]** | Package detail (scope, exclusions, terms …) | DB | 3 | §11 requires per-package detail |
 | `/case-studies` (+ `/[slug]` when real) | Honest state + labelled illustrative examples | DB | 3 | "First client results publishing {{CASE_STUDY_DATE}}" |
@@ -50,5 +47,5 @@ Overview · My Automations · Agents & Conversations · Workflow Health · Campa
 
 ## Navigation
 
-Primary: Home · Solutions ▾ · Industries ▾ · Growth & Marketing ▾ · How It Works · AI Opportunity Assessment · Pricing · Case Studies · Resources · About · Contact.
+Primary: Home · Solutions ▾ · Industries ▾ · Digital Transformation ▾ (was Growth & Marketing, D-052) · How It Works · AI Opportunity Assessment · Pricing · Case Studies · Resources · About · Contact.
 **[Δ]** On desktop, eleven top-level items will not fit cleanly next to two CTAs and Client Login. Proposal (D-016): keep Solutions / Industries / Growth & Marketing / How It Works / Pricing / Resources visible; put About, Case Studies, Contact under a "Company" menu; the Assessment is the primary CTA button rather than a nav link. All routes unchanged. Mobile: full menu + bottom CTA bar.

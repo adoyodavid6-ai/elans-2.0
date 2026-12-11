@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import {
   answersSchema, BUDGETS, COMPANY_SIZES, contactSchema, CUSTOMER_IMPACTS, ERROR_FREQUENCIES, ERROR_IMPACTS, FREQUENCIES, FUNCTIONS,
-  GROWTH_GOALS, SOFTWARE, STEP_FIELDS, TOTAL_STEPS, URGENCY,
+  DIGITAL_GAPS, SOFTWARE, STEP_FIELDS, TOTAL_STEPS, URGENCY,
 } from "@/lib/core/assessment";
 import { saveAssessmentProgress, submitAssessment } from "@/app/actions/assessment";
 import { Icon } from "@/components/ui/Icon";
@@ -49,7 +49,7 @@ const STEP_TITLES = [
   "Volume and time",
   "Errors and rework",
   "Customer impact",
-  "Growth goals",
+  "Systems and data",
   "Outcome and timing",
   "Where to send your report",
 ];
@@ -57,7 +57,7 @@ const STEP_TITLES = [
 export function AssessmentWizard({ industries, initial }: { industries: IndustryOpt[]; initial: { answers: Answers; step: number; id?: string; token?: string } }) {
   const router = useRouter();
   const [step, setStep] = useState(Math.min(Math.max(initial.step || 1, 1), TOTAL_STEPS));
-  const [answers, setAnswers] = useState<Answers>({ country: "Kenya", software: [], tasks: [], customerImpact: [], growthGoals: [], functions: [], budget: "unsure", people: 1, ...initial.answers });
+  const [answers, setAnswers] = useState<Answers>({ country: "Kenya", software: [], tasks: [], customerImpact: [], digitalGaps: [], functions: [], budget: "unsure", people: 1, ...initial.answers });
   const [ids, setIds] = useState<{ id?: string; token?: string }>({ id: initial.id, token: initial.token });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [contact, setContact] = useState({ name: "", email: "", phone: "", organisation: "", role: "", consentReport: false, consentMarketing: false });
@@ -270,8 +270,8 @@ export function AssessmentWizard({ industries, initial }: { industries: Industry
               </>
             )}
             {step === 8 && (
-              <Q label="Which growth goals matter to you?" optional>
-                <Chips options={GROWTH_GOALS} values={answers.growthGoals as string[]} onToggle={(v) => toggle("growthGoals", v)} />
+              <Q label="Which of these sound like your business today?" optional hint="Optional. It tells us whether digital transformation work should come before, or alongside, automation.">
+                <Chips options={DIGITAL_GAPS} values={answers.digitalGaps as string[]} onToggle={(v) => toggle("digitalGaps", v)} />
               </Q>
             )}
             {step === 9 && (

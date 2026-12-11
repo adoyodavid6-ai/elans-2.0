@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/site/PageHeader";
 import { ContactForm } from "@/components/forms/ContactForm";
 
-export const metadata: Metadata = { title: "Contact", description: "Contact Elans about AI automation, AI agents, growth marketing, quotations or partnerships. Nairobi, Kenya.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = { title: "Contact", description: "Contact Elans about AI automation, AI agents, digital transformation, quotations or partnerships. Nairobi, Kenya.", alternates: { canonical: "/contact" } };
 
 type Props = { searchParams: Promise<Record<string, string | undefined>> };
 
@@ -16,10 +16,8 @@ export default async function Contact({ searchParams }: Props) {
   const solution = sp.solution && cat.solutions.find((s) => s.slug === sp.solution)?.name;
   const pack = sp.pack && cat.packs.find((p) => p.slug === sp.pack)?.name;
   const pkg = sp.package && cat.packages.find((p) => p.key === sp.package)?.name;
-  const tier = sp.tier && cat.growTiers.find((t) => t.key === sp.tier)?.name;
-  const service = sp.service && cat.growthServices.find((g) => g.slug === sp.service)?.name;
   const template = sp.template && cat.templates.find((t) => t.slug === sp.template)?.name;
-  const context = [solution, pack, pkg, tier && `Grow ${tier}`, service, template].filter(Boolean).join(" · ");
+  const context = [solution, pack, pkg, template].filter(Boolean).join(" · ");
   const topic = sp.topic === "pricing" ? "quote" : sp.topic ?? "general";
   return (
     <>

@@ -6,7 +6,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
   const cols = [
     { title: "Solutions", links: [["/solutions", "All solutions"], ["/solutions/tax-compliance/etims-compliance-reconciliation", "eTIMS compliance"], ["/solutions/customer-service/whatsapp-sales-support-agent", "WhatsApp agents"], ["/solutions/payments-reconciliation/mpesa-bank-reconciliation", "M-Pesa reconciliation"], ["/solutions/digital-transformation", "Digital transformation"], ["/templates", "Template library"], ["/integrations", "Integrations"]] },
     { title: "Industries", links: [["/industries/healthcare", "Healthcare"], ["/industries/saccos-lenders", "SACCOs & lenders"], ["/industries/education", "Education"], ["/industries/property-management", "Property"], ["/industries/retail-ecommerce", "Retail"], ["/industries", "All industries"]] },
-    { title: "Growth & tools", links: [["/growth", "Growth & marketing"], ["/growth/ai-visibility-check", "AI Visibility Check"], ["/assessment", "AI Opportunity Assessment"], ["/roi", "ROI calculators"], ["/frontier", "Frontier: what's next"], ["/resources", "Resources"]] },
+    { title: "Transformation & tools", links: [["/solutions/digital-transformation/digital-transformation-roadmap", "Transformation roadmap"], ["/solutions/digital-transformation/spreadsheet-to-system", "Spreadsheet to system"], ["/solutions/custom-agents", "Custom AI agents"], ["/assessment", "AI Opportunity Assessment"], ["/roi", "ROI calculators"], ["/resources", "Resources"]] },
     { title: "Company", links: [["/about", "About"], ["/how-it-works", "How it works"], ["/case-studies", "Case studies"], ["/partners", "Partners"], ["/trust", "Trust & security"], ["/careers", "Careers"], ["/contact", "Contact"]] },
   ];
   return (
@@ -18,7 +18,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <div className="grid gap-10 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
             <Wordmark tone="light" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-sand/80">{settings.tagline} AI automation and growth systems for businesses in Kenya, East Africa and beyond.</p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-sand/80">{settings.tagline} AI automation and digital transformation for businesses in Kenya, East Africa and beyond.</p>
             <p className="mt-4 text-sm text-sand/70">{settings.address}</p>
             {settings.email && <p className="text-sm text-sand/70">{settings.email}</p>}
             <Link href="/contact" className="mt-4 inline-block text-sm font-semibold text-copper hover:underline">

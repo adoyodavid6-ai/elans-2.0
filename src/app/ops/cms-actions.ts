@@ -20,8 +20,6 @@ const STATUS = z.enum(["live", "pilot", "planned", "custom"]);
 const REQUIRED: Record<string, z.ZodType> = {
   solution: z.object({ slug: z.string(), name: z.string().min(3), category: z.string(), division: z.string(), status: STATUS, summary: z.string().min(10), problem: z.string(), capabilities: z.array(z.string()), manualFlow: z.array(z.object({ label: z.string(), kind: z.string() })), automatedFlow: z.array(z.object({ label: z.string(), kind: z.string() })), faqs: z.array(z.object({ q: z.string(), a: z.string() })), pricing: z.object({ approach: z.string(), package: z.string() }), integrations: z.array(z.string()), industries: z.array(z.string()) }).loose(),
   industry: z.object({ slug: z.string(), name: z.string(), short: z.string(), summary: z.string(), solutions: z.array(z.string()) }).loose(),
-  growth: z.object({ slug: z.string(), name: z.string(), status: STATUS, summary: z.string(), faqs: z.array(z.object({ q: z.string(), a: z.string() })) }).loose(),
-  frontier: z.object({ slug: z.string(), name: z.string(), status: STATUS, summary: z.string() }).loose(),
   integration: z.object({ slug: z.string(), name: z.string(), status: z.enum(["supported", "planned", "custom_assessment"]) }).loose(),
   resource: z.object({ slug: z.string(), title: z.string(), body: z.string(), published: z.string() }).loose(),
 };

@@ -112,7 +112,7 @@ export function ChatWidget() {
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-ivory p-4" aria-live="polite">
             {state?.messages.length === 0 && (
               <div className="rounded-2xl bg-white p-3 text-sm ring-1 ring-line">
-                Hello! Ask me about our automation and growth solutions, prices or booking a call. Unaweza pia kuandika kwa Kiswahili.
+                Hello! Ask me about our AI automation and digital transformation solutions, prices or booking a call. Unaweza pia kuandika kwa Kiswahili.
               </div>
             )}
             {state?.messages.map((m, i) => (

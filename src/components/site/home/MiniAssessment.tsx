@@ -21,7 +21,7 @@ const PAINS = [
   { key: "tax", label: "eTIMS & statutory compliance", icon: "shield" },
   { key: "arrears", label: "Unpaid invoices & arrears", icon: "clock" },
   { key: "documents", label: "Typing up documents", icon: "doc" },
-  { key: "growth", label: "Not enough leads or visibility", icon: "megaphone" },
+  { key: "systems", label: "Paper, spreadsheets or old systems", icon: "layers" },
 ];
 
 export function MiniAssessment({ industries, options }: { industries: { slug: string; short: string }[]; options: MiniOption[] }) {

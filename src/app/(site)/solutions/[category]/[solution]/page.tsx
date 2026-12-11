@@ -49,7 +49,6 @@ export default async function SolutionPage({ params }: Props) {
   const division = cat.divisions.find((d) => d.key === s.division);
   const integrations = s.integrations.map((slug) => cat.integrations.find((i) => i.slug === slug)).filter(Boolean) as typeof cat.integrations;
   const related = s.related.map((r) => cat.solutions.find((x) => x.slug === r)).filter(Boolean) as typeof cat.solutions;
-  const relatedGrowth = s.related.map((r) => cat.growthServices.find((x) => x.slug === r)).filter(Boolean) as typeof cat.growthServices;
   const relatedPacks = cat.packs.filter((p) => p.includes.includes(s.slug));
   const industries = s.industries.map((i) => cat.industries.find((x) => x.slug === i)).filter(Boolean) as typeof cat.industries;
   const templates = cat.templates.filter((t) => t.solution === s.slug);
@@ -323,21 +322,14 @@ export default async function SolutionPage({ params }: Props) {
                   ))}
                 </ul>
               </div>
-              {(relatedPacks.length > 0 || relatedGrowth.length > 0) && (
+              {relatedPacks.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-copper-ink">Packs & services</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-copper-ink">Industry packs</p>
                   <ul className="mt-2 space-y-1">
                     {relatedPacks.map((p) => (
                       <li key={p.slug}>
                         <Link href={`/industries/${p.industry}/packs/${p.slug}`} className="text-sm hover:underline">
                           {p.name}
-                        </Link>
-                      </li>
-                    ))}
-                    {relatedGrowth.map((g) => (
-                      <li key={g.slug}>
-                        <Link href={`/growth/${g.slug}`} className="text-sm hover:underline">
-                          {g.name}
                         </Link>
                       </li>
                     ))}

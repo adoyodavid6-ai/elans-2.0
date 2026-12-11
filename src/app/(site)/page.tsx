@@ -22,7 +22,7 @@ const PAIN_MAP: Record<string, string[]> = {
   tax: ["etims-compliance-reconciliation", "statutory-deadline-guardian", "pre-filing-variance-report", "dpa-operations", "supplier-onboarding-compliance"],
   arrears: ["collections-receivables", "school-fee-collection", "rent-collection", "sha-claims-scrubber", "dunning-escalation-ladder", "failed-payment-recovery"],
   documents: ["document-extraction", "ap-invoice-capture", "sha-claims-scrubber", "delivery-note-capture", "claims-document-intake", "kyc-document-checks"],
-  growth: ["instant-lead-response", "ai-readable-product-data", "win-back-retention", "review-requests", "whatsapp-commerce"],
+  systems: ["digital-transformation-roadmap", "spreadsheet-to-system", "paper-to-digital-processes", "legacy-modernisation-migration", "digital-adoption-enablement"],
 };
 
 const PROBLEMS = [
@@ -31,7 +31,7 @@ const PROBLEMS = [
   { icon: "shield", title: "Expenses without eTIMS support", body: "KRA now validates expenses against eTIMS data. Gaps found at filing time are expensive.", href: "/solutions/tax-compliance/etims-compliance-reconciliation" },
   { icon: "doc", title: "Claims returned for paperwork", body: "Missing signatures and inconsistent details delay hospital cash by weeks.", href: "/solutions/healthcare-admin/sha-claims-scrubber" },
   { icon: "clock", title: "Arrears chased inconsistently", body: "Some customers are called daily, others forgotten, and promises to pay are lost.", href: "/solutions/collections-credit/collections-receivables" },
-  { icon: "eye", title: "Invisible in AI answers", body: "Customers now ask AI assistants for recommendations. Are you in the answer?", href: "/growth/ai-visibility-geo" },
+  { icon: "layers", title: "Running on paper and spreadsheets", body: "Registers, chits and one fragile spreadsheet hold the business together, and nobody trusts the numbers.", href: "/solutions/digital-transformation/spreadsheet-to-system" },
 ];
 
 export default async function Home() {
@@ -58,7 +58,7 @@ export default async function Home() {
     .filter(Boolean) as typeof cat.integrations;
 
   const faqs = [
-    { q: "What does Elans actually do?", a: "We find the operational and growth gaps in your business, build AI automation and marketing systems to close them, and then run those systems for you, reporting monthly against a metric you agree with us." },
+    { q: "What does Elans actually do?", a: "We find the gaps in how your business runs, build the AI automation and digital systems to close them (moving work off paper, spreadsheets and old systems where needed), and then run those systems for you, reporting monthly against a metric you agree with us." },
     { q: "Is the assessment really free?", a: "Yes. The self-serve AI Opportunity Assessment is automated and free. Human-led work (Strategy Sessions and the Automation Diagnostic) is paid, and the Diagnostic fee is credited against your build." },
     { q: "Will AI make decisions about my customers' money?", a: "No. Money, tax and statutory calculations run as deterministic code. AI reads documents and understands language. Anything irreversible, financial or customer-facing goes through an approval gate unless you explicitly switch on autonomy for that action." },
     { q: "Do you have client case studies?", a: `Not yet. We are a new company and we will not invent them. Our examples are clearly labelled as illustrative${cat.settings.caseStudyDate ? `, and first client results will be published from ${cat.settings.caseStudyDate}` : ""}.` },
@@ -76,12 +76,12 @@ export default async function Home() {
         <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-sand/70 blur-3xl" />
         <Container wide className="relative grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-24">
           <div>
-            <Eyebrow>Elans — AI Automation & Growth</Eyebrow>
+            <Eyebrow>Elans — AI Automation & Digital Transformation</Eyebrow>
             <Heading as="h1" size="xl" className="mt-4">
               Your Business Has Gaps. We Build the Intelligence to Close Them.
             </Heading>
             <Lead className="mt-6 max-w-xl">
-              Elans finds where your business leaks time, cash and customers, builds the automation and marketing systems to fix it, and keeps them running against results you can measure.
+              Elans finds where your business leaks time, cash and customers, builds the automation and digital systems to fix it, and keeps them running against results you can measure.
             </Lead>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink href="/assessment" size="lg" icon="arrow-right">
@@ -168,35 +168,36 @@ export default async function Home() {
         </Container>
       </Section>
 
-      {/* 4 Growth engine */}
-      <Section labelledBy="growth-h">
+      {/* 4 Digital transformation */}
+      <Section labelledBy="transform-h">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
             <div>
-              <Eyebrow>Growth & marketing engine</Eyebrow>
-              <Heading id="growth-h" className="mt-3">
-                Automation and marketing, one accountable team
+              <Eyebrow>Digital transformation</Eyebrow>
+              <Heading id="transform-h" className="mt-3">
+                Get the foundations right, then automate
               </Heading>
               <p className="mt-4 text-muted">
-                The same platform that answers your customers and reconciles your payments also runs your growth: campaigns, content, AI-search visibility and relationships. Leads are answered in seconds, so marketing spend is not wasted.
+                Automation only works on information that is captured once and flows to where it is needed. If your business still runs on paper, spreadsheets or a system nobody can change, we fix that first, one process at a time, with clean data, vendor-neutral advice and people who actually use the new tools.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink href="/growth" variant="secondary">
-                  Explore Growth & Marketing
+                <ButtonLink href="/solutions/digital-transformation" variant="secondary">
+                  Explore digital transformation
                 </ButtonLink>
-                <ButtonLink href="/growth/ai-visibility-check" variant="ghost" icon="arrow-right">
-                  Free AI Visibility Check
+                <ButtonLink href="/solutions/digital-transformation/digital-transformation-roadmap" variant="ghost" icon="arrow-right">
+                  Start with a roadmap
                 </ButtonLink>
               </div>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2">
-              {cat.divisions
-                .filter((d) => ["grow", "studio", "relate", "intelligence"].includes(d.key))
-                .map((d) => (
-                  <li key={d.key} className="rounded-[var(--radius-card)] border border-line bg-white p-6">
-                    <p className="font-display text-xl font-bold text-heading">{d.name}</p>
-                    <p className="mt-1 text-sm font-medium text-copper-ink">{d.tagline}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{d.description}</p>
+              {cat.solutions
+                .filter((s) => s.category === "digital-transformation")
+                .map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/solutions/${s.category}/${s.slug}`} className="group block h-full rounded-[var(--radius-card)] border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
+                      <p className="font-display text-lg font-bold text-heading group-hover:underline">{s.name}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{s.summary}</p>
+                    </Link>
                   </li>
                 ))}
             </ul>

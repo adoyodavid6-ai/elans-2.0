@@ -2,9 +2,9 @@ import { test, expect, isMobile, expectNoSidewaysScroll } from "./fixtures";
 
 const PAGES = [
   "/", "/solutions", "/solutions/tax-compliance/etims-compliance-reconciliation", "/industries", "/industries/healthcare",
-  "/growth", "/growth/ai-visibility-check", "/pricing", "/how-it-works", "/about", "/case-studies", "/resources",
+  "/solutions/digital-transformation", "/solutions/digital-transformation/spreadsheet-to-system", "/pricing", "/how-it-works", "/about", "/case-studies", "/resources",
   "/resources/whatsapp-agent-buyers-checklist", "/templates", "/integrations", "/partners", "/trust", "/careers",
-  "/contact", "/sessions", "/assessment", "/roi/master", "/frontier", "/legal/privacy",
+  "/contact", "/sessions", "/assessment", "/roi/master", "/legal/privacy",
 ];
 
 test.describe("public pages", () => {
@@ -98,8 +98,8 @@ test.describe("forms and tools", () => {
     await page.getByLabel("People involved").fill("2"); await cont();
     await page.getByLabel("Sometimes").check();
     await page.getByLabel("Serious: penalties, lost revenue or regulatory risk").check(); await cont();
-    await cont(); // growth gaps (optional)
-    await cont(); // visibility goals (optional)
+    await cont(); // customer impact (optional)
+    await page.getByRole("button", { name: "Spreadsheets are effectively our system" }).click(); await cont();
     await page.getByLabel("Now. It's costing us today").check(); await cont();
     await page.getByLabel("Your name").fill("E2E Tester");
     await page.getByLabel("Work email").fill("e2e-assess@example.com");

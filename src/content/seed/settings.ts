@@ -26,7 +26,7 @@ export interface SiteSettings {
 
 export const defaultSettings: SiteSettings = {
   brand: "Elans",
-  descriptor: "Elans — AI Automation & Growth",
+  descriptor: "Elans — AI Automation & Digital Transformation",
   tagline: "Intelligent Systems. Measurable Results.",
   domain: "{{DOMAIN}}",
   legalEntity: null,

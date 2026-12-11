@@ -9,12 +9,12 @@ accreditation exist. **Needs credentials** = code path exists, switched off unti
 
 | Feature | Status | Notes |
 |---|---|---|
-| All sitemap pages (home, solutions, industries, packs, growth, frontier, templates, pricing, about, trust, partners, careers, contact, legal, resources, case studies, integrations, how it works) | Working | DB-first content with typed seed fallback; edits in Console → Content |
+| All sitemap pages (home, solutions, industries, packs, templates, pricing, about, trust, partners, careers, contact, legal, resources, case studies, integrations, how it works) | Working | DB-first content with typed seed fallback; edits in Console → Content |
 | Solutions catalogue: 29 categories (incl. Digital transformation), 117 solutions, 15-field detail pages, status badges | Working | Incomplete pages render `noindex` and are left out of the sitemap (D-015) |
 | AI Opportunity Assessment (10 steps, save & resume, consent, contact last) | Working | Rules mode without an API key; AI hypotheses labelled when a key is set |
 | Opportunity Score (11 weighted criteria, versioned weights, exclusions) and report | Working | Weights editable/activated in Console → Content → Weights |
-| ROI calculators (master + 8 specialist, low/base/high, capacity vs cash) | Working | |
-| AI Visibility Check | Working (rules) / Needs credentials (live web search) | Uses Claude web search when `ANTHROPIC_API_KEY` is set |
+| ROI calculators (master + 6 specialist, low/base/high, capacity vs cash) | Working | |
+| AI Visibility Check | Removed (D-052) | Marketing tool; the `ai_visibility_checks` table is kept for existing records |
 | Contact, partner forms, lead capture with consent records | Working | Turnstile needs keys; disabled in dev |
 | Session booking with M-Pesa or card payment and calendar file | Test mode until keys are added | M-Pesa via `MPESA_*` (Daraja), cards via `PAYSTACK_SECRET_KEY`; see console → Payments |
 | Website chat agent (FAQs, solutions, booking, handover to inbox) | Working | English + Swahili detection; AI answers only with a key |
@@ -59,7 +59,7 @@ accreditation exist. **Needs credentials** = code path exists, switched off unti
 | Collections & Receivables agent (daily round of overdue invoices, staged English/Swahili reminders you approve, customer-reply handling: promises, disputes, "already paid", hand-off to your team) | Working (rules mode) / Needs credentials (AI mode) | Built on the Agent Kit (D-051). Claude chooses the steps when `ANTHROPIC_API_KEY` is set; policy checks run in code either way. Reminders go out over the outbox (WhatsApp delivery needs Meta credentials) |
 | Approvals with editable messages; autonomy per action type; kill switches (automation and account) | Working | |
 | Workflow health, run step ledger (audit trail) | Working | |
-| Campaigns & Studio content sign-off | Working | Content generation itself is done by the Elans team |
+| Campaigns & Studio content sign-off | Working (portal only) | No longer sold on the public site (D-052); kept for existing clients |
 | Projects/onboarding, monthly report (printable), billing with M-Pesa and card (Paystack) | Working / test mode until keys are added | Pending payments are re-checked with the provider automatically |
 | Support tickets, documents, integrations, team, data export, DPA requests, audit log | Working | Files stored in Postgres in dev (B-009) |
 

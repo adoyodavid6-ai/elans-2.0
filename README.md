@@ -2,8 +2,9 @@
 
 **Intelligent Systems. Measurable Results.**
 
-Elans — AI Automation & Growth. One brand, one platform, one client account, seven divisions
-(Automate · Converse · Grow · Studio · Relate · Intelligence · Partners) on a shared Elans Core.
+Elans — AI Automation & Digital Transformation. One brand, one platform, one client account, five divisions
+(Automate · Converse · Relate · Intelligence · Partners) on a shared Elans Core. Growth marketing and
+content production (Grow, Studio) are no longer offered (D-052).
 
 This repository contains the whole platform in one Next.js app (D-025):
 
@@ -28,7 +29,7 @@ npm run dev                   # http://localhost:3000
 ```
 
 Without `ANTHROPIC_API_KEY` everything runs in deterministic rules mode. Add a key to enable AI
-hypotheses in reports, AI answers in chat, image/PDF invoice extraction and the live AI Visibility Check.
+hypotheses in reports, AI answers in chat, image/PDF invoice extraction.
 
 ### Accounts after seeding
 

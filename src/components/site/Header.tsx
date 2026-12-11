@@ -71,7 +71,7 @@ export function Header({ menus }: { menus: MegaMenu[] }) {
       <div aria-hidden="true" className="bg-blend h-1" />
       {/* Tier 1: main bar */}
       <div className="rule-blend border-b bg-ivory/92 backdrop-blur supports-[backdrop-filter]:bg-ivory/80">
-      <div className="mx-auto flex h-16 max-w-[88rem] items-center gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8">
+      <div className="relative mx-auto flex h-16 max-w-[88rem] items-center gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8">
         <Link href="/" aria-label="Elans home" className="shrink-0">
           <Wordmark />
         </Link>
@@ -79,7 +79,7 @@ export function Header({ menus }: { menus: MegaMenu[] }) {
         <nav ref={navRef} aria-label="Primary" className="ml-4 hidden flex-1 lg:block">
           <ul className="flex items-center gap-1">
             {menus.map((m) => (
-              <li key={m.key} className="relative">
+              <li key={m.key}>
                 <button
                   type="button"
                   aria-expanded={open === m.key}
@@ -117,7 +117,7 @@ export function Header({ menus }: { menus: MegaMenu[] }) {
       {/* Tier 2: utility bar (below the main bar) */}
       <div className="surface-brand hidden text-white lg:block">
         <div className="mx-auto flex h-9 max-w-[88rem] items-center gap-6 px-4 text-[0.8rem] sm:px-6 lg:px-8">
-          <p className="hidden truncate text-white/80 xl:block">AI automation &amp; growth for businesses in Kenya and East Africa</p>
+          <p className="hidden truncate text-white/80 xl:block">AI automation &amp; digital transformation for businesses in Kenya and East Africa</p>
           <nav aria-label="Secondary" className="ml-auto">
             <ul className="flex items-center gap-1">
               {utility.map((l) => (
@@ -185,7 +185,7 @@ export function Header({ menus }: { menus: MegaMenu[] }) {
 
 function MegaPanel({ menu }: { menu: MegaMenu }) {
   return (
-    <div id={`menu-${menu.key}`} className="absolute left-0 top-full z-50 mt-2 w-[min(64rem,calc(100vw-4rem))] rounded-3xl border border-line bg-white p-6 shadow-[var(--shadow-lift)]" role="region" aria-label={`${menu.label} menu`}>
+    <div id={`menu-${menu.key}`} className="absolute inset-x-4 top-full z-50 mx-auto -mt-2 max-w-[64rem] rounded-3xl sm:inset-x-6 lg:inset-x-8 border border-line bg-white p-6 shadow-[var(--shadow-lift)]" role="region" aria-label={`${menu.label} menu`}>
       <div className="grid gap-6" style={{ gridTemplateColumns: menu.feature ? "repeat(3, minmax(0,1fr)) 15rem" : "repeat(3, minmax(0,1fr))" }}>
         {menu.groups.map((g) => (
           <div key={g.title}>

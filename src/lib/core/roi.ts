@@ -345,60 +345,6 @@ export const specialistCalculators: RoiCalculator[] = [
       );
     },
   },
-  {
-    slug: "content-production-cost",
-    name: "Content production cost comparison",
-    short: "Content cost",
-    summary: "Compare the cost of producing content in-house with an Elans Studio bundle.",
-    fields: [
-      { key: "pieces", label: "Content pieces per month", unit: "count", default: 20, min: 0 },
-      { key: "hoursPerPiece", label: "In-house hours per piece", unit: "hours", default: 3, min: 0, step: 0.5 },
-      { key: "hourlyCost", label: "Fully loaded cost per hour", unit: "money", default: 800, min: 0 },
-      { key: "externalPerPiece", label: "External costs per piece (shoots, freelancers)", unit: "money", default: 1500, min: 0 },
-      { key: "studioMonthly", label: "Studio bundle per month", unit: "money", default: 75000, min: 0, help: "Indicative; see pricing." },
-      { key: "approvalHours", label: "Your review and approval hours per month", unit: "hours", default: 4, min: 0 },
-    ],
-    compute: (i, cur) => {
-      const inHouse = i.pieces * (i.hoursPerPiece * i.hourlyCost + i.externalPerPiece);
-      const studio = i.studioMonthly + i.approvalHours * i.hourlyCost;
-      const diff = inHouse - studio;
-      return simple(
-        [
-          { key: "inHouse", label: "In-house cost per month", value: inHouse, display: formatMoney(inHouse, cur), kind: "cost" },
-          { key: "studio", label: "Studio cost per month (incl. your approval time)", value: studio, display: formatMoney(studio, cur), kind: "cost" },
-          { key: "diff", label: diff >= 0 ? "Monthly difference in favour of Studio" : "Monthly difference in favour of in-house", value: Math.abs(diff), display: formatMoney(Math.abs(diff), cur), kind: diff >= 0 ? "cash" : "cost", emphasis: true },
-        ],
-        ["In-house = pieces × (hours × hourly cost + external cost)", "Studio = bundle + approval hours × hourly cost"],
-        ["Quality and brand fit matter more than unit cost; compare samples, not just prices."],
-      );
-    },
-  },
-  {
-    slug: "ai-visibility-opportunity",
-    name: "AI-visibility opportunity (qualitative)",
-    short: "AI visibility",
-    summary: "A quick self-assessment of how ready your business is to be recommended by AI assistants.",
-    fields: [
-      { key: "napConsistent", label: "Is your business name, address and phone identical everywhere online? (0 = no, 100 = yes)", unit: "percent", default: 50, min: 0, max: 100, step: 50 },
-      { key: "faqContent", label: "Does your website answer common customer questions directly? (0–100)", unit: "percent", default: 25, min: 0, max: 100, step: 25 },
-      { key: "schema", label: "Do you have structured data (Organization/Service/Product)? (0 = no, 100 = yes)", unit: "percent", default: 0, min: 0, max: 100, step: 100 },
-      { key: "reviews", label: "Do you have recent reviews on major platforms? (0–100)", unit: "percent", default: 50, min: 0, max: 100, step: 25 },
-      { key: "mentions", label: "Are you mentioned by independent sites (press, directories, associations)? (0–100)", unit: "percent", default: 25, min: 0, max: 100, step: 25 },
-    ],
-    compute: (i) => {
-      const score = (i.napConsistent * 0.2 + i.faqContent * 0.25 + i.schema * 0.15 + i.reviews * 0.15 + i.mentions * 0.25);
-      const band = score >= 75 ? "Strong foundations" : score >= 45 ? "Partial foundations" : "Weak foundations";
-      return {
-        outputs: [
-          { key: "score", label: "AI-visibility readiness (self-assessed)", value: score, display: `${formatNumber(score)} / 100`, kind: "info", emphasis: true },
-          { key: "band", label: "Assessment", value: null, display: band, kind: "info" },
-        ],
-        formulas: ["Readiness = 20% consistency + 25% answer content + 15% structured data + 15% reviews + 25% independent mentions"],
-        assumptions: ["A qualitative readiness indicator, not a measurement of how AI assistants describe you. Run the AI Visibility Check for a sample snapshot."],
-        disclaimer: "Qualitative self-assessment. AI assistant behaviour varies and cannot be guaranteed.",
-      };
-    },
-  },
 ];
 
 export const calculators: RoiCalculator[] = [masterCalculator, ...specialistCalculators];

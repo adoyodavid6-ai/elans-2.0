@@ -8,7 +8,7 @@ import { priceLabel, IndicativeTag } from "@/components/site/Price";
 import { FinalCta } from "@/components/site/FinalCta";
 
 export const revalidate = 60;
-export const metadata: Metadata = { title: "Pricing", description: "Published starting prices for Elans automation packages (Launch, Growth, Scale, Enterprise), marketing retainers and paid strategy sessions. Retainer plus usage, fixed scope, KES by default.", alternates: { canonical: "/pricing" } };
+export const metadata: Metadata = { title: "Pricing", description: "Published starting prices for Elans automation packages (Launch, Growth, Scale, Enterprise), digital transformation work and paid strategy sessions. Retainer plus usage, fixed scope, KES by default.", alternates: { canonical: "/pricing" } };
 
 export default async function PricingPage() {
   const cat = await getCatalogue();
@@ -111,7 +111,6 @@ export default async function PricingPage() {
                 ["Usage", "Voice minutes, WhatsApp conversations, document pages and AI tokens: included allowance, then published unit rates."],
                 ["Per resolved conversation (Converse option)", "Pay only when the agent closes a customer request without a person taking over, and the customer does not come back about it within 72 hours."],
                 ["Outcome fees (selective)", "Only where a clean baseline was agreed in the Diagnostic."],
-                ["Grow & Studio retainers", "Fixed monthly retainers; ad spend billed separately at cost."],
               ].map(([t, d]) => (
                 <li key={t} className="rounded-2xl bg-white p-4 ring-1 ring-line">
                   <p className="font-semibold text-heading">{t}</p>
@@ -119,9 +118,6 @@ export default async function PricingPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/growth#retainers-h" className="mt-4 inline-block text-sm font-semibold text-copper-ink hover:underline">
-              Marketing retainer tiers →
-            </Link>
           </div>
         </Container>
       </Section>

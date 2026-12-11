@@ -123,14 +123,7 @@ export default async function IndustryPage({ params }: Props) {
             </ol>
           </section>
 
-          <section className="grid gap-8 lg:grid-cols-3">
-            <Card>
-              <Eyebrow>Growth & marketing</Eyebrow>
-              <CheckList className="mt-4 text-sm" items={ind.growth} />
-              <Link href="/growth" className="mt-4 inline-block text-sm font-semibold text-copper-ink hover:underline">
-                Elans Grow →
-              </Link>
-            </Card>
+          <section className="grid gap-8 lg:grid-cols-2">
             <Card>
               <Eyebrow>KPIs that matter</Eyebrow>
               <ul className="mt-4 space-y-2 text-sm">

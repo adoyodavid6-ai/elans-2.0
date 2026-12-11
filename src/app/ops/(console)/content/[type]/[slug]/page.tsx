@@ -14,8 +14,6 @@ type Props = { params: Promise<{ type: string; slug: string }> };
 const PUBLIC_PATH: Record<string, (d: Record<string, unknown>) => string | null> = {
   solution: (d) => `/solutions/${d.category}/${d.slug}`,
   industry: (d) => `/industries/${d.slug}`,
-  growth: (d) => `/growth/${d.slug}`,
-  frontier: (d) => `/frontier/${d.slug}`,
   template: (d) => `/templates/${d.slug}`,
   resource: (d) => `/resources/${d.slug}`,
   category: (d) => `/solutions/${d.slug}`,

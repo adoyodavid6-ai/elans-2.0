@@ -285,7 +285,7 @@ export const platformSolutions = [
     pricing: { approach: "Monthly retainer.", package: "launch" },
     faqs: [{ q: "Is this Elans Relate?", a: "Yes. It runs on the Relate relationship engine shared with Converse and Grow." }],
     industries: ["retail-ecommerce", "hospitality", "healthcare", "automotive"],
-    related: ["abandoned-cart-recovery", "rebooking-recall", "relationship-intelligence"],
+    related: ["abandoned-cart-recovery", "rebooking-recall"],
     riskClass: "standard",
     keywords: ["retention", "win back", "repeat customers", "loyalty"],
     functions: ["marketing", "sales"],

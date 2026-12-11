@@ -9,7 +9,7 @@ import { FinalCta } from "@/components/site/FinalCta";
 import { Icon } from "@/components/ui/Icon";
 
 export const revalidate = 60;
-export const metadata: Metadata = { title: "Industries", description: "AI automation and growth for healthcare, SACCOs and lenders, schools, property, hospitality, retail, construction, logistics, NGOs and more, built around how each sector works in Kenya and East Africa.", alternates: { canonical: "/industries" } };
+export const metadata: Metadata = { title: "Industries", description: "AI automation and digital transformation for healthcare, SACCOs and lenders, schools, property, hospitality, retail, construction, logistics, NGOs and more, built around how each sector works in Kenya and East Africa.", alternates: { canonical: "/industries" } };
 
 export default async function IndustriesPage() {
   const cat = await getCatalogue();

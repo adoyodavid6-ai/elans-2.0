@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Elans: AI Automation & Growth",
+    name: "Elans: AI Automation & Digital Transformation",
     short_name: "Elans",
-    description: "AI automation and growth systems for businesses in Kenya and East Africa.",
+    description: "AI automation and digital transformation for businesses in Kenya and East Africa.",
     start_url: "/",
     display: "standalone",
     background_color: "#FCFCFC",

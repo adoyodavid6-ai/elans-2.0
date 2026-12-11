@@ -40,10 +40,18 @@ async function main() {
     // Content
     const groups: [string, { slug?: string; key?: string }[]][] = [
       ["solution", seed.solutions], ["category", seed.categories], ["industry", seed.industries], ["pack", seed.packs],
-      ["growth", seed.growthServices], ["frontier", seed.frontierTopics], ["template", seed.templates],
+      ["template", seed.templates],
       ["integration", seed.integrations], ["resource", seed.resources], ["example", seed.examples],
-      ["package", seed.packages], ["grow_tier", seed.growTiers], ["division", seed.divisions],
+      ["package", seed.packages], ["division", seed.divisions],
     ];
+    // Retired content (D-052: Elans is an AI automation and digital transformation company only).
+    await tx`delete from content_items where type in ('growth', 'frontier', 'grow_tier')
+      or (type = 'division' and slug in ('grow', 'studio'))
+      or (type = 'template' and slug = 'content-approval-loop')
+      or (type = 'resource' and slug = 'geo-explained')`;
+    await tx`delete from price_points where key like 'grow.%'`;
+    await tx`update site_settings set data = jsonb_set(data, '{descriptor}', '"Elans — AI Automation & Digital Transformation"')
+      where key = 'site' and data->>'descriptor' = 'Elans — AI Automation & Growth'`;
     let n = 0;
     for (const [type, list] of groups) {
       for (const item of list) {

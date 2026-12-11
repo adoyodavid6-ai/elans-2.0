@@ -6,9 +6,9 @@ const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: "Elans — AI Automation & Growth", template: "%s · Elans" },
+  title: { default: "Elans — AI Automation & Digital Transformation", template: "%s · Elans" },
   description:
-    "Elans finds the operational and growth gaps in your business and builds intelligent automation and marketing systems to close them, then runs them against measurable results. Kenya-first, built for East Africa and international clients.",
+    "Elans finds where your business leaks time, cash and customers, builds AI automation and digital systems to close the gaps, and runs them against measurable results. Kenya-first, built for East Africa and international clients.",
   applicationName: "Elans",
   openGraph: { type: "website", siteName: "Elans", locale: "en_GB", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Elans: Intelligent Systems. Measurable Results." }] },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
