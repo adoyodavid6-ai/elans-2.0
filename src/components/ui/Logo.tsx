@@ -1,57 +1,33 @@
 /**
- * The growing tree: roots = systems, trunk = platform, canopy = growth.
- * Three concepts for David to choose from at Stage 1 (see /brand). Concept A is the default.
+ * The Elans mark: "Forward stack" (D-058). Three stacked bars form an E and a chevron moves it forward:
+ * work flowing onward, automated. Chosen by the owner on 2026-12-12; replaces the tree concepts.
+ * The same drawing is used for /icon.svg, the favicon, the app icons and the link-sharing image.
  */
-export type LogoConcept = "a" | "b" | "c";
+const NAVY = "#0B1A33";
+const TEAL = "#14B8A6";
+const TEAL_LIGHT = "#99F6E4";
 
-export function TreeMark({ concept = "a", size = 32, title, onBrand = false }: { concept?: LogoConcept; size?: number; title?: string; onBrand?: boolean }) {
+export function LogoMark({ size = 32, title, onBrand = false }: { size?: number; title?: string; onBrand?: boolean }) {
   const label = title ? { role: "img", "aria-label": title } : { "aria-hidden": true };
-  if (concept === "b") {
-    // Branching nodes: a trunk that splits into connected nodes (systems that grow).
-    return (
-      <svg width={size} height={size} viewBox="0 0 48 48" {...label}>
-        <rect width="48" height="48" rx="12" fill="#06122B" />
-        <path d="M24 40V24M24 24l-8-8M24 24l8-8M24 30l-6-4M24 30l6-4M16 16v-4M32 16v-4" stroke="#2DD4BF" strokeWidth="2.6" strokeLinecap="round" fill="none" />
-        <circle cx="16" cy="11" r="3" fill="#FCFCFC" />
-        <circle cx="32" cy="11" r="3" fill="#FCFCFC" />
-        <circle cx="24" cy="18" r="3.2" fill="#CCFBF1" />
-        <circle cx="18" cy="26" r="2.2" fill="#CCFBF1" />
-        <circle cx="30" cy="26" r="2.2" fill="#CCFBF1" />
-        <path d="M18 41h12" stroke="#0F766E" strokeWidth="2.6" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (concept === "c") {
-    // Monogram: an E whose arms are branches growing from a single trunk.
-    return (
-      <svg width={size} height={size} viewBox="0 0 48 48" {...label}>
-        <rect width="48" height="48" rx="12" fill="#FCFCFC" stroke="#0F766E" strokeWidth="2" />
-        <path d="M17 38V10" stroke="#0F766E" strokeWidth="4" strokeLinecap="round" />
-        <path d="M17 12c6 0 10-2 14-5M17 24c5 0 9-1 12-3M17 36c6 0 10 1 14 4" stroke="#2DD4BF" strokeWidth="3.4" strokeLinecap="round" fill="none" />
-        <circle cx="32.5" cy="6.5" r="2.6" fill="#06122B" />
-        <circle cx="30.5" cy="20" r="2.2" fill="#06122B" />
-      </svg>
-    );
-  }
-  // Concept A — Rooted canopy
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" {...label}>
-      {/* On #0F766E surfaces the tile is lifted with a translucent white so the mark keeps its edge. */}
-      <rect width="48" height="48" rx="7" fill={onBrand ? "#FFFFFF" : "#0B1E3F"} fillOpacity={onBrand ? 0.14 : 1} stroke="#2DD4BF" strokeOpacity={0.35} />
-      <circle cx="24" cy="17" r="10.5" fill="#2DD4BF" />
-      <circle cx="16.5" cy="21" r="6" fill="#2DD4BF" />
-      <circle cx="31.5" cy="21" r="6" fill="#2DD4BF" />
-      <path d="M24 22v11" stroke="#FCFCFC" strokeWidth="3" strokeLinecap="round" />
-      <path d="M24 26l-4.5-3.5M24 28l4.5-3.5" stroke="#FCFCFC" strokeWidth="2" strokeLinecap="round" />
-      <path d="M24 33c-3 0-6 2-9 4M24 33c3 0 6 2 9 4M24 33v5" stroke="#CCFBF1" strokeWidth="2" strokeLinecap="round" fill="none" />
+      {/* On dark surfaces a faint ring keeps the circle's edge visible. */}
+      <circle cx="24" cy="24" r={onBrand ? 23.25 : 24} fill={NAVY} stroke={onBrand ? "#FFFFFF" : "none"} strokeOpacity={0.22} strokeWidth={onBrand ? 1.5 : 0} />
+      <rect x="12" y="13" width="17" height="5" rx="2.5" fill={TEAL} />
+      <rect x="12" y="21.5" width="12" height="5" rx="2.5" fill={TEAL_LIGHT} />
+      <rect x="12" y="30" width="17" height="5" rx="2.5" fill={TEAL} />
+      <path d="M31 17l7 7-7 7" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-export function Wordmark({ concept = "a", className = "", tone = "dark" }: { concept?: LogoConcept; className?: string; tone?: "dark" | "light" }) {
+/** Kept so existing imports keep working. */
+export const TreeMark = LogoMark;
+
+export function Wordmark({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <TreeMark concept={concept} size={28} onBrand={tone === "light"} />
+      <LogoMark size={30} onBrand={tone === "light"} />
       <span className={`font-display text-[1.3rem] font-bold tracking-[-0.03em] ${tone === "light" ? "text-ivory" : "text-espresso"}`}>
         Elans
       </span>

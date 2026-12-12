@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container, Eyebrow, Section, Callout } from "@/components/ui/primitives";
-import { TreeMark, type LogoConcept } from "@/components/ui/Logo";
+import { LogoMark } from "@/components/ui/Logo";
 import { PageHeader } from "@/components/site/PageHeader";
 import { StatusBadge, IntegrationBadge, IllustrativeTag } from "@/components/ui/Status";
 import { Button } from "@/components/ui/primitives";
@@ -16,42 +16,40 @@ const COLOURS = [
   ["--sand", "#CCFBF1", "Wine tint: panels, soft sections"],
   ["--graphite", "#242424", "Body text"],
 ];
-const CONCEPTS: [LogoConcept, string, string][] = [
-  ["a", "A · Rooted canopy", "A full canopy over a trunk and visible roots. Warm and recognisable at favicon size. Current default."],
-  ["b", "B · Branching nodes", "A trunk branching into connected nodes: systems that grow. More technical and enterprise-leaning."],
-  ["c", "C · Monogram tree", "An E whose arms are branches. Most distinctive as a wordmark partner; slightly less legible at 16 px."],
-];
 
 export default function Brand() {
   return (
     <>
-      <PageHeader crumbs={[{ href: "/", label: "Home" }, { label: "Brand" }]} eyebrow="Stage 1 · for David's decision" title="Brand & design system" lead="Three logo concepts, two typography pairings, colour tokens and core components. This page is not indexed." />
+      <PageHeader crumbs={[{ href: "/", label: "Home" }, { label: "Brand" }]} eyebrow="Brand" title="Brand & design system" lead="Logo, typography, colour tokens and core components. This page is not indexed." />
       <Section className="pt-10">
         <Container className="space-y-16">
           <section>
-            <Eyebrow>Logo concepts: the growing brown tree</Eyebrow>
+            <Eyebrow>Logo: Forward stack</Eyebrow>
             <div className="mt-6 grid gap-6 md:grid-cols-3">
-              {CONCEPTS.map(([k, name, desc]) => (
-                <div key={k} className="border-t border-espresso/70 pt-4">
-                  <div className="flex items-end gap-5">
-                    <TreeMark concept={k} size={96} title={name} />
-                    <TreeMark concept={k} size={32} />
-                    <TreeMark concept={k} size={16} />
-                  </div>
-                  <div className="mt-5 flex items-center gap-2.5">
-                    <TreeMark concept={k} size={32} />
-                    <span className="font-display text-2xl text-espresso">Elans</span>
-                  </div>
-                  <div className="mt-4 flex items-center gap-2.5 rounded-xl surface-brand p-3">
-                    <TreeMark concept={k} size={28} onBrand />
-                    <span className="font-display text-xl text-ivory">Elans</span>
-                  </div>
-                  <p className="mt-4 font-semibold text-heading">{name}</p>
-                  <p className="mt-1 text-sm text-muted">{desc}</p>
+              <div className="border-t border-espresso/70 pt-4">
+                <div className="flex items-end gap-5">
+                  <LogoMark size={96} title="Elans logo" />
+                  <LogoMark size={32} />
+                  <LogoMark size={16} />
                 </div>
-              ))}
+                <p className="mt-4 text-sm text-muted">Mark and favicon sizes.</p>
+              </div>
+              <div className="border-t border-espresso/70 pt-4">
+                <div className="flex items-center gap-2.5">
+                  <LogoMark size={32} />
+                  <span className="font-display text-2xl text-espresso">Elans</span>
+                </div>
+                <div className="mt-4 flex items-center gap-2.5 rounded-xl surface-brand p-3">
+                  <LogoMark size={28} onBrand />
+                  <span className="font-display text-xl text-ivory">Elans</span>
+                </div>
+              </div>
+              <div className="border-t border-espresso/70 pt-4">
+                <p className="font-semibold text-heading">Three stacked bars form an E; a chevron moves it forward.</p>
+                <p className="mt-1 text-sm text-muted">Work flowing onward, automated. Midnight navy circle, teal bars, white chevron. On dark surfaces the circle gets a faint white ring.</p>
+              </div>
             </div>
-            <Callout tone="info" className="mt-6">Concepts are original drawings created for Elans. A trademark search is recommended before final selection.</Callout>
+            <Callout tone="info" className="mt-6">An original drawing created for Elans. A trademark search is recommended before registering it.</Callout>
           </section>
 
           <section>
