@@ -71,3 +71,14 @@ option. **David may overturn any entry** — mark it `Overturned` with the new d
 - Icons, favicon and the link-share image regenerated in navy and teal.
 - The homepage quiz passes its ranked departments to the assessment (`/assessment?functions=…`), which preselects them.
 - The Solutions menu feature points to the free assessment instead of a single eTIMS product; unused homepage components removed.
+
+## D-056 · Light, Pebble-inspired layout with photo slots (2026-12-12)
+**Decision:** Restructure the public site around a light, spacious layout inspired by the structure of pebblelife.com (layout patterns only; no copy, imagery, fonts or colours taken from it), in light grey with midnight navy and teal.
+**Why:** Requested by the owner ("redesign the site structure and layout to match pebblelife.com"); they chose a light background with navy and teal, and real photos to be supplied later.
+**What changed:**
+- Tokens: light page (#F4F4F0), white surfaces, navy headings (#0B1A33), teal brand (#0F766E, white text). `[data-theme="dark"]` keeps the D-054 navy values for portal dark mode.
+- Header: navy announcement bar (hidden on phones) linking to the assessment, rounded dropdown panels, pill buttons "Book a call" (navy) and "Free assessment" (teal).
+- Homepage (`app/(site)/page.tsx`), in order: giant centred headline with two CTAs and the interactive portal demo; three feature cards with photo panels; department carousel with animated workflows; split panel "AI does the reading. Rules handle the money. You approve."; savings calculator; delivery-stage carousel (in place of testimonials, which Elans does not have yet); photo band "See it working"; FAQ; closing photo banner.
+- Footer: navy, with a closing statement and CTAs above the link columns.
+- Photo slots (`content/photos.ts`, `PhotoSlot`): each shows a navy/teal placeholder marked "Photo to come" until a real photo is added to `/public/photos/` with accurate alt text. Only photos Elans owns or may use; no stock or AI images presented as Elans.
+- The old D-054 homepage files (`NavyHome`, `navy-home-*`) were removed; the portal demo, department workflows and calculator were rebuilt as React components.

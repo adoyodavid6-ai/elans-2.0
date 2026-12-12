@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 import { ViewportGuard } from "@/components/ViewportGuard";
 
 export const viewport: Viewport = {
-  themeColor: "#060B1A",
+  themeColor: "#F4F4F0",
   width: "device-width",
   initialScale: 1,
 };
