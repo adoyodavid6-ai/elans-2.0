@@ -45,7 +45,7 @@ export function PhotoSlot({
             className="-z-10 object-cover"
           />
           {/* Text placed over a photo needs a scrim to stay readable. */}
-          {children && <div aria-hidden className="absolute inset-0 -z-10 bg-[#0B1A33]/60" />}
+          {children && !spec.graphic && <div aria-hidden className="absolute inset-0 -z-10 bg-[#0B1A33]/60" />}
         </>
       ) : (
         <div

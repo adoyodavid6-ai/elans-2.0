@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/ui/Logo";
+import { LEGAL, LEGAL_ORDER, LEGAL_VERSION } from "@/content/seed/legal";
 import type { SiteSettings } from "@/content/seed/settings";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
@@ -48,6 +49,13 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         ["/contact", "Contact"],
       ],
     },
+    {
+      title: "Legal",
+      links: [
+        ["/legal", "Legal centre"],
+        ...LEGAL_ORDER.map((k) => [`/legal/${k}`, LEGAL[k].title]),
+      ],
+    },
   ];
   return (
     <footer
@@ -77,7 +85,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             </Link>
           </div>
         </div>
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.3fr_repeat(5,1fr)]">
           <div className="max-w-xs text-sm leading-relaxed text-muted">
             <Wordmark tone="light" />
             <p className="mt-4">
@@ -132,21 +140,14 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               ? ` ODPC registration ${settings.odpcRegistration}.`
               : ""}
           </p>
-          <ul className="flex flex-wrap gap-4">
-            {[
-              ["/legal/privacy", "Privacy"],
-              ["/legal/terms", "Terms"],
-              ["/legal/cookies", "Cookies"],
-              ["/legal/dpa", "Data processing"],
-              ["/legal/acceptable-use", "Acceptable use"],
-            ].map(([h, l]) => (
-              <li key={h}>
-                <Link href={h} className="hover:text-espresso hover:underline">
-                  {l}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <p className="max-w-[60ch] md:text-right">
+            Use of this website and our services is governed by our{" "}
+            <Link href="/legal/terms" className="underline hover:text-espresso">
+              Terms of Service
+            </Link>
+            , which include the Privacy Notice, Cookie Notice, Data Processing
+            Agreement and Acceptable Use Policy (legal set v{LEGAL_VERSION}).
+          </p>
         </div>
       </div>
     </footer>

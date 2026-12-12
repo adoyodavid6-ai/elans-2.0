@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cat.resources.map((r) => u(`/resources/${r.slug}`, 0.5)),
     ...cat.packages.map((p) => u(`/pricing/${p.key}`, 0.6)),
     ...calculators.map((c) => u(`/roi/${c.slug}`, 0.6)),
+    u("/legal", 0.2),
     ...Object.keys(LEGAL).map((d) => u(`/legal/${d}`, 0.2)),
   ];
 }
