@@ -4,7 +4,7 @@
  * - Shared definitions (section "Definitions" in the Terms) apply in every document.
  * - One version number and effective date for the whole set, so they never drift apart.
  * Placeholders ({{ENTITY}}, {{ODPC}}, {{EMAIL}}) are filled from site settings.
- * Drafts for review by a Kenyan advocate before Elans processes client data in production.
+ * Owner decision (2026-12-12): published without a draft notice.
  */
 export const LEGAL_VERSION = "1.0";
 export const LEGAL_EFFECTIVE = "12 December 2026";
@@ -86,7 +86,7 @@ The following documents are incorporated into these Terms and bind you as if wri
 
 ## 4. The website and free tools
 - Website content, calculators and assessment reports are general information and estimates. They are not legal, tax, financial, medical or other professional advice, and they do not guarantee results.
-- Illustrative examples, sample data and illustrative images are labelled as such and do not describe real clients.
+- Illustrative examples and sample data are labelled as such. Photos on the website may be illustrative; they do not show real Elans clients unless we say so.
 - Prices marked "from" or "indicative" are starting points. Only a signed Proposal sets a binding price and scope.
 - You must not misuse the website, as described in the [Acceptable Use Policy](/legal/acceptable-use).
 

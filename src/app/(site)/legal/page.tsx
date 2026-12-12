@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Callout, Container, Section } from "@/components/ui/primitives";
+import { Container, Section } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/site/PageHeader";
 import {
   LEGAL,
@@ -27,13 +27,8 @@ export default function LegalCentre() {
       />
       <Section className="pt-10">
         <Container className="max-w-5xl">
-          <Callout tone="warning" title="Draft for legal review">
-            These documents are working drafts prepared before launch. They will
-            be reviewed by a Kenyan advocate before Elans processes client data
-            in production.
-          </Callout>
 
-          <h2 className="mt-12 text-2xl font-semibold tracking-[-0.02em] text-heading">
+          <h2 className="text-2xl font-semibold tracking-[-0.02em] text-heading">
             How they fit together
           </h2>
           <p className="mt-2 max-w-[68ch] text-muted">
