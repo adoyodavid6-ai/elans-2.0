@@ -21,6 +21,7 @@ import { clientIp } from "@/lib/request";
 import { rateLimit } from "@/lib/security";
 import { flash } from "@/lib/flash";
 
+const INTERNAL_TENANT = "00000000-0000-4000-8000-000000000001";
 const label = (c: { user: { name: string }; isDemo: boolean }) => `${c.user.name}${c.isDemo ? " (demo)" : ""}`;
 
 // ───────────── Invites ─────────────
@@ -35,11 +36,16 @@ export async function acceptInvite(token: string, fd: FormData) {
     const uid = existing?.id ?? (await tx<{ id: string }[]>`insert into users (email, name, password_hash) values (${inv.email}, ${name}, ${hashPassword(password)}) returning id`)[0].id;
     await tx`insert into memberships (tenant_id, user_id, role) values (${inv.tenant_id}, ${uid}, ${inv.role}) on conflict do nothing`;
     await tx`update invites set accepted_at = now() where id = ${inv.id}`;
-    return uid;
+    // An invitation to Elans' own (internal) workspace for the configured owner address makes that person the Super Admin,
+    // so the owner chooses their own password instead of one being set for them in an environment variable.
+    const superEmail = (process.env.ELANS_SUPER_ADMIN_EMAIL || "adoyodavid6@gmail.com").trim().toLowerCase();
+    const staff = inv.tenant_id === INTERNAL_TENANT && inv.email.trim().toLowerCase() === superEmail;
+    if (staff) await tx`update users set staff_role = 'super_admin' where id = ${uid} and staff_role is null`;
+    return { uid, staff };
   });
   if (!userId) redirect(`/portal/invite/${token}`);
-  await startSession(userId, false, { ip: await clientIp() });
-  redirect("/portal/login/enrol");
+  await startSession(userId.uid, false, { ip: await clientIp() });
+  redirect(userId.staff ? "/ops/login/enrol" : "/portal/login/enrol");
 }
 
 // ───────────── eTIMS ─────────────
