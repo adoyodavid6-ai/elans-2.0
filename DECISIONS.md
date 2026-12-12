@@ -83,3 +83,16 @@ option. **David may overturn any entry** — mark it `Overturned` with the new d
 - Photo slots (`content/photos.ts`, `PhotoSlot`): each shows a navy/teal placeholder marked "Photo to come" until a real photo is added to `/public/photos/` with accurate alt text. Only photos Elans owns or may use; no stock or AI images presented as Elans.
 - The old D-054 homepage files (`NavyHome`, `navy-home-*`) were removed; the portal demo, department workflows and calculator were rebuilt as React components.
 - 2026-12-12: the three feature cards use temporary AI-generated photos supplied by the owner (`illustrative: true` in `content/photos.ts`). Each carries an "Illustrative image" label and alt text starting "Illustrative image:", so they are not presented as Elans staff, offices or clients; replace them with real photos when available.
+
+## D-057 · One binding legal set (2026-12-12)
+**Decision:** Rewrite the five legal documents as one interlocking set with a shared version (1.0) and effective date, and add a legal centre at `/legal`.
+**Why:** The owner asked for the footer's Privacy, Terms, Cookies, Data processing and Acceptable use documents to be "mutually binding".
+**What changed:**
+- **Terms of Service** (was "Website terms of use") is the master agreement for the website and all services. It holds the shared definitions, incorporates the other four documents by reference, and sets the order of precedence: signed Proposal → Data Processing Agreement (on personal data) → Terms → Acceptable Use Policy → Privacy and Cookie Notices. Kenyan law and the dispute process (negotiation, then arbitration in Nairobi) apply to all five.
+- Each other document opens by stating how it fits, uses the Terms' definitions and cross-references the sections it relies on (for example suspension in Terms §9, liability in Terms §12).
+- **Privacy Notice:** lawful-basis and retention tables; DPA 2019 rights (s.26); controller vs processor split pointing to the DPA.
+- **Cookie Notice:** lists the actual cookies and browser storage used (`elans_session`, `elans_tenant`, `elans_flash`, `elans_assessment`, `elans_chat`, `elans_analytics`) with real lifetimes from the code.
+- **Data Processing Agreement:** full processor terms under DPA 2019 s.42, including 48-hour breach notice to clients (so they can meet the 72-hour ODPC duty, s.43), sub-processor notice (30 days), audits, transfers (ss.48–50), and return/deletion.
+- **Acceptable Use Policy:** messaging, decisions about people, data, identity, security (Computer Misuse and Cybercrimes Act, 2018) and enforcement tied to Terms §9 and §13.
+- Footer gains a Legal column and a line stating that use is governed by the Terms and the documents they include. Each legal page has the document list, an on-page contents list and previous/next links.
+- Still marked "Draft for legal review". Commercial choices to confirm with the owner and an advocate: 14-day payment terms (matching document templates), 7 days' notice before pausing overdue accounts, 30 days' notice for changes and new sub-processors, 30-day export window and 90-day backup deletion, 12-month liability cap equal to fees.
