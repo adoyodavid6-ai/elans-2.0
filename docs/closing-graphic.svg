@@ -3,7 +3,7 @@
  <radialGradient id="g1" cx="18%" cy="20%" r="60%"><stop offset="0" stop-color="#14B8A6" stop-opacity=".42"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></radialGradient>
  <radialGradient id="g2" cx="88%" cy="85%" r="55%"><stop offset="0" stop-color="#22D3EE" stop-opacity=".25"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
  <radialGradient id="g3" cx="50%" cy="110%" r="70%"><stop offset="0" stop-color="#1E40AF" stop-opacity=".55"/><stop offset="1" stop-color="#1E40AF" stop-opacity="0"/></radialGradient>
- <radialGradient id="calm" cx="50%" cy="50%" r="34%"><stop offset="0" stop-color="#071226" stop-opacity=".85"/><stop offset="1" stop-color="#071226" stop-opacity="0"/></radialGradient>
+ <radialGradient id="calm" cx="50%" cy="50%" r="30%" gradientTransform="translate(0.5 0.5) scale(1.6 1) translate(-0.5 -0.5)"><stop offset="0" stop-color="#081530" stop-opacity=".97"/><stop offset=".55" stop-color="#081530" stop-opacity=".8"/><stop offset="1" stop-color="#071226" stop-opacity="0"/></radialGradient>
  <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="1"/></pattern>
  <linearGradient id="line" x1="0" x2="1"><stop offset="0" stop-color="#2DD4BF" stop-opacity="0"/><stop offset=".5" stop-color="#2DD4BF" stop-opacity=".5"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
 </defs>
