@@ -82,3 +82,4 @@ option. **David may overturn any entry** — mark it `Overturned` with the new d
 - Footer: navy, with a closing statement and CTAs above the link columns.
 - Photo slots (`content/photos.ts`, `PhotoSlot`): each shows a navy/teal placeholder marked "Photo to come" until a real photo is added to `/public/photos/` with accurate alt text. Only photos Elans owns or may use; no stock or AI images presented as Elans.
 - The old D-054 homepage files (`NavyHome`, `navy-home-*`) were removed; the portal demo, department workflows and calculator were rebuilt as React components.
+- 2026-12-12: the three feature cards use temporary AI-generated photos supplied by the owner (`illustrative: true` in `content/photos.ts`). Each carries an "Illustrative image" label and alt text starting "Illustrative image:", so they are not presented as Elans staff, offices or clients; replace them with real photos when available.
