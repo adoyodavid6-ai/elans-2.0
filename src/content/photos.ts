@@ -14,6 +14,8 @@ export interface PhotoSlotSpec {
   alt?: string;
   /** True for AI-generated stand-ins: shown with an "Illustrative image" label until replaced by a real photo. */
   illustrative?: boolean;
+  /** True for a designed brand graphic (not a photo): needs no label and no scrim behind text. */
+  graphic?: boolean;
 }
 
 export const PHOTOS = {
@@ -22,7 +24,7 @@ export const PHOTOS = {
   "feature-approvals": { brief: "Manager approving a request on a laptop", size: "1200 × 900", src: "/photos/feature-approvals.jpg", alt: "Illustrative image: a manager reviewing a request on a laptop", illustrative: true },
   "split-people": { brief: "Elans engineer working alongside a client's staff", size: "1600 × 1200", src: "/photos/split-people.jpg", alt: "Illustrative image: a man showing a colleague a workflow dashboard on a laptop in an open-plan office", illustrative: true },
   "band-demo": { brief: "Wide shot: a workshop session with a client team", size: "2400 × 1200", src: "/photos/band-demo.jpg", alt: "Illustrative image: a team in an evening meeting while one person presents a process map on a large screen", illustrative: true },
-  "closing": { brief: "Wide shot: the Elans team or office in Nairobi", size: "2400 × 1200" },
+  "closing": { brief: "Wide shot: the Elans team or office in Nairobi", size: "2400 × 1200", src: "/photos/closing.jpg", alt: "", graphic: true },
 } satisfies Record<string, PhotoSlotSpec>;
 
 export type PhotoSlotKey = keyof typeof PHOTOS;
