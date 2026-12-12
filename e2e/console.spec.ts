@@ -29,7 +29,7 @@ async function account(role: "super_admin" | "admin", project: string) {
 async function signIn(page: Page, email: string) {
   await page.goto("/ops/login");
   await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL(/login\/mfa/);
   await page.getByLabel(/6-digit code/).fill(new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(SECRET) }).generate());

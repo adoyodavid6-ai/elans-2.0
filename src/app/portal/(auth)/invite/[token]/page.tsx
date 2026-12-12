@@ -3,6 +3,7 @@ import { withDb } from "@/lib/db";
 import { sha256 } from "@/lib/security";
 import { acceptInvite } from "@/app/portal/actions";
 import { Callout } from "@/components/ui/primitives";
+import { PasswordInput } from "@/components/app/AuthForms";
 
 type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ error?: string }> };
 
@@ -21,7 +22,7 @@ export default async function Invite({ params, searchParams }: Props) {
       {error && <Callout tone="danger" className="mb-4">Use at least 12 characters for your password and enter your name.</Callout>}
       <form action={acceptInvite.bind(null, token)} className="space-y-4">
         <label className="block text-sm"><span className="mb-1 block font-semibold">Your name</span><input name="name" required className="h-12 w-full rounded-xl border border-line px-3" autoComplete="name" /></label>
-        <label className="block text-sm"><span className="mb-1 block font-semibold">Choose a password (12+ characters)</span><input name="password" type="password" required minLength={12} className="h-12 w-full rounded-xl border border-line px-3" autoComplete="new-password" /></label>
+        <label className="block text-sm"><span className="mb-1 block font-semibold">Choose a password (12+ characters)</span><PasswordInput name="password" required minLength={12} autoComplete="new-password" /></label>
         <button className="h-12 w-full rounded-full bg-brown font-semibold text-on-brand">Activate my account</button>
       </form>
     </AuthCard>

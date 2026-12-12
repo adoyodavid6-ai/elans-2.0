@@ -50,3 +50,26 @@ test.describe("client portal (demo workspace)", () => {
     await expect(page.getByText(/bags × Cement/).first()).toBeVisible();
   });
 });
+
+test.describe("sign-in help", () => {
+  for (const area of ["portal", "ops"] as const) {
+    test(`${area}: password can be shown and a reset link requested`, async ({ page }) => {
+      await page.goto(`/${area}/login`);
+      const pw = page.locator('input[name="password"]');
+      await pw.fill("not-a-real-password");
+      await page.getByRole("button", { name: "Show password" }).click();
+      await expect(pw).toHaveAttribute("type", "text");
+      await page.getByRole("button", { name: "Hide password" }).click();
+      await expect(pw).toHaveAttribute("type", "password");
+      await page.getByRole("link", { name: "Forgot password?" }).click();
+      await page.waitForURL(/login\/forgot/);
+      await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
+      await page.getByLabel("Email").fill(`nobody-${Date.now()}@elans.test`);
+      await page.getByRole("button", { name: /reset link/ }).click();
+      await expect(page.getByRole("status")).toContainText("If that email belongs to an account");
+      await expectNoSidewaysScroll(page);
+      await page.goto(`/${area}/reset/not-a-valid-token`);
+      await expect(page.getByRole("heading", { name: "Reset link unavailable" })).toBeVisible();
+    });
+  }
+});

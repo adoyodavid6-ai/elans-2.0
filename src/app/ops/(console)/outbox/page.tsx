@@ -12,7 +12,7 @@ export default async function Outbox() {
       {(process.env.EMAIL_PROVIDER ?? "log") === "log" && <Callout tone="info" className="mb-6">Delivery provider not configured: messages are logged here but not sent. Set EMAIL_PROVIDER to deliver.</Callout>}
       <Panel>
         <Table head={["When", "Channel", "To", "Message", "Status"]}>
-          {rows.map((m) => <tr key={m.id}><td className="whitespace-nowrap px-3 py-2 text-muted">{relTime(m.created_at)}</td><td className="px-3 py-2">{m.channel}</td><td className="px-3 py-2 text-xs">{m.to_addr}</td><td className="max-w-lg px-3 py-2"><p className="font-medium">{m.subject}</p><p className="line-clamp-2 whitespace-pre-line text-xs text-muted">{m.body}</p></td><td className="px-3 py-2"><Badge tone={m.status === "sent" ? "good" : m.status === "failed" ? "bad" : "neutral"}>{m.status}</Badge></td></tr>)}
+          {rows.map((m) => <tr key={m.id}><td className="whitespace-nowrap px-3 py-2 text-muted">{relTime(m.created_at)}</td><td className="px-3 py-2">{m.channel}</td><td className="px-3 py-2 text-xs">{m.to_addr}</td><td className="max-w-lg px-3 py-2"><p className="font-medium">{m.subject}</p><p className="line-clamp-2 whitespace-pre-line text-xs text-muted">{m.body.replace(/\/(ops|portal)\/(reset|invite)\/[A-Za-z0-9_-]+/g, "/$1/$2/[link hidden]")}</p></td><td className="px-3 py-2"><Badge tone={m.status === "sent" ? "good" : m.status === "failed" ? "bad" : "neutral"}>{m.status}</Badge></td></tr>)}
         </Table>
       </Panel>
     </>

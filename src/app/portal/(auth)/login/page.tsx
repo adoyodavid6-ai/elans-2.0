@@ -5,7 +5,7 @@ import { LoginForm } from "@/components/app/AuthForms";
 import { Callout } from "@/components/ui/primitives";
 
 export const metadata: Metadata = { title: "Client portal sign in", robots: { index: false } };
-type Props = { searchParams: Promise<{ error?: string; demo?: string }> };
+type Props = { searchParams: Promise<{ error?: string; demo?: string; reset?: string }> };
 
 const DEMO_MESSAGES: Record<string, string> = {
   "no-database": "The demo workspace is not available on this deployment yet: no database is connected. You can still explore the public site, run the free assessment and use the ROI calculators.",
@@ -15,11 +15,12 @@ const DEMO_MESSAGES: Record<string, string> = {
 };
 
 export default async function PortalLogin({ searchParams }: Props) {
-  const { error, demo } = await searchParams;
+  const { error, demo, reset } = await searchParams;
   return (
     <AuthCard area="portal" title="Sign in to your client portal" subtitle="Approvals, automations, conversations, reports and billing in one place." footer={<>New to Elans? <Link href="/assessment" className="underline">Start with the free assessment</Link></>}>
       {error === "no-access" && <Callout tone="warning" className="mb-4">Your account is not linked to a client workspace yet.</Callout>}
       {demo && DEMO_MESSAGES[demo] && <Callout tone="warning" className="mb-4">{DEMO_MESSAGES[demo]}</Callout>}
+      {reset && <Callout tone="success" className="mb-4">Your password has been changed. Sign in with the new one.</Callout>}
       <LoginForm area="portal" />
       <div className="mt-6 rounded-2xl border border-dashed border-copper/60 bg-copper/5 p-4 text-sm">
         <p className="font-semibold text-heading">Just looking?</p>
