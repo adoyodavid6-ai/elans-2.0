@@ -6,7 +6,7 @@ const sec = (type: Section["type"], title: string, body = "", extra: Partial<Sec
 
 const base = (title: string, prefix: string): Omit<DocTemplateConfig, "sections" | "footer"> => ({
   title,
-  branding: { accent: "#6A012A", accent2: "#007D7D", showLogo: true, logoText: "E", headerStyle: "split", font: "sans", blendLine: true, paper: "A4" },
+  branding: { accent: "#0B1A33", accent2: "#14B8A6", showLogo: true, logoText: "E", headerStyle: "split", font: "sans", blendLine: true, paper: "A4" },
   company: { name: "Elans", tagline: "Intelligent Systems. Measurable Results.", address: "Nairobi, Kenya", email: "", phone: "", website: "", taxPin: "", registrationNo: "" },
   numbering: { prefix, pad: 4, includeYear: true },
   money: { currency: "KES", vatEnabled: true, vatRate: 16, pricesIncludeVat: false },
@@ -50,6 +50,21 @@ export function defaultTemplate(kind: DocKind): DocTemplateConfig {
       footer: "{{company.name}} · Agreement {{doc.number}} · {{company.email}}",
     };
   }
+  if (kind === "invoice") {
+    return {
+      ...base("INVOICE", "INV"),
+      labels: { from: "From", to: "Bill to", number: "Invoice no.", date: "Invoice date", secondaryDate: "Due date" },
+      sections: [
+        sec("parties", ""),
+        sec("lineItems", "Charges"),
+        sec("totals", ""),
+        sec("text", "Payment due", "Please pay **{{invoice.amountDue}}** by **{{invoice.dueDate}}**, quoting **{{doc.number}}** as your reference."),
+        sec("payment", "How to pay"),
+        sec("terms", "Terms", "Set-up fees are paid as a 35% deposit before work starts and the remaining 65% on completion. The deposit is due within 7 days of acceptance; other invoices within 14 days of issue.\n\nPlease contact us within 7 days if anything on this invoice looks wrong."),
+      ],
+      footer: "{{company.name}} · {{company.address}} · {{company.email}} · KRA PIN {{company.taxPin}}",
+    };
+  }
   return {
     ...base("RECEIPT", "RCT"),
     labels: { from: "Received by", to: "Received from", number: "Receipt no.", date: "Date", secondaryDate: "" },
@@ -71,7 +86,7 @@ export function defaultData(kind: DocKind, cfg: DocTemplateConfig): DocData {
   const sigs = (cfg.sections.find((s) => s.type === "signatures")?.signatories ?? []).map((s) => ({ label: s.label, name: "", title: "" }));
   return {
     date: today,
-    secondaryDate: kind === "quotation" ? plus(cfg.validityDays || 30) : "",
+    secondaryDate: kind === "quotation" ? plus(cfg.validityDays || 30) : kind === "invoice" ? plus(14) : "",
     reference: "",
     lines: [{ description: "", details: "", qty: 1, unitPrice: 0, discountPct: 0, vat: cfg.money.vatEnabled }],
     notes: "",

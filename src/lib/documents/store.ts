@@ -26,12 +26,13 @@ export const templateSchema = z.object({
   footer: str(400),
 });
 
-/** Creates the three default templates the first time the Documents area is used, using the site's company details. */
+/** Creates a default template for any document type that has none yet, using the site's company details. */
 export async function ensureDefaultTemplates(tx: Tx, actor: string) {
-  const [{ n }] = await tx<{ n: number }[]>`select count(*)::int as n from doc_templates`;
-  if (n > 0) return;
+  const have = new Set((await tx<{ kind: DocKind }[]>`select distinct kind from doc_templates where not archived`).map((r) => r.kind));
+  const missing = (["quotation", "contract", "invoice", "receipt"] as DocKind[]).filter((k) => !have.has(k));
+  if (!missing.length) return;
   const s = (await getCatalogue()).settings;
-  for (const kind of ["quotation", "contract", "receipt"] as DocKind[]) {
+  for (const kind of missing) {
     const cfg = defaultTemplate(kind);
     cfg.company = { ...cfg.company, name: s.legalEntity || s.brand || cfg.company.name, email: s.email ?? "", phone: s.phone ?? "", address: s.address ?? cfg.company.address, registrationNo: s.registrationNo ?? "", tagline: s.tagline || cfg.company.tagline };
     await tx`insert into doc_templates (tenant_id, kind, name, is_default, config, updated_by) values (app_tenant(), ${kind}, ${`Standard ${kind}`}, true, ${tx.json(cfg as never)}, ${actor})`;

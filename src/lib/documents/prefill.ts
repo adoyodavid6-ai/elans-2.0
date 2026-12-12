@@ -6,7 +6,8 @@ import { emptyClient, type DocClient, type DocData, type DocKind, type DocTempla
 
 /**
  * Starting point for a new document, optionally pre-filled from an existing record:
- *   quote:<id> (quotation or contract), contract:<id>, invoice:<id> (receipt), doc:<id> (another document), lead:<id> (client details).
+ *   quote:<id> (quotation or contract), contract:<id>, invoice:<id> (invoice or receipt), work:<id> (a client work order),
+ *   doc:<id> (another document), lead:<id> (client details). Customer names, contacts and amounts are filled in automatically.
  */
 export async function prefill(tx: Tx, kind: DocKind, cfg: DocTemplateConfig, from: string | null): Promise<{ client: DocClient; data: DocData; title: string; sourceRef: string | null }> {
   const data = defaultData(kind, cfg);
@@ -41,15 +42,56 @@ export async function prefill(tx: Tx, kind: DocKind, cfg: DocTemplateConfig, fro
     if (ct?.quote_id) await fromQuote(ct.quote_id);
     if (ct) { data.startDate = ct.start_date; data.termMonths = ct.min_term_months; if (data.signatories[0] && ct.signed_by) data.signatories[0].name = ct.signed_by; }
   }
+  /** The client workspace's name plus its main contact (owner, admin or approver). */
+  const clientFor = async (tenantId: string, tenantName: string): Promise<DocClient> => {
+    const [c] = await tx<{ name: string; email: string }[]>`select name, email from ops_client_contact(${tenantId})`.catch(() => []);
+    return { ...emptyClient(), organisation: tenantName, name: c?.name ?? "", email: c?.email ?? "" };
+  };
+
   if (type === "invoice") {
-    const [inv] = await tx<{ tenant_name: string; number: string; amount: number; description: string; status: string }[]>`select tenant_name, number, amount, description, status from ops_invoice_queue() where id = ${ref}`;
+    const [inv] = await tx<{ tenant_id: string; tenant_name: string; number: string; amount: number; description: string; status: string; due_date: string | null }[]>`select tenant_id, tenant_name, number, amount, description, status, due_date::text from ops_invoice_queue() where id = ${ref}`;
     if (inv) {
-      client = { ...emptyClient(), organisation: inv.tenant_name };
+      client = await clientFor(inv.tenant_id, inv.tenant_name);
       title = `${inv.tenant_name}: ${inv.number}`;
-      data.lines = [{ description: `Invoice ${inv.number}${inv.description ? `: ${inv.description}` : ""}`, details: "", qty: 1, unitPrice: Number(inv.amount), discountPct: 0, vat: false }];
+      data.reference = inv.number;
+      data.lines = [{ description: inv.description || `Invoice ${inv.number}`, details: "", qty: 1, unitPrice: Number(inv.amount), discountPct: 0, vat: false }];
+      if (kind === "invoice") { if (inv.due_date) data.secondaryDate = inv.due_date; }
       data.forInvoice = `invoice ${inv.number}`;
       data.amountReceived = Number(inv.amount);
       data.method = "M-Pesa";
+    }
+  }
+  if (type === "work") {
+    const [w] = await tx<{ tenant_id: string; tenant_name: string; number: string; title: string; scope: string | null; status: string; setup_amount: number | null; monthly_amount: number | null; deposit_amount: number | null; balance_amount: number | null; deposit_status: string | null; deposit_invoice: string | null; balance_invoice: string | null; balance_status: string | null; deposit_due: string | null; balance_due: string | null }[]>`
+      select tenant_id, tenant_name, number, title, scope, status, setup_amount, monthly_amount, deposit_amount, balance_amount, deposit_status, deposit_invoice, balance_invoice, balance_status, deposit_due::text, balance_due::text from ops_work_detail(${ref})`;
+    if (w) {
+      client = await clientFor(w.tenant_id, w.tenant_name);
+      title = `${w.tenant_name}: ${w.title}`;
+      data.reference = w.number;
+      const setup = Number(w.setup_amount ?? 0), monthly = Number(w.monthly_amount ?? 0);
+      const depositPaid = w.deposit_status === "paid";
+      // Deposit and balance invoices carry exactly the amounts billed on the work order, so no VAT is added on top here.
+      const vat = cfg.money.vatEnabled && (kind === "quotation" || kind === "contract");
+      const line = (description: string, details: string, amount: number, qty = 1) => ({ description, details, qty, unitPrice: amount, discountPct: 0, vat });
+      if (kind === "invoice" || kind === "receipt") {
+        // The part that is due (or was just paid): the 35% deposit until it is paid, then the 65% balance.
+        const part = kind === "receipt" ? (w.balance_status === "paid" ? "balance" : "deposit") : depositPaid ? "balance" : "deposit";
+        const amount = Number(part === "deposit" ? w.deposit_amount ?? Math.round(setup * 0.35) : w.balance_amount ?? setup - Math.round(setup * 0.35));
+        data.lines = [line(`${w.title}: ${part === "deposit" ? "35% deposit" : "65% balance on completion"}`, `Work order ${w.number}${setup ? ` · set-up fee ${setup.toLocaleString("en-KE")}` : ""}`, amount)];
+        const invNo = part === "deposit" ? w.deposit_invoice : w.balance_invoice;
+        const due = part === "deposit" ? w.deposit_due : w.balance_due;
+        if (kind === "invoice" && due) data.secondaryDate = due;
+        data.forInvoice = invNo ? `invoice ${invNo}` : `work order ${w.number}`;
+        data.amountReceived = amount;
+        data.method = "M-Pesa";
+      } else {
+        data.lines = [
+          ...(setup ? [line(`${w.title}: set-up`, "One-off: 35% deposit before work starts, 65% on completion", setup)] : []),
+          ...(monthly ? [line(`${w.title}: monthly service`, `Monthly, for the minimum term of ${data.termMonths || 6} months`, monthly, data.termMonths || 6)] : []),
+        ];
+        if (!data.lines.length) data.lines = [line(w.title, w.scope ?? "", 0)];
+      }
+      if (w.scope && kind !== "receipt") data.notes = w.scope;
     }
   }
   if (type === "doc") {

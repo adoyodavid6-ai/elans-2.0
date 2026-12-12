@@ -148,6 +148,11 @@ export default async function WorkOrder({ params }: { params: Promise<{ id: stri
               {w.monthly_amount != null && <div className="flex justify-between"><dt className="text-muted">Monthly run fee after go-live</dt><dd className="font-mono">{money(w.monthly_amount)}</dd></div>}
             </dl>
             {(w.deposit_invoice || w.balance_invoice) && <Link href={`/ops/billing?client=${w.tenant_id}`} className="mt-3 inline-block text-sm text-copper-ink underline">Open in Billing</Link>}
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <Link href={`/ops/documents/new?kind=quotation&from=work:${w.id}`} className="text-copper-ink underline">Quotation PDF</Link>
+              {Number(w.setup_amount) > 0 && <Link href={`/ops/documents/new?kind=invoice&from=work:${w.id}`} className="text-copper-ink underline">Invoice PDF</Link>}
+              <Link href={`/ops/documents/new?kind=contract&from=work:${w.id}`} className="text-copper-ink underline">Contract PDF</Link>
+            </div>
             <p className="mt-3 text-xs text-muted">Invoices are paid by the client in the portal (M-Pesa or card) and this work order moves on automatically. Marking an invoice paid by hand is done by the super admin in Billing.</p>
           </Panel>
 

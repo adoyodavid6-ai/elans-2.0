@@ -90,7 +90,7 @@ export function mergeFields(ctx: MergeContext): Record<string, { label: string; 
     "client.phone": { label: "Client phone", value: client.phone },
     "client.address": { label: "Client address", value: client.address },
     "client.taxPin": { label: "Client KRA PIN", value: client.taxPin },
-    "doc.number": { label: "Document number", value: ctx.number ?? "(assigned when issued)" },
+    "doc.number": { label: "Document number", value: ctx.number ?? "the document number" },
     "doc.date": { label: "Document date", value: formatDate(data.date) },
     "doc.reference": { label: "Reference", value: data.reference },
     "doc.subtotal": { label: "Subtotal", value: formatAmount(totals.subtotal, cur) },
@@ -110,6 +110,10 @@ export function mergeFields(ctx: MergeContext): Record<string, { label: string; 
     f["contract.startDate"] = { label: "Start date", value: formatDate(data.startDate) };
     f["contract.termMonths"] = { label: "Term (months)", value: data.termMonths ? String(data.termMonths) : "" };
     f["contract.endDate"] = { label: "End date", value: formatDate(data.secondaryDate || addMonths(data.startDate, data.termMonths)) };
+  }
+  if (ctx.kind === "invoice") {
+    f["invoice.dueDate"] = { label: "Due date", value: formatDate(data.secondaryDate) };
+    f["invoice.amountDue"] = { label: "Amount due", value: formatAmount(totals.total, cur) };
   }
   if (ctx.kind === "receipt") {
     f["receipt.amount"] = { label: "Amount received", value: formatAmount(totals.received, cur) };

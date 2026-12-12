@@ -61,6 +61,17 @@ describe("document text", () => {
     expect(fillFields("{{client.email}}", fields, true)).toBe("⟨client.email⟩");
   });
   it("default templates pass validation", () => {
-    for (const k of ["quotation", "contract", "receipt"] as const) expect(templateSchema.safeParse(defaultTemplate(k)).success, k).toBe(true);
+    for (const k of ["quotation", "contract", "invoice", "receipt"] as const) expect(templateSchema.safeParse(defaultTemplate(k)).success, k).toBe(true);
+  });
+
+  it("uses the navy and teal brand and gives invoices a 14-day due date", () => {
+    const cfg = defaultTemplate("invoice");
+    expect(cfg.branding.accent).toBe("#0B1A33");
+    expect(cfg.branding.accent2).toBe("#14B8A6");
+    expect(cfg.numbering.prefix).toBe("INV");
+    const due = defaultData("invoice", cfg).secondaryDate;
+    expect(Math.round((Date.parse(due) - Date.parse(new Date().toISOString().slice(0, 10))) / 86400_000)).toBe(14);
+    const f = mergeFields({ kind: "invoice", number: "INV-2026-0001", client: { name: "A", organisation: "Acme", email: "", phone: "", address: "", taxPin: "" }, data: defaultData("invoice", cfg), totals: computeTotals("invoice", defaultData("invoice", cfg), cfg), cfg });
+    expect(f["invoice.dueDate"].value).not.toBe("");
   });
 });

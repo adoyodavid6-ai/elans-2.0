@@ -86,6 +86,7 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
     { group: "Actions", label: "Issue an invoice", href: "/ops/billing#new", keywords: "bill charge payment" },
     { group: "Actions", label: "New quotation document", href: "/ops/documents/new?kind=quotation", keywords: "quote price proposal pdf" },
     { group: "Actions", label: "New contract", href: "/ops/documents/new?kind=contract", keywords: "agreement sign pdf" },
+    { group: "Actions", label: "New invoice", href: "/ops/documents/new?kind=invoice", keywords: "bill invoice pdf" },
     { group: "Actions", label: "New receipt", href: "/ops/documents/new?kind=receipt", keywords: "payment received pdf" },
     ...(sup ? [
       { group: "Actions", label: "New client", href: "/ops/clients/new", keywords: "create tenant workspace onboard" },

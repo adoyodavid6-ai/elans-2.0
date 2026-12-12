@@ -59,7 +59,7 @@ export function DocumentComposer({ id, kind, templates, initial }: {
           <label className="mt-3 block text-sm"><span className="mb-1 block font-medium text-heading">Internal title</span><input className={input} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Defaults to the client's name" /></label>
         </Panel>
 
-        <Panel title={kind === "receipt" ? "Received from" : "Client"}>
+        <Panel title={kind === "receipt" ? "Received from" : kind === "invoice" ? "Bill to" : "Client"}>
           <div className="grid gap-3 sm:grid-cols-2">{c("organisation", "Organisation")}{c("name", "Contact name")}{c("email", "Email", "email")}{c("phone", "Phone")}<div className="sm:col-span-2">{c("address", "Address")}</div>{c("taxPin", "KRA PIN")}</div>
         </Panel>
 
@@ -67,6 +67,7 @@ export function DocumentComposer({ id, kind, templates, initial }: {
           <div className="grid gap-3 sm:grid-cols-2">
             {d("date", "Date", "date")}
             {kind === "quotation" && d("secondaryDate", "Valid until", "date")}
+            {kind === "invoice" && d("secondaryDate", "Due date", "date")}
             {kind === "contract" && <>{d("startDate", "Start date", "date")}{d("termMonths", "Minimum term (months)", "number", data.startDate && data.termMonths ? `Ends ${addMonths(data.startDate, data.termMonths)}` : undefined)}</>}
             {kind === "receipt" && <>
               {d("amountReceived", "Amount received", "number", `Leave 0 to use the total (${formatAmount(totals.total, cfg.money.currency)})`)}

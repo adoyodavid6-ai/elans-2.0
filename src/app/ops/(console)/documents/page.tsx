@@ -31,7 +31,7 @@ export default async function Documents({ searchParams }: Props) {
   const qs = (k: Record<string, string | null>) => { const p = new URLSearchParams(); for (const [a, b] of Object.entries({ kind, status, q: q || null, ...k })) if (b) p.set(a, b); const s = p.toString(); return `/ops/documents${s ? `?${s}` : ""}`; };
   return (
     <>
-      <PageTitle title="Quotations, contracts & receipts" description="Create documents from your templates whenever you need them: start blank or from an existing quote, contract or paid invoice. Issued documents get the next number and a private link the client can view, download and accept." actions={canEdit ? (
+      <PageTitle title="Quotations, contracts, invoices & receipts" description="Create documents from your templates whenever you need them: start blank or from an existing quote, contract or paid invoice. Issued documents get the next number and a private link the client can view, download and accept." actions={canEdit ? (
         <span className="flex flex-wrap gap-2">
           <Link href="/ops/documents/templates" className="inline-flex h-10 items-center gap-2 rounded-lg bg-surface px-3 text-sm font-semibold ring-1 ring-line hover:bg-surface-2"><Icon name="layers" size={16} /> Templates</Link>
           {DOC_KINDS.map((k) => <Link key={k.key} href={`/ops/documents/new?kind=${k.key}`} className="inline-flex h-10 items-center gap-2 rounded-lg bg-brown px-3 text-sm font-semibold text-on-brand hover:bg-brown-hover"><Icon name="plus" size={16} /> {k.label}</Link>)}

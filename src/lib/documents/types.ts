@@ -1,9 +1,10 @@
-/** Document templates (quotation, contract, receipt): shared by the editor, composer, print and client views. */
+/** Document templates (quotation, contract, invoice, receipt): shared by the editor, composer, print and client views. */
 
-export type DocKind = "quotation" | "contract" | "receipt";
+export type DocKind = "quotation" | "contract" | "receipt" | "invoice";
 export const DOC_KINDS: { key: DocKind; label: string; plural: string }[] = [
   { key: "quotation", label: "Quotation", plural: "Quotations" },
   { key: "contract", label: "Contract", plural: "Contracts" },
+  { key: "invoice", label: "Invoice", plural: "Invoices" },
   { key: "receipt", label: "Receipt", plural: "Receipts" },
 ];
 

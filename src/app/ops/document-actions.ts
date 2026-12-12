@@ -183,7 +183,7 @@ export async function emailDocument(id: string, fd: FormData) {
   const ok = await asStaff(u, async (tx) => {
     const [d] = await tx<{ kind: string; number: string; public_token: string | null; status: string; snapshot: DocTemplateConfig }[]>`select kind, number, public_token, status, snapshot from issued_documents where id = ${id}`;
     if (!d?.public_token || !["issued", "accepted"].includes(d.status)) return false;
-    const label = d.kind === "quotation" ? "quotation" : d.kind === "contract" ? "agreement" : "receipt";
+    const label = d.kind === "quotation" ? "quotation" : d.kind === "contract" ? "agreement" : d.kind === "invoice" ? "invoice" : "receipt";
     await queueMessage(tx, { channel: "email", to, subject: `Your ${label} ${d.number} from ${d.snapshot.company.name}`, body: `Please find your ${label} ${d.number} here. You can view, download${d.kind !== "receipt" ? " and accept" : ""} it online:\n${siteUrl()}/d/${d.public_token}` });
     await audit(tx, { tenantId: INTERNAL_TENANT_ID, actorId: u.id, actorLabel: u.email, action: "document.emailed", entity: "issued_document", entityId: id, meta: { to } });
     return true;
