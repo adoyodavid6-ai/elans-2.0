@@ -86,9 +86,6 @@ export function PhotoSlot({
           Photo to come
         </span>
       )}
-      {spec.src && spec.illustrative && (
-        <span className="absolute bottom-3 left-3 z-10 rounded-full bg-black/45 px-2.5 py-1 text-[0.7rem] font-medium text-white/90 backdrop-blur">Illustrative image</span>
-      )}
       {children}
     </div>
   );

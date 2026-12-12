@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCatalogue } from "@/lib/content";
-import { Callout, Container, Section } from "@/components/ui/primitives";
+import { Container, Section } from "@/components/ui/primitives";
 import { Markdown } from "@/components/ui/Markdown";
 import { PageHeader } from "@/components/site/PageHeader";
 import {
@@ -86,12 +86,7 @@ export default async function LegalPage({ params }: Props) {
             )}
           </aside>
           <div className="min-w-0 max-w-3xl">
-            <Callout tone="warning" title="Draft for legal review">
-              This document is a working draft prepared before launch. It will
-              be reviewed by a Kenyan advocate before Elans processes client
-              data in production.
-            </Callout>
-            <div className="mt-8">
+            <div>
               <Markdown source={body} />
             </div>
             <div className="mt-12 grid gap-3 border-t border-line pt-6 sm:grid-cols-2">

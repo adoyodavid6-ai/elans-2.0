@@ -96,3 +96,5 @@ option. **David may overturn any entry** — mark it `Overturned` with the new d
 - **Acceptable Use Policy:** messaging, decisions about people, data, identity, security (Computer Misuse and Cybercrimes Act, 2018) and enforcement tied to Terms §9 and §13.
 - Footer gains a Legal column and a line stating that use is governed by the Terms and the documents they include. Each legal page has the document list, an on-page contents list and previous/next links.
 - Still marked "Draft for legal review". Commercial choices to confirm with the owner and an advocate: 14-day payment terms (matching document templates), 7 days' notice before pausing overdue accounts, 30 days' notice for changes and new sub-processors, 30-day export window and 90-day backup deletion, 12-month liability cap equal to fees.
+- 2026-12-12: at the owner's request, the "Draft for legal review" notice was removed from the legal centre and all five legal pages.
+- 2026-12-12: at the owner's request, the visible "Illustrative image" label was removed from the homepage photos. The photos are never captioned as Elans staff or clients, and the Terms say website photos may be illustrative.
