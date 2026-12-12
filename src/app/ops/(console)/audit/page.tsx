@@ -32,7 +32,7 @@ export default async function AuditLog({ searchParams }: Props) {
           <div className="text-sm"><label htmlFor="audit-days" className="mb-1 block text-muted">When</label>
             <Select id="audit-days" name="days" defaultValue={String(days)} className="w-36"><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></Select>
           </div>
-          <button className="h-10 rounded-lg bg-brown px-4 text-sm font-semibold text-white">Apply</button>
+          <button className="h-10 rounded-lg bg-brown px-4 text-sm font-semibold text-on-brand">Apply</button>
         </form>
         <Table head={["When", "Who", "Action", "Item", "Details"]} empty="Nothing recorded for these filters.">
           {d.rows.map((r) => (

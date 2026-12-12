@@ -1,3 +1,4 @@
+import { FUNCTIONS } from "@/lib/core/assessment";
 import type { Metadata } from "next";
 import { getCatalogue } from "@/lib/content";
 import { Container, Section } from "@/components/ui/primitives";
@@ -16,6 +17,12 @@ export default async function AssessmentPage({ searchParams }: Props) {
   if (sp.industry && cat.industries.some((i) => i.slug === sp.industry)) initial.industry = sp.industry;
   const sol = sp.solution ? cat.solutions.find((s) => s.slug === sp.solution) : undefined;
   if (sol) initial.functions = sol.functions.filter((f) => f !== "custom").slice(0, 3);
+  // From the homepage quiz: ?functions=finance,hr (known keys only, at most 8).
+  if (!sol && sp.functions) {
+    const keys = new Set<string>(FUNCTIONS.map((f) => f.key));
+    const picked = [...new Set(sp.functions.split(","))].filter((k) => keys.has(k) && k !== "custom").slice(0, 8);
+    if (picked.length) initial.functions = picked;
+  }
   return (
     <>
       <PageHeader crumbs={[{ href: "/", label: "Home" }, { label: "AI Opportunity Assessment" }]} eyebrow="Free · about 10 minutes" title="AI Opportunity Assessment" lead="Answer a few questions about how your business works. You will get a scored report of your top automation and growth opportunities, with the reasoning shown.">

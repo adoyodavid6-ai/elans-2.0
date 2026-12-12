@@ -35,7 +35,7 @@ export async function ReconWorkspace({ ctx, instanceId }: { ctx: PortalCtx; inst
         <form action={importStatementCsv.bind(null, instanceId)} className="mt-3 space-y-2">
           <label htmlFor="csv" className="sr-only">Statement CSV</label>
           <textarea id="csv" name="csv" rows={5} defaultValue={SAMPLE} className="w-full rounded-lg border border-line bg-surface p-2 font-mono text-xs" />
-          <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Import & match</button>
+          <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Import & match</button>
         </form>
       </Panel>
       <div className="grid gap-6 xl:grid-cols-2">

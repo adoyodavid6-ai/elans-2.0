@@ -37,7 +37,7 @@ export default async function Settings() {
             <label className="text-sm"><span className="mb-1 block text-muted">Minimum term (months)</span><input name="minTermMonths" type="number" defaultValue={s.minTermMonths} disabled={!admin} className={field} /></label>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="discoveryCallFree" defaultChecked={s.discoveryCallFree} disabled={!admin} className="h-4 w-4 accent-brown" /> Discovery Call is free</label>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="supportHoursConfirmed" defaultChecked={s.supportHoursConfirmed} disabled={!admin} className="h-4 w-4 accent-brown" /> Support hours confirmed</label>
-            {admin && <button className="rounded-lg bg-brown px-5 py-2 text-sm font-semibold text-white sm:col-span-2 sm:justify-self-start">Save settings</button>}
+            {admin && <button className="rounded-lg bg-brown px-5 py-2 text-sm font-semibold text-on-brand sm:col-span-2 sm:justify-self-start">Save settings</button>}
           </form>
         </Panel>
         <Panel title="Integration status (from environment)">

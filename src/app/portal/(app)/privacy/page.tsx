@@ -21,7 +21,7 @@ export default async function Privacy() {
   }));
   return (
     <>
-      <PageTitle title="Data & Privacy" description="What Elans holds for you, who touched it, and your controls under the Kenya Data Protection Act 2019. Elans acts as your data processor; your data is never used to train AI models." actions={<a href="/portal/export" className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Export all data (JSON)</a>} />
+      <PageTitle title="Data & Privacy" description="What Elans holds for you, who touched it, and your controls under the Kenya Data Protection Act 2019. Elans acts as your data processor; your data is never used to train AI models." actions={<a href="/portal/export" className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Export all data (JSON)</a>} />
       <div className="grid gap-6 xl:grid-cols-2">
         <Panel title="What we hold">
           <Table head={["Record type", "Count"]}>{d.holdings.map((h) => <tr key={h.label}><td className="px-3 py-2">{h.label}</td><td className="px-3 py-2">{h.n.toLocaleString("en-GB")}</td></tr>)}</Table>
@@ -30,7 +30,7 @@ export default async function Privacy() {
         <Panel title="Account kill switch">
           <p className="text-sm text-muted">Stops every automation on your account immediately. Incoming work is still recorded. Owner only.</p>
           <form action={setAccountKillSwitch.bind(null, !d.tenant.kill_switch)} className="mt-4">
-            <button disabled={c.role !== "owner" && !c.isDemo} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 ${d.tenant.kill_switch ? "bg-success" : "bg-danger"}`}>{d.tenant.kill_switch ? "Resume all automations" : "Stop all automations now"}</button>
+            <button disabled={c.role !== "owner" && !c.isDemo} className={`rounded-lg px-4 py-2 text-sm font-semibold text-on-brand disabled:opacity-50 ${d.tenant.kill_switch ? "bg-success" : "bg-danger"}`}>{d.tenant.kill_switch ? "Resume all automations" : "Stop all automations now"}</button>
           </form>
         </Panel>
         <Panel title="Data subject requests">
@@ -39,7 +39,7 @@ export default async function Privacy() {
             <input id="subject" name="subject" required placeholder="Person's name, phone or email" className="rounded-lg border border-line bg-surface px-3 py-2 text-sm" />
             <label htmlFor="type" className="sr-only">Request type</label>
             <select id="type" name="type" className="rounded-lg border border-line bg-surface px-3 py-2 text-sm"><option value="access">Access</option><option value="correction">Correction</option><option value="erasure">Erasure</option><option value="objection">Objection</option><option value="export">Export</option></select>
-            <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Log request</button>
+            <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Log request</button>
           </form>
           <div className="mt-4"><Table head={["Person", "Type", "Status", "Due"]} empty="No requests logged">{d.requests.map((r) => <tr key={r.id}><td className="px-3 py-2">{r.subject_ref}</td><td className="px-3 py-2 capitalize">{r.type}</td><td className="px-3 py-2"><Badge tone={r.status === "completed" ? "good" : "warn"}>{r.status.replace("_", " ")}</Badge></td><td className="px-3 py-2 text-xs">{relTime(r.due_at)}</td></tr>)}</Table></div>
         </Panel>

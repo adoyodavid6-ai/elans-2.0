@@ -50,12 +50,12 @@ export default async function OpportunityPage({ params }: Props) {
             <label className="text-sm sm:col-span-2"><span className="mb-1 block text-muted">Notes</span><textarea name="notes" defaultValue={o.notes ?? ""} className={`${input} h-20 py-2`} /></label>
             <div className="flex items-center justify-between sm:col-span-2">
               <p className="text-xs text-muted">{g.capturedBy ? `Last captured by ${g.capturedBy}` : "Not captured yet"} · Baseline workload ≈ {Math.round(hoursYear).toLocaleString("en-GB")} h/year</p>
-              <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Save diagnostic</button>
+              <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Save diagnostic</button>
             </div>
           </form>
         </Panel>
         <div className="space-y-6">
-          <Panel title="Quotes" actions={<form action={createQuote.bind(null, id)}><button className="rounded-lg bg-brown px-3 py-1.5 text-sm font-semibold text-white">New quote</button></form>}>
+          <Panel title="Quotes" actions={<form action={createQuote.bind(null, id)}><button className="rounded-lg bg-brown px-3 py-1.5 text-sm font-semibold text-on-brand">New quote</button></form>}>
             {d.quotes.length === 0 ? <p className="text-sm text-muted">No quotes yet.</p> : (
               <Table head={["Quote", "Status", "Contract value", "Margin"]}>
                 {d.quotes.map((q) => (

@@ -23,11 +23,11 @@ export default async function Leads({ searchParams }: Props) {
   const n = (s: string) => counts.find((c) => c.stage === s)?.n ?? 0;
   return (
     <>
-      <PageTitle title="Leads & CRM" description="Every enquiry from the assessment, calculators, chat, bookings and forms, plus leads your team adds. Click a lead to work it." actions={<span className="flex flex-wrap gap-2"><a href={`/ops/leads-export${stage ? `?stage=${stage}` : ""}`} className="inline-flex h-10 items-center gap-2 rounded-lg bg-surface px-3 text-sm font-semibold ring-1 ring-line hover:bg-surface-2"><Icon name="download" size={16} /> Export CSV</a><Link href="/ops/leads/new" className="inline-flex h-10 items-center gap-2 rounded-lg bg-brown px-4 text-sm font-semibold text-white hover:bg-brown-hover"><Icon name="plus" size={16} /> Add a lead</Link></span>} />
+      <PageTitle title="Leads & CRM" description="Every enquiry from the assessment, calculators, chat, bookings and forms, plus leads your team adds. Click a lead to work it." actions={<span className="flex flex-wrap gap-2"><a href={`/ops/leads-export${stage ? `?stage=${stage}` : ""}`} className="inline-flex h-10 items-center gap-2 rounded-lg bg-surface px-3 text-sm font-semibold ring-1 ring-line hover:bg-surface-2"><Icon name="download" size={16} /> Export CSV</a><Link href="/ops/leads/new" className="inline-flex h-10 items-center gap-2 rounded-lg bg-brown px-4 text-sm font-semibold text-on-brand hover:bg-brown-hover"><Icon name="plus" size={16} /> Add a lead</Link></span>} />
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <Link href="/ops/leads" className={`rounded-full px-3 py-1.5 text-sm font-medium ${!stage ? "bg-brown text-white" : "bg-surface-2"}`}>All</Link>
+        <Link href="/ops/leads" className={`rounded-full px-3 py-1.5 text-sm font-medium ${!stage ? "bg-brown text-on-brand" : "bg-surface-2"}`}>All</Link>
         {LEAD_STAGES.map((s) => (
-          <Link key={s} href={`/ops/leads?stage=${s}`} className={`rounded-full px-3 py-1.5 text-sm font-medium capitalize ${stage === s ? "bg-brown text-white" : "bg-surface-2"}`}>{s} <span className="opacity-70">{n(s)}</span></Link>
+          <Link key={s} href={`/ops/leads?stage=${s}`} className={`rounded-full px-3 py-1.5 text-sm font-medium capitalize ${stage === s ? "bg-brown text-on-brand" : "bg-surface-2"}`}>{s} <span className="opacity-70">{n(s)}</span></Link>
         ))}
         <form className="ml-auto">
           {stage && <input type="hidden" name="stage" value={stage} />}

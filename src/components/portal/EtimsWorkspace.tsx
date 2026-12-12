@@ -47,7 +47,7 @@ export async function EtimsWorkspace({ ctx, instanceId }: { ctx: PortalCtx; inst
           <p className="text-sm text-muted">Upload PDFs, photos or text files (up to 10 at a time, 5 MB each). In production, suppliers&apos; invoices also arrive by forwarding to your WhatsApp intake number or email address.</p>
           <form action={uploadInvoices.bind(null, instanceId)} className="mt-3 flex flex-wrap items-center gap-2">
             <input type="file" name="files" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt" aria-label="Invoice files" className="min-w-0 flex-1 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-surface-2 file:px-3 file:py-2 file:font-semibold" />
-            <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Upload & process</button>
+            <button className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Upload & process</button>
           </form>
           <details className="mt-4 rounded-xl border border-line p-3">
             <summary className="cursor-pointer text-sm font-semibold">Simulate a WhatsApp forward</summary>

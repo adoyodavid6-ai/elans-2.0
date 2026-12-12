@@ -1,63 +1,103 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Elans design tokens: midnight navy and teal (D-054).
-   Token names predate the theme (D-034/D-053) and are kept so every page follows:
-   "brown" = brand fill (teal), "copper"/"copper-ink" = accent/link teal,
-   "espresso"/"ivory" = strongest light text, "sand" = raised navy panel,
-   "wine-*" = the brand scale (now teal, dark tints at the low end).
-   Contrast (WCAG 2.2) on page #060B1A: text #C9D6EA 13.6:1 · heading #EAF1FB 17.4:1 ·
-   muted #8FA3C2 7.6:1 · link #5EEAD4 13.2:1. Brand fill #2DD4BF carries dark text #04201D (10.2:1).
+   Elans design tokens: light, navy and teal (D-056). Layout follows a large-type,
+   big-panel product-site structure; colours are Elans' own.
+   Token names predate the theme and are kept so every page follows:
+   "brown" = brand fill/link (deep teal), "copper" = bright teal accent, "copper-ink" = teal text,
+   "espresso" = navy headings, "ivory" = light text on dark panels, "sand" = soft panel.
+   Contrast (WCAG 2.2) on page #F4F4F0: text #1E2B3F 13.9:1 · heading #0B1A33 16.6:1 ·
+   muted #52627A 5.9:1 · teal text #0F766E 5.1:1. White on brand fill #0F766E 5.5:1.
    ------------------------------------------------------------------ */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   /* brand scale (teal) */
-  --wine-950: #031614;
-  --wine-900: #062A27;
-  --wine-800: #0F766E;
-  --wine-700: #2DD4BF; /* brand */
-  --wine-600: #5EEAD4;
+  --wine-950: #042F2E;
+  --wine-900: #134E4A;
+  --wine-800: #115E59;
+  --wine-700: #0F766E; /* brand fill */
+  --wine-600: #0D9488;
   --wine-500: #14B8A6;
-  --wine-300: #99F6E4;
-  --wine-200: #134E4A;
-  --wine-100: #0E2A3A;
-  --wine-50: #0A1730;
+  --wine-300: #5EEAD4;
+  --wine-200: #99F6E4;
+  --wine-100: #CCFBF1;
+  --wine-50: #ECFDF8;
 
-  /* navy surfaces */
+  /* navy (headings, dark panels) */
   --navy-950: #060B1A;
-  --navy-900: #091228;
-  --navy-800: #0C1630;
-  --navy-700: #0F1B3A;
+  --navy-900: #0B1A33;
+  --navy-800: #0F2240;
+  --navy-700: #16305A;
   --navy-600: #1A2A4D;
   --navy-500: #24375F;
   --cyan: #22D3EE;
 
-  --paper: var(--navy-950);
-  --paper-2: var(--navy-800);
-  --paper-3: var(--navy-700);
-  --ink: #EAF1FB;
-  --teal-800: #C9D6EA;
-  --teal-700: #C9D6EA;
-  --teal-300: var(--navy-500);
-  --teal-100: var(--navy-700);
-  --teal-50: var(--navy-800);
-  --blend: linear-gradient(90deg, var(--wine-700), var(--cyan));
-  --blend-soft: linear-gradient(90deg, var(--navy-600), var(--navy-500));
-  --blend-light: linear-gradient(90deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.18));
-  --rule: var(--navy-600);
+  --paper: #F4F4F0;
+  --paper-2: #EAECE8;
+  --paper-3: #DFE3E0;
+  --ink: #0B1A33;
+  --teal-800: #1E2B3F;
+  --teal-700: #1E2B3F;
+  --teal-300: #C9D2D8;
+  --teal-100: var(--paper-3);
+  --teal-50: var(--paper-2);
+  --blend: linear-gradient(90deg, var(--wine-500), var(--cyan));
+  --blend-soft: linear-gradient(90deg, var(--rule), var(--rule));
+  --blend-light: linear-gradient(90deg, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.25));
+  --rule: #D8DDDA;
 
   --espresso: var(--ink);
   --brown: var(--wine-700);
-  --brown-hover: var(--wine-600);
-  --on-brand: #04201D;
-  --copper: var(--wine-700);
-  --copper-ink: var(--wine-600);
-  --ivory: var(--ink);
-  --sand: var(--navy-700);
-  --sand-strong: var(--navy-600);
-  --graphite: #C9D6EA;
+  --brown-hover: var(--wine-800);
+  --on-brand: #FFFFFF;
+  --copper: var(--wine-500);
+  --copper-ink: var(--wine-700);
+  --ivory: #F4F6FA;
+  --sand: var(--paper-2);
+  --sand-strong: var(--paper-3);
+  --graphite: #1E2B3F;
   --white: #ffffff;
 
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --warning: #92400E;
+  --warning-bg: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+  --info: #1D4ED8;
+  --info-bg: #DBEAFE;
+
+  --bg: var(--paper);
+  --surface: #FFFFFF;
+  --surface-2: var(--paper-2);
+  --text: var(--graphite);
+  --text-muted: #52627A;
+  --heading: var(--ink);
+  --border: var(--rule);
+  --ring: var(--wine-500);
+}
+
+/* Portal/console dark mode: the midnight navy and teal theme (D-054). */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--navy-950);
+  --surface: #0C1630;
+  --surface-2: #091228;
+  --text: #C9D6EA;
+  --text-muted: #8FA3C2;
+  --heading: #EAF1FB;
+  --border: var(--navy-600);
+  --rule: var(--navy-600);
+  --espresso: #EAF1FB;
+  --ink: #EAF1FB;
+  --graphite: #C9D6EA;
+  --sand: #0F1B3A;
+  --sand-strong: var(--navy-600);
+  --brown: #2DD4BF;
+  --brown-hover: #5EEAD4;
+  --on-brand: #04201D;
+  --copper: #2DD4BF;
+  --copper-ink: #5EEAD4;
   --success: #34D399;
   --success-bg: rgb(52 211 153 / 0.12);
   --warning: #FBBF24;
@@ -66,19 +106,7 @@
   --danger-bg: rgb(248 113 113 / 0.12);
   --info: #38BDF8;
   --info-bg: rgb(56 189 248 / 0.12);
-
-  --bg: var(--navy-950);
-  --surface: var(--navy-800);
-  --surface-2: var(--navy-900);
-  --text: var(--graphite);
-  --text-muted: #8FA3C2;
-  --heading: var(--ink);
-  --border: var(--rule);
-  --ring: var(--wine-700);
 }
-
-/* The portal/console "dark" toggle: the whole product is dark now, so it keeps the same values. */
-[data-theme="dark"] { --bg: var(--navy-950); }
 
 @theme inline {
   --color-espresso: var(--espresso);
@@ -140,17 +168,22 @@
   --radius-xl: 14px;
   --radius-2xl: 18px;
   --radius-3xl: 24px;
-  --shadow-soft: 0 1px 0 rgb(255 255 255 / 0.03) inset;
-  --shadow-lift: 0 0 0 1px rgb(45 212 191 / 0.18), 0 20px 50px -24px rgb(20 184 166 / 0.45);
+  --shadow-soft: 0 1px 2px rgb(11 26 51 / 0.05);
+  --shadow-lift: 0 1px 2px rgb(11 26 51 / 0.06), 0 18px 40px -22px rgb(11 26 51 / 0.28);
 }
 
 /* Feature panels and bands: deep navy with a teal glow (D-054). */
 @utility surface-brand {
-  background: radial-gradient(600px 260px at 50% 0%, rgb(45 212 191 / 0.22), transparent), linear-gradient(180deg, #0C2240, #081530);
-  border: 1px solid var(--navy-500);
-  --copper: var(--wine-600);
-  --copper-ink: var(--wine-600);
-  --ring: var(--wine-600);
+  background: radial-gradient(600px 260px at 50% 0%, rgb(45 212 191 / 0.22), transparent), linear-gradient(180deg, #0F2240, #0B1A33);
+  color: #C9D6EA;
+  --heading: #F4F6FA;
+  --espresso: #F4F6FA;
+  --text: #C9D6EA;
+  --text-muted: #9FB0C8;
+  --copper: #5EEAD4;
+  --copper-ink: #5EEAD4;
+  --ring: #5EEAD4;
+  --border: #24375F;
 }
 
 /* Horizontal rules in the teal → wine blend. Use on elements with a single top or bottom border
@@ -176,10 +209,9 @@ h1, h2, h3, h4 { color: var(--heading); text-wrap: balance; }
 /* Serif display text: normal weight carries it; no artificial tightening. */
 .font-display { letter-spacing: -0.035em; }
 h1.font-display, h2.font-display, h3.font-display, p.font-display { font-weight: 660 !important; }
-/* Brand fills carry dark ink, not white (white on teal fails contrast). */
-.bg-brown.text-white, .bg-brown .text-white { color: var(--on-brand); }
+
 a { text-underline-offset: 3px; }
-::selection { background: rgb(45 212 191 / 0.35); color: #fff; }
+::selection { background: var(--wine-200); color: var(--ink); }
 /* Aligned figures in tables and money values. */
 table, .tabular-nums { font-variant-numeric: tabular-nums; }
 /* Fieldsets default to min-width: min-content, so a scrolling row inside one (e.g. booking dates)

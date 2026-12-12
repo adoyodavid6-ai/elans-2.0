@@ -67,7 +67,7 @@ export async function CollectionsWorkspace({ ctx, instanceId }: { ctx: PortalCtx
           <li>{aiAvailable() ? "Messages are written by Claude within these rules." : "Running in rules mode: messages come from approved English and Swahili templates."}</li>
         </ul>
         <form action={runCollectionsNow.bind(null, instanceId)} className="mt-4">
-          <button disabled={!canApprove(ctx.role) && !ctx.isDemo} className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Run today&apos;s collections round now</button>
+          <button disabled={!canApprove(ctx.role) && !ctx.isDemo} className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand disabled:opacity-50">Run today&apos;s collections round now</button>
         </form>
       </Panel>
 
@@ -118,7 +118,7 @@ export async function CollectionsWorkspace({ ctx, instanceId }: { ctx: PortalCtx
           </select>
           <label htmlFor="cr-text" className="sr-only">Message</label>
           <input id="cr-text" name="text" required maxLength={1000} placeholder="Customer's message" className="rounded-lg border border-line bg-surface px-3 py-2 text-sm" />
-          <button disabled={!phones.length} className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Send as customer</button>
+          <button disabled={!phones.length} className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand disabled:opacity-50">Send as customer</button>
         </form>
       </Panel>
     </div>

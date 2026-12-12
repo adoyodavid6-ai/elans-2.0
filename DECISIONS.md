@@ -63,3 +63,23 @@ option. **David may overturn any entry** — mark it `Overturned` with the new d
 **Decision:** Replace the wine/paper look (D-053) with a dark midnight-navy theme and teal accents across the whole product (public site, portal, console), and make the homepage interactive.
 **Why:** The owner chose this direction from three mockups and asked for maximum interactivity.
 **What changed:** Design tokens in `globals.css` (names kept, values remapped; brand fills carry dark ink `--on-brand` because white on teal fails contrast); Inter + JetBrains Mono replace Source Serif / IBM Plex; larger radii; logo and icons recoloured. The homepage (`components/site/home/NavyHome.tsx`) has a department-filtering portal demo with approve/edit/decline, auto-playing department workflows, a savings calculator, a clickable delivery timeline, a starting-point quiz and an FAQ. All demo figures are labelled sample data; calculator outputs are labelled estimates; the systems list states no partnerships are claimed.
+
+## D-055 · Launch polish: accessibility, speed, icons, quiz handoff (2026-12-11)
+- Brand and status fills (teal, success, danger) carry dark ink (`text-on-brand`); white on them failed contrast.
+- Homepage: slider labels linked, demo headings no longer skip levels, chat button named by its visible text. Lighthouse accessibility 90 → 100.
+- Homepage space for script-filled sections is reserved and the rotating headline word has a fixed width: layout shift 0.15 → 0, performance 87 → 92–94 (local, simulated mobile).
+- Icons, favicon and the link-share image regenerated in navy and teal.
+- The homepage quiz passes its ranked departments to the assessment (`/assessment?functions=…`), which preselects them.
+- The Solutions menu feature points to the free assessment instead of a single eTIMS product; unused homepage components removed.
+
+## D-056 · Light, Pebble-inspired layout with photo slots (2026-12-12)
+**Decision:** Restructure the public site around a light, spacious layout inspired by the structure of pebblelife.com (layout patterns only; no copy, imagery, fonts or colours taken from it), in light grey with midnight navy and teal.
+**Why:** Requested by the owner ("redesign the site structure and layout to match pebblelife.com"); they chose a light background with navy and teal, and real photos to be supplied later.
+**What changed:**
+- Tokens: light page (#F4F4F0), white surfaces, navy headings (#0B1A33), teal brand (#0F766E, white text). `[data-theme="dark"]` keeps the D-054 navy values for portal dark mode.
+- Header: navy announcement bar (hidden on phones) linking to the assessment, rounded dropdown panels, pill buttons "Book a call" (navy) and "Free assessment" (teal).
+- Homepage (`app/(site)/page.tsx`), in order: giant centred headline with two CTAs and the interactive portal demo; three feature cards with photo panels; department carousel with animated workflows; split panel "AI does the reading. Rules handle the money. You approve."; savings calculator; delivery-stage carousel (in place of testimonials, which Elans does not have yet); photo band "See it working"; FAQ; closing photo banner.
+- Footer: navy, with a closing statement and CTAs above the link columns.
+- Photo slots (`content/photos.ts`, `PhotoSlot`): each shows a navy/teal placeholder marked "Photo to come" until a real photo is added to `/public/photos/` with accurate alt text. Only photos Elans owns or may use; no stock or AI images presented as Elans.
+- The old D-054 homepage files (`NavyHome`, `navy-home-*`) were removed; the portal demo, department workflows and calculator were rebuilt as React components.
+- 2026-12-12: the three feature cards use temporary AI-generated photos supplied by the owner (`illustrative: true` in `content/photos.ts`). Each carries an "Illustrative image" label and alt text starting "Illustrative image:", so they are not presented as Elans staff, offices or clients; replace them with real photos when available.

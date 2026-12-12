@@ -47,7 +47,7 @@ export default async function Approvals() {
                       </>
                     )}
                     <div className="flex flex-wrap gap-2">
-                      <button formAction={decideApproval.bind(null, a.id, true)} disabled={!can} className="rounded-lg bg-success px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Approve & send</button>
+                      <button formAction={decideApproval.bind(null, a.id, true)} disabled={!can} className="rounded-lg bg-success px-4 py-2 text-sm font-semibold text-on-brand disabled:opacity-50">Approve & send</button>
                       <button formAction={decideApproval.bind(null, a.id, false)} disabled={!can} className="rounded-lg px-4 py-2 text-sm font-semibold ring-1 ring-line disabled:opacity-50">Reject</button>
                       {a.run_id && <Link href={`/portal/runs/${a.run_id}`} className="self-center text-xs text-copper-ink underline">See audit trail</Link>}
                     </div>
@@ -69,7 +69,7 @@ export default async function Approvals() {
                     <label htmlFor={`n-${r.id}`} className="sr-only">Note</label>
                     <input id={`n-${r.id}`} name="note" maxLength={500} placeholder="Note (optional): what you agreed with the customer" className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" />
                     <div className="flex flex-wrap gap-2">
-                      <button name="decision" value="resume" disabled={!can} className="rounded-lg bg-success px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Handled: agent may continue</button>
+                      <button name="decision" value="resume" disabled={!can} className="rounded-lg bg-success px-4 py-2 text-sm font-semibold text-on-brand disabled:opacity-50">Handled: agent may continue</button>
                       <button name="decision" value="stop" disabled={!can} className="rounded-lg px-4 py-2 text-sm font-semibold ring-1 ring-line disabled:opacity-50">Stop reminders for this invoice</button>
                     </div>
                   </form>
@@ -98,7 +98,7 @@ export default async function Approvals() {
                       </div>
                     </fieldset>
                     <div className="flex flex-wrap gap-2">
-                      {(r.payload.candidates ?? []).length > 0 && <button name="decision" value="correct" disabled={!can} className="rounded-lg bg-success px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Apply to selected invoice</button>}
+                      {(r.payload.candidates ?? []).length > 0 && <button name="decision" value="correct" disabled={!can} className="rounded-lg bg-success px-4 py-2 text-sm font-semibold text-on-brand disabled:opacity-50">Apply to selected invoice</button>}
                       <button name="decision" value="reject" disabled={!can} formNoValidate className="rounded-lg px-4 py-2 text-sm font-semibold ring-1 ring-line disabled:opacity-50">Not ours / ignore</button>
                     </div>
                   </form>
@@ -119,7 +119,7 @@ export default async function Approvals() {
                     <label htmlFor={`f-${s.id}`} className="sr-only">Feedback</label>
                     <input id={`f-${s.id}`} name="feedback" placeholder="Feedback (needed if requesting changes)" className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" />
                     <div className="flex gap-2">
-                      <button formAction={decideContent.bind(null, s.id, true)} disabled={!can} className="rounded-lg bg-success px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Approve</button>
+                      <button formAction={decideContent.bind(null, s.id, true)} disabled={!can} className="rounded-lg bg-success px-4 py-2 text-sm font-semibold text-on-brand disabled:opacity-50">Approve</button>
                       <button formAction={decideContent.bind(null, s.id, false)} disabled={!can} className="rounded-lg px-4 py-2 text-sm font-semibold ring-1 ring-line disabled:opacity-50">Request changes</button>
                     </div>
                   </form>

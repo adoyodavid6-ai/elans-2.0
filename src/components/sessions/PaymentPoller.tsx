@@ -31,7 +31,7 @@ export function PaymentPoller({ bookingId, testMode, message }: { bookingId: str
           <p className="font-semibold">Test mode: M-Pesa is not connected yet</p>
           <p className="mt-1">No money will be taken. Use these buttons to simulate the customer approving or declining the STK push.</p>
           <div className="mt-3 flex gap-2">
-            <button disabled={busy} onClick={() => simulate("success")} className="rounded-full bg-success px-4 py-2 font-semibold text-white">Simulate approval</button>
+            <button disabled={busy} onClick={() => simulate("success")} className="rounded-full bg-success px-4 py-2 font-semibold text-on-brand">Simulate approval</button>
             <button disabled={busy} onClick={() => simulate("fail")} className="rounded-full bg-surface px-4 py-2 font-semibold text-danger ring-1 ring-danger/30">Simulate decline</button>
           </div>
         </div>

@@ -160,7 +160,7 @@ function CatalogueView({ items, categories, industries, divisions, sp }: Browser
         <div className="mt-6 border-y border-line py-10 text-center">
           <p className="font-semibold text-heading">No catalogue solution matches.</p>
           <p className="mt-1 text-sm text-muted">Many processes need a custom design. Tell us about yours.</p>
-          <Link href="/assessment" className="mt-4 inline-flex h-10 items-center rounded-[3px] bg-brown px-4 text-sm font-medium text-white">
+          <Link href="/assessment" className="mt-4 inline-flex h-10 items-center rounded-[3px] bg-brown px-4 text-sm font-medium text-on-brand">
             Take the assessment
           </Link>
         </div>

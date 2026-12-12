@@ -30,7 +30,7 @@ export default async function ClientDetail({ params }: Props) {
           <form action={requestAccess.bind(null, id)} className="flex max-w-2xl flex-col gap-3 sm:flex-row">
             <label htmlFor="reason" className="sr-only">Reason</label>
             <input id="reason" name="reason" required minLength={8} placeholder="e.g. Work Elans review queue; investigate failed run" className="h-11 flex-1 rounded-lg border border-line bg-surface px-3 text-sm" />
-            <button className="rounded-lg bg-brown px-4 text-sm font-semibold text-white">Request access</button>
+            <button className="rounded-lg bg-brown px-4 text-sm font-semibold text-on-brand">Request access</button>
           </form>
         </Panel>
       </>
@@ -78,8 +78,8 @@ export default async function ClientDetail({ params }: Props) {
                     <form action={decideReview.bind(null, id, r.id)} className="mt-3 space-y-2">
                       <textarea name="correction" placeholder={r.kind === "recon.match" ? '{"receivableId": "…"}' : '{"cuInvoiceNo": "…"} (only fields to correct)'} className="h-16 w-full rounded-lg border border-line bg-surface p-2 font-mono text-xs" aria-label="Correction JSON" />
                       <div className="flex gap-2">
-                        <button name="decision" value="accept" className="rounded-lg bg-success px-3 py-1.5 text-xs font-semibold text-white">Accept</button>
-                        <button name="decision" value="correct" className="rounded-lg bg-brown px-3 py-1.5 text-xs font-semibold text-white">Apply correction</button>
+                        <button name="decision" value="accept" className="rounded-lg bg-success px-3 py-1.5 text-xs font-semibold text-on-brand">Accept</button>
+                        <button name="decision" value="correct" className="rounded-lg bg-brown px-3 py-1.5 text-xs font-semibold text-on-brand">Apply correction</button>
                         <button name="decision" value="reject" className="rounded-lg bg-surface-2 px-3 py-1.5 text-xs font-semibold ring-1 ring-line">Reject</button>
                       </div>
                     </form>
@@ -130,7 +130,7 @@ export default async function ClientDetail({ params }: Props) {
                 <form action={replyTicket.bind(null, id, t.id)} className="mt-2 flex gap-2">
                   <input name="body" placeholder="Reply" className="h-9 flex-1 rounded-lg border border-line bg-surface px-2 text-xs" aria-label="Reply" />
                   <select name="status" defaultValue="pending" className="h-9 rounded-lg border border-line bg-surface text-xs" aria-label="Status"><option value="pending">pending</option><option value="resolved">resolved</option></select>
-                  <button className="rounded-lg bg-brown px-3 text-xs font-semibold text-white">Send</button>
+                  <button className="rounded-lg bg-brown px-3 text-xs font-semibold text-on-brand">Send</button>
                 </form>
               </div>
             ))}

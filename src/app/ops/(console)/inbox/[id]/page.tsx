@@ -39,7 +39,7 @@ export default async function Conversation({ params }: Props) {
             <form action={replyToConversation.bind(null, id)} className="mt-5 flex gap-2 border-t border-line pt-4">
               <label htmlFor="reply" className="sr-only">Reply</label>
               <input id="reply" name="body" placeholder="Reply as the Elans team (taking over from the agent)" className="h-11 flex-1 rounded-lg border border-line bg-surface px-3 text-sm" autoFocus />
-              <button className="rounded-lg bg-brown px-4 text-sm font-semibold text-white">Send</button>
+              <button className="rounded-lg bg-brown px-4 text-sm font-semibold text-on-brand">Send</button>
             </form>
           )}
         </Panel>
@@ -51,7 +51,7 @@ export default async function Conversation({ params }: Props) {
             <Panel title="Actions">
               <div className="flex flex-col gap-2">
                 {d.c.status === "handed_off" && <form action={returnToAgent.bind(null, id)}><button className="w-full rounded-lg bg-surface-2 py-2 text-sm font-semibold ring-1 ring-line">Return to agent</button></form>}
-                <form action={closeConversation.bind(null, id, "resolved")}><button className="w-full rounded-lg bg-success py-2 text-sm font-semibold text-white">Close as resolved</button></form>
+                <form action={closeConversation.bind(null, id, "resolved")}><button className="w-full rounded-lg bg-success py-2 text-sm font-semibold text-on-brand">Close as resolved</button></form>
                 <form action={closeConversation.bind(null, id, "abandoned")}><button className="w-full rounded-lg bg-surface-2 py-2 text-sm font-semibold ring-1 ring-line">Close as abandoned</button></form>
               </div>
             </Panel>

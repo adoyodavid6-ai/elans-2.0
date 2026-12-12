@@ -55,7 +55,7 @@ export default async function DocumentDetail({ params }: Props) {
         <div className="space-y-4">
           <Panel title="Actions">
             <div className="flex flex-col gap-2">
-              <a href={`/ops/print/${doc.id}`} target="_blank" rel="noopener" className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brown px-4 text-sm font-semibold text-white hover:bg-brown-hover"><Icon name="download" size={16} /> Print / save as PDF</a>
+              <a href={`/ops/print/${doc.id}`} target="_blank" rel="noopener" className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brown px-4 text-sm font-semibold text-on-brand hover:bg-brown-hover"><Icon name="download" size={16} /> Print / save as PDF</a>
               {canEdit && doc.status === "draft" && <form action={issueDocument.bind(null, id)}><SubmitButton className="w-full" pendingText="Issuing…">Issue</SubmitButton></form>}
               {canEdit && <form action={duplicateDocument.bind(null, id)}><SubmitButton tone="secondary" className="w-full" pendingText="…">Duplicate as new draft</SubmitButton></form>}
               {canEdit && doc.kind === "quotation" && doc.status !== "void" && <Link href={`/ops/documents/new?kind=contract&from=doc:${doc.id}`} className="inline-flex h-10 items-center justify-center rounded-lg text-sm font-semibold ring-1 ring-line hover:bg-surface-2">Turn into a contract</Link>}

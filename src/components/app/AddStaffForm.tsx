@@ -12,7 +12,7 @@ export function AddStaffForm() {
       <input name="email" type="email" placeholder="Email" aria-label="Email" className={f} />
       <p className="text-xs text-muted">New staff join as <strong>Admin</strong> (read and contribute). Super Admin is reserved for the owner account.</p>
       {state && <p role="status" className={`rounded-lg p-2 text-sm ${state.ok ? "bg-success-bg text-success" : "bg-danger-bg text-danger"}`}>{state.message}</p>}
-      <button disabled={pending} className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Add staff member</button>
+      <button disabled={pending} className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Add staff member</button>
     </form>
   );
 }

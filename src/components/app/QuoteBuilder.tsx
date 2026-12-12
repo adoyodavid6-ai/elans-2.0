@@ -58,7 +58,7 @@ export function QuoteBuilder(p: { id: string; status: string; initial: { lines: 
         </div>
         {editable && (
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button disabled={pending} onClick={() => start(async () => { const r = await saveQuote(p.id, { lines, termMonths: term, discountPct: discount, splitSetup: split }); setMsg(r.message); })} className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">{pending ? "Saving…" : "Save draft"}</button>
+            <button disabled={pending} onClick={() => start(async () => { const r = await saveQuote(p.id, { lines, termMonths: term, discountPct: discount, splitSetup: split }); setMsg(r.message); })} className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand disabled:opacity-60">{pending ? "Saving…" : "Save draft"}</button>
             {msg && <span role="status" className="text-sm text-muted">{msg}</span>}
           </div>
         )}
@@ -95,7 +95,7 @@ export function QuoteBuilder(p: { id: string; status: string; initial: { lines: 
           {p.status === "draft" ? (
             <form action={sendQuote.bind(null, p.id)} className="mt-3 space-y-2">
               <label className="block text-sm"><span className="mb-1 block text-muted">Client email</span><input name="email" type="email" defaultValue={p.clientEmail} className={cell} /></label>
-              <button disabled={!ev.canSend} className="w-full rounded-lg bg-brown py-2 text-sm font-semibold text-white disabled:opacity-50">Send proposal (save first)</button>
+              <button disabled={!ev.canSend} className="w-full rounded-lg bg-brown py-2 text-sm font-semibold text-on-brand disabled:opacity-50">Send proposal (save first)</button>
               {!ev.canSend && <p className="text-xs text-danger">Fix the red checks before sending.</p>}
             </form>
           ) : (

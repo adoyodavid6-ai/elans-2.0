@@ -78,7 +78,7 @@ test.describe("forms and tools", () => {
 
   test("chat assistant answers", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Open chat with Elans" }).click();
+    await page.getByRole("button", { name: /Ask/ }).click();
     const dialog = page.getByRole("dialog", { name: "Chat with Elans" });
     await dialog.locator("#chat-input").fill("How much does it cost?");
     await dialog.locator("#chat-input").press("Enter");

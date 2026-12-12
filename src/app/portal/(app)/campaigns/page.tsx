@@ -13,7 +13,7 @@ export default async function Campaigns() {
   }));
   return (
     <>
-      <PageTitle title="Campaigns & Content" description="Growth campaigns and Studio content, with the approval stage of every piece. AI-assisted content is always reviewed by Elans and signed off by you before it is published." actions={<Link href="/portal/approvals" className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-white">Review content</Link>} />
+      <PageTitle title="Campaigns & Content" description="Growth campaigns and Studio content, with the approval stage of every piece. AI-assisted content is always reviewed by Elans and signed off by you before it is published." actions={<Link href="/portal/approvals" className="rounded-lg bg-brown px-4 py-2 text-sm font-semibold text-on-brand">Review content</Link>} />
       {d.campaigns.length === 0 ? <EmptyState icon="megaphone" title="No campaigns yet">Campaigns appear here once a Grow or Studio engagement starts.</EmptyState> : (
         <div className="space-y-6">
           {d.campaigns.map((cp) => {

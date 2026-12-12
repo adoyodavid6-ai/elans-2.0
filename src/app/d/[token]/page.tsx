@@ -35,8 +35,8 @@ export default async function PublicDocument({ params, searchParams }: Props) {
             <label htmlFor="acc-name" className="mb-1 block text-sm font-semibold">Your full name</label>
             <input id="acc-name" name="name" required minLength={2} autoComplete="name" className="h-11 w-full max-w-md rounded-xl border border-[#d6cdd1] px-3" />
           </div>
-          <label className="flex items-start gap-2 text-sm"><input type="checkbox" name="agree" required className="mt-0.5 h-5 w-5 accent-[#6A012A]" /><span>I am authorised to accept this {label} on behalf of {doc.client.organisation || "my organisation"} and agree to its terms.</span></label>
-          <button className="h-11 rounded-full bg-[#6A012A] px-6 font-semibold text-white hover:bg-[#540122]">Accept {label}</button>
+          <label className="flex items-start gap-2 text-sm"><input type="checkbox" name="agree" required className="mt-0.5 h-5 w-5 accent-brown" /><span>I am authorised to accept this {label} on behalf of {doc.client.organisation || "my organisation"} and agree to its terms.</span></label>
+          <button className="h-11 rounded-full bg-brown px-6 font-semibold text-on-brand hover:bg-brown-hover">Accept {label}</button>
           <p className="text-xs text-[#5c5c5c]">Your name, the time and your IP address are recorded as your acceptance.</p>
         </form>
       )}
