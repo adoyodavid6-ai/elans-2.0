@@ -15,10 +15,11 @@ export async function navCounts(u: SessionUser) {
         (select count(*)::int from conversations where status = 'handed_off') as handoffs,
         (select count(*)::int from assessments where state = 'submitted') as assessments,
         (select count(*)::int from bookings where status in ('confirmed','pending_payment') and starts_at > now()) as bookings`;
-    const [q] = await tx<{ reviews: number; tickets: number; incidents: number }[]>`
-      select (select count(*)::int from ops_review_queue()) as reviews, (select count(*)::int from ops_ticket_queue()) as tickets, (select count(*)::int from ops_incident_queue()) as incidents`;
+    const [q] = await tx<{ reviews: number; tickets: number; incidents: number; work: number }[]>`
+      select (select count(*)::int from ops_review_queue()) as reviews, (select count(*)::int from ops_ticket_queue()) as tickets, (select count(*)::int from ops_incident_queue()) as incidents,
+        (select count(*)::int from ops_work_queue() where status in ('submitted','ready')) as work`;
     return { ...r, ...q };
-  }).catch(() => ({ leads: 0, handoffs: 0, assessments: 0, bookings: 0, reviews: 0, tickets: 0, incidents: 0 }));
+  }).catch(() => ({ leads: 0, handoffs: 0, assessments: 0, bookings: 0, reviews: 0, tickets: 0, incidents: 0, work: 0 }));
 }
 
 export const LEAD_STAGES = ["new", "contacted", "qualified", "discovery", "diagnostic", "proposal", "won", "lost"] as const;

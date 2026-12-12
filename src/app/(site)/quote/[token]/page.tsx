@@ -41,12 +41,13 @@ export default async function QuoteView({ params, searchParams }: Props) {
             </tbody>
           </table>
           <dl className="mt-6 space-y-1.5 rounded-2xl bg-teal-50 p-4 text-sm">
-            <div className="flex justify-between"><dt>Setup{q.split_setup ? " (in 3 instalments)" : ""}</dt><dd className="font-semibold">{formatMoney(t.setup)}</dd></div>
+            <div className="flex justify-between"><dt>Setup</dt><dd className="font-semibold">{formatMoney(t.setup)}</dd></div>
+            {t.setup > 0 && <div className="flex justify-between pl-3 text-muted"><dt>35% deposit before work starts · 65% balance on completion</dt><dd>{formatMoney(Math.round(t.setup * 0.35))} · {formatMoney(t.setup - Math.round(t.setup * 0.35))}</dd></div>}
             <div className="flex justify-between"><dt>Monthly{t.discountPct ? ` (incl. ${t.discountPct}% term discount)` : ""}</dt><dd className="font-semibold">{formatMoney(t.monthly)}</dd></div>
             {t.usageEstimate > 0 && <div className="flex justify-between"><dt>Estimated usage per month</dt><dd>{formatMoney(t.usageEstimate)}</dd></div>}
             <div className="flex justify-between border-t border-line pt-2"><dt>Total over the {q.term_months}-month term</dt><dd className="font-semibold">{formatMoney(t.contractValue)}</dd></div>
           </dl>
-          <p className="mt-3 text-xs text-muted">Prices exclude VAT. Fixed scope; changes are quoted as change orders before work starts. Minimum term {q.term_months} months. Usage beyond allowances is billed at published unit rates.</p>
+          <p className="mt-3 text-xs text-muted">Prices exclude VAT. Set-up is paid as a 35% deposit before work starts and the 65% balance on completion. Fixed scope; changes are quoted as change orders before work starts. Minimum term {q.term_months} months. Usage beyond allowances is billed at published unit rates.</p>
           {q.status === "sent" && !sp.accepted && (
             <form action={acceptQuote.bind(null, token)} className="mt-8 space-y-4 border-t pt-6">
               <h2 className="font-display text-xl">Accept this proposal</h2>

@@ -14,7 +14,7 @@ export function QuoteBuilder(p: { id: string; status: string; initial: { lines: 
   const [lines, setLines] = useState<QuoteLine[]>(p.initial.lines);
   const [term, setTerm] = useState(p.initial.termMonths);
   const [discount, setDiscount] = useState(p.initial.discountPct);
-  const [split, setSplit] = useState(p.initial.splitSetup);
+  const split = false; // fixed 35% / 65% terms (D-059)
   const [msg, setMsg] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const editable = p.status === "draft";
@@ -54,7 +54,7 @@ export function QuoteBuilder(p: { id: string; status: string; initial: { lines: 
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           <label className="text-sm"><span className="mb-1 block text-muted">Term (months)</span><input disabled={!editable} type="number" min={1} value={term} onChange={(e) => setTerm(Number(e.target.value))} className={cell} /></label>
           <label className="text-sm"><span className="mb-1 block text-muted">Discount on monthly (%) · max {maxDiscountForTerm(term)}%</span><input disabled={!editable} type="number" min={0} value={discount} onChange={(e) => setDiscount(Number(e.target.value))} className={cell} /></label>
-          <label className="flex items-end gap-2 pb-2 text-sm"><input disabled={!editable} type="checkbox" checked={split} onChange={(e) => setSplit(e.target.checked)} className="h-4 w-4 accent-brown" /> Split setup over 3 months</label>
+          <p className="pb-2 text-sm text-muted self-end">Set-up is paid 35% before work starts and 65% on completion.</p>
         </div>
         {editable && (
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -76,7 +76,7 @@ export function QuoteBuilder(p: { id: string; status: string; initial: { lines: 
               ["Elans delivery cost", formatMoney(ev.totals.cost)],
               ["Gross margin", `${(ev.totals.grossMargin * 100).toFixed(1)}%`],
             ].map(([k, v]) => <div key={k} className="flex justify-between"><dt className="text-muted">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
-            {split && <div className="flex justify-between"><dt className="text-muted">Setup instalments</dt><dd>{ev.totals.instalments.map((x) => formatMoney(x)).join(" · ")}</dd></div>}
+            {ev.totals.instalments.length === 2 && <div className="flex justify-between"><dt className="text-muted">Deposit 35% · balance 65%</dt><dd>{ev.totals.instalments.map((x) => formatMoney(x)).join(" · ")}</dd></div>}
           </dl>
         </section>
         <section className="rounded-2xl border border-line bg-surface p-5">

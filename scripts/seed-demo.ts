@@ -237,6 +237,48 @@ export async function seedDemoTenant(db: postgres.Sql, tenantId: string) {
     ];
     for (const [name, kind, content] of docs) await tx`insert into documents (tenant_id, name, kind, mime, size_bytes, content, uploaded_by) values (${tenantId}, ${name}, ${kind}, ${name.endsWith(".csv") ? "text/csv" : "text/plain"}, ${Buffer.byteLength(content)}, ${Buffer.from(content)}, 'Elans')`;
 
+    // Client work orders (D-059): one at each stage, with the 35% deposit / 65% balance invoices. Illustrative.
+    // Work orders are written only by system or security-definer code (clients read them), so switch to system context here.
+    await tx`select set_config('app.auth', 'system', true)`;
+    for (const t of ["work_order_events", "work_order_tasks", "work_orders"]) await tx.unsafe(`delete from ${t} where tenant_id = '${tenantId}'`);
+    const wo = async (n: number, title: string, status: string, setup: number | null, opts: { desc: string; scope?: string; depositPaid?: boolean; balance?: "issued" | "paid"; tasks?: [string, boolean][]; daysAgo: number; assignee?: string; target?: string; source?: string }) => {
+      const dep = setup ? Math.round(setup * 0.35) : null;
+      const bal = setup && dep ? setup - dep : null;
+      let depInv: string | null = null, balInv: string | null = null;
+      const issued = ["awaiting_deposit", "ready", "in_progress", "client_review", "awaiting_balance", "closed"].includes(status);
+      if (issued && dep) {
+        const [i] = await tx<{ id: string }[]>`insert into invoices (tenant_id, number, status, amount, lines, issued_at, due_date, paid_at) values (${tenantId}, ${`ELN-DEMO-W${n}D`}, ${opts.depositPaid ? "paid" : "issued"}, ${dep},
+          ${tx.json([{ description: `WO-DEMO-${n} · ${title} · 35% deposit, due before work starts`, amount: dep }])}, current_date - ${opts.daysAgo}::int, current_date - ${opts.daysAgo}::int + 7, ${opts.depositPaid ? tx`now() - ${`${Math.max(opts.daysAgo - 2, 0)} days`}::interval` : null}) returning id`;
+        depInv = i.id;
+      }
+      if (opts.balance && bal) {
+        const [i] = await tx<{ id: string }[]>`insert into invoices (tenant_id, number, status, amount, lines, issued_at, due_date, paid_at) values (${tenantId}, ${`ELN-DEMO-W${n}B`}, ${opts.balance}, ${bal},
+          ${tx.json([{ description: `WO-DEMO-${n} · ${title} · 65% balance, due on completion`, amount: bal }])}, current_date - 3, current_date + 11, ${opts.balance === "paid" ? tx`now() - interval '1 day'` : null}) returning id`;
+        balInv = i.id;
+      }
+      const [w] = await tx<{ id: string }[]>`insert into work_orders (tenant_id, number, title, description, source, status, setup_amount, deposit_amount, balance_amount, scope, deposit_invoice_id, balance_invoice_id,
+          assigned_to, target_date, submitted_label, created_at, updated_at, quoted_at, accepted_at, deposit_paid_at, started_at, completed_at, closed_at)
+        values (${tenantId}, ${`WO-DEMO-${n}`}, ${title}, ${opts.desc}, ${opts.source ?? "portal"}, ${status}, ${setup}, ${dep}, ${bal}, ${opts.scope ?? null}, ${depInv}, ${balInv},
+          ${opts.assignee ?? null}, ${opts.target ?? null}::date, 'Demo Client (demo)', now() - ${`${opts.daysAgo} days`}::interval, now() - ${`${Math.min(opts.daysAgo, 2)} days`}::interval,
+          ${setup ? tx`now() - ${`${opts.daysAgo - 1} days`}::interval` : null}, ${issued ? tx`now() - ${`${opts.daysAgo - 1} days`}::interval` : null},
+          ${opts.depositPaid ? tx`now() - ${`${Math.max(opts.daysAgo - 2, 0)} days`}::interval` : null}, ${["in_progress", "client_review", "awaiting_balance", "closed"].includes(status) ? tx`now() - ${`${Math.max(opts.daysAgo - 3, 0)} days`}::interval` : null},
+          ${opts.balance ? tx`now() - interval '3 days'` : null}, ${status === "closed" ? tx`now() - interval '1 day'` : null}) returning id`;
+      await tx`insert into work_order_events (tenant_id, work_order_id, kind, body, actor_label, created_at) values (${tenantId}, ${w.id}, 'status', 'Request submitted.', 'Demo Client (demo)', now() - ${`${opts.daysAgo} days`}::interval)`;
+      if (setup) await tx`insert into work_order_events (tenant_id, work_order_id, kind, body, actor_label, created_at) values (${tenantId}, ${w.id}, 'status', ${`Quote sent: set-up KES ${setup.toLocaleString("en-KE")}. A 35% deposit (KES ${dep!.toLocaleString("en-KE")}) is due before work starts and the balance (KES ${bal!.toLocaleString("en-KE")}) on completion.`}, 'Elans · Consultant (illustrative)', now() - ${`${opts.daysAgo - 1} days`}::interval)`;
+      if (opts.depositPaid) await tx`insert into work_order_events (tenant_id, work_order_id, kind, body, actor_label, created_at) values (${tenantId}, ${w.id}, 'payment', 'Deposit received. Work can start.', 'Elans billing', now() - ${`${Math.max(opts.daysAgo - 2, 0)} days`}::interval)`;
+      for (const [i, [t, done]] of (opts.tasks ?? []).entries()) await tx`insert into work_order_tasks (tenant_id, work_order_id, title, done, sort) values (${tenantId}, ${w.id}, ${t}, ${done}, ${i})`;
+    };
+    await wo(1, "Automate staff leave requests", "submitted", null, { desc: "Leave requests come in on paper and WhatsApp. We want staff to apply on WhatsApp, managers to approve, and HR to see balances.", daysAgo: 1 });
+    await wo(2, "Supplier invoice approvals on WhatsApp", "quoted", 180000, { desc: "Branch managers approve supplier invoices by phone call. We need an approval trail.", scope: "Approval flow on WhatsApp for invoices over KES 50,000, with a weekly log for finance. You provide the approver list and invoice samples.", daysAgo: 4, target: "2027-01-29" });
+    await wo(3, "Branch stock transfer tracking", "awaiting_deposit", 240000, { desc: "Stock moves between Nairobi and Athi River are tracked in a notebook.", scope: "Transfer requests, dispatch and receipt confirmation on WhatsApp, with a daily discrepancy report.", daysAgo: 6, target: "2027-02-12", source: "staff" });
+    await wo(4, "Daily sales dashboard for directors", "in_progress", 150000, { desc: "Directors want yesterday's sales by branch every morning.", scope: "Daily 7am summary from the POS export and M-Pesa statement, sent to the directors' WhatsApp group.", depositPaid: true, daysAgo: 14, assignee: "Elans engineer (illustrative)", target: "2026-12-23",
+      tasks: [["Connect POS export", true], ["Match M-Pesa totals", true], ["Draft summary format with directors", false], ["Two weeks of parallel running", false]] });
+    await wo(5, "Payroll export to bank file", "awaiting_balance", 90000, { desc: "Payroll is retyped into the bank portal each month.", scope: "Generate the bank's bulk payment file from the payroll sheet, with a checker step.", depositPaid: true, balance: "issued", daysAgo: 30, assignee: "Elans engineer (illustrative)",
+      tasks: [["Map payroll columns", true], ["Bank file format", true], ["Checker approval", true]] });
+    await wo(6, "eTIMS supplier invoice checks", "closed", 120000, { desc: "Check supplier invoices against eTIMS before VAT returns.", scope: "Weekly eTIMS validation of supplier invoices with an exceptions list.", depositPaid: true, balance: "paid", daysAgo: 60, assignee: "Elans engineer (illustrative)",
+      tasks: [["Supplier list", true], ["Validation run", true], ["Exceptions report", true]] });
+    await tx`select set_config('app.auth', '', true)`;
+
     await tx`insert into dpa_requests (tenant_id, subject_ref, type, status, received_at, due_at, notes) values (${tenantId}, 'WhatsApp customer +2547••••4410', 'erasure', 'in_progress', now() - interval '2 days', now() + interval '12 days', 'Customer asked us to delete their chat history (illustrative).')`;
     await tx`insert into incidents (tenant_id, engine_instance_id, severity, title, detail, status, opened_at, resolved_at) values (${tenantId}, ${agent.id}, 'sev4', 'WhatsApp webhook delayed (mock provider)', 'Messages arrived up to 3 minutes late for 20 minutes. No messages lost. (Illustrative.)', 'resolved', now() - interval '4 days', now() - interval '4 days' + interval '25 minutes')`;
     await tx`insert into audit_log (tenant_id, actor_label, action, entity, created_at) values

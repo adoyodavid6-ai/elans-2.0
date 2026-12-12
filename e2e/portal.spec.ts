@@ -1,7 +1,7 @@
 import { test, expect, expectNoSidewaysScroll } from "./fixtures";
 
 const PORTAL = ["/portal", "/portal/automations", "/portal/conversations", "/portal/health", "/portal/approvals", "/portal/campaigns",
-  "/portal/projects", "/portal/reports", "/portal/billing", "/portal/support", "/portal/documents", "/portal/integrations",
+  "/portal/work", "/portal/projects", "/portal/reports", "/portal/billing", "/portal/support", "/portal/documents", "/portal/integrations",
   "/portal/team", "/portal/privacy", "/portal/settings"];
 
 test.describe("client portal (demo workspace)", () => {
@@ -17,6 +17,18 @@ test.describe("client portal (demo workspace)", () => {
       await expect(page.locator("h1").first(), path).toBeVisible();
       await expectNoSidewaysScroll(page);
     }
+  });
+
+  test("submitting a work request opens it with the 35% deposit terms", async ({ page }) => {
+    await page.goto("/portal/work");
+    await page.waitForLoadState("networkidle");
+    const title = `E2E work ${Date.now()}`;
+    await page.locator('input[name="title"]').fill(title);
+    await page.locator('textarea[name="description"]').fill("Cross-browser test work request for the deposit flow.");
+    await page.getByRole("button", { name: "Submit request" }).click();
+    await expect(page.locator("h1").first()).toHaveText(title);
+    await expect(page.getByText("Before work starts").first()).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: /Request submitted/ })).toBeVisible();
   });
 
   test("raising a support ticket shows it with a confirmation", async ({ page }) => {

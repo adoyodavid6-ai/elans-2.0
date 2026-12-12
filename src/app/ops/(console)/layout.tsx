@@ -50,6 +50,7 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
     {
       section: "Clients",
       items: [
+        { href: "/ops/work", label: "Client work", icon: "route", badge: c.work },
         { href: "/ops/clients", label: "Clients", icon: "building" },
         { href: "/ops/operations", label: "Reviews, support & incidents", icon: "shield", badge: c.reviews + c.tickets + c.incidents },
         { href: "/ops/billing", label: "Billing", icon: "money" },
@@ -81,6 +82,7 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
   ];
   const commands: PaletteAction[] = [
     { group: "Actions", label: "Add a lead", href: "/ops/leads/new", keywords: "new create contact enquiry" },
+    { group: "Actions", label: "New work order", href: "/ops/work/new", keywords: "job project request client work deposit" },
     { group: "Actions", label: "Issue an invoice", href: "/ops/billing#new", keywords: "bill charge payment" },
     { group: "Actions", label: "New quotation document", href: "/ops/documents/new?kind=quotation", keywords: "quote price proposal pdf" },
     { group: "Actions", label: "New contract", href: "/ops/documents/new?kind=contract", keywords: "agreement sign pdf" },

@@ -427,3 +427,47 @@ export async function decideCollectionsEscalation(itemId: string, fd: FormData) 
   await flash(decision === "reject" ? "Reminders stopped for this invoice" : "Noted: the agent may continue on this invoice");
   revalidatePath("/portal/approvals");
 }
+
+// ───────────── Work orders (D-059): 35% deposit before work starts, 65% balance on completion ─────────────
+const woError = (e: unknown) => (e as Error).message.replace(/^.*?ERROR:\s*/, "");
+
+export async function submitWork(fd: FormData) {
+  const c = await portal();
+  const desired = String(fd.get("desired") ?? "");
+  let id = "";
+  try {
+    const [r] = await c.db((tx) => tx<{ id: string }[]>`select portal_work_submit(${String(fd.get("title") ?? "").trim().slice(0, 200)}, ${String(fd.get("description") ?? "").trim().slice(0, 6000)},
+      ${String(fd.get("solution") ?? "").slice(0, 120)}, ${String(fd.get("priority") ?? "normal")}, ${/^\d{4}-\d{2}-\d{2}$/.test(desired) ? desired : null}::date, ${label(c)}) as id`);
+    id = r.id;
+    await flash("Request submitted. We will review it and send you a quote here.");
+  } catch (e) {
+    await flash(`Not submitted: ${woError(e)}`, "error");
+    redirect("/portal/work#new");
+  }
+  revalidatePath("/portal/work");
+  redirect(`/portal/work/${id}`);
+}
+
+const WORK_DONE: Record<string, string> = {
+  accept_quote: "Quote accepted. Your 35% deposit invoice is ready: pay it below and we start work.",
+  question_quote: "Sent. We will revise the quote.",
+  accept_completion: "Thank you. The work is accepted and your 65% balance invoice is ready below.",
+  request_changes: "Sent. The work is back with us for your changes.",
+  withdraw: "Request withdrawn.",
+  message: "Message sent.",
+};
+
+export async function workClientAction(id: string, action: string, fd: FormData) {
+  const c = await portal();
+  if (!/^[0-9a-f-]{36}$/.test(id) || !(action in WORK_DONE)) redirect("/portal/work");
+  try {
+    await c.db((tx) => tx`select portal_work_action(${id}, ${action}, ${String(fd.get("note") ?? "").trim().slice(0, 4000)}, ${label(c)})`);
+    await flash(WORK_DONE[action]);
+  } catch (e) {
+    await flash(`Not done: ${woError(e)}`, "error");
+  }
+  revalidatePath("/portal/work");
+  revalidatePath(`/portal/work/${id}`);
+  revalidatePath("/portal/billing");
+  redirect(`/portal/work/${id}`);
+}

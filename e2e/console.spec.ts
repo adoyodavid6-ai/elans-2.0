@@ -38,7 +38,7 @@ async function signIn(page: Page, email: string) {
 }
 
 const CONSOLE = ["/ops", "/ops/leads", "/ops/pipeline", "/ops/bookings", "/ops/bookings?view=list", "/ops/inbox", "/ops/documents",
-  "/ops/clients", "/ops/operations", "/ops/billing", "/ops/partners", "/ops/content", "/ops/requests", "/ops/team", "/ops/outbox", "/ops/help"];
+  "/ops/work", "/ops/work/new", "/ops/clients", "/ops/operations", "/ops/billing", "/ops/partners", "/ops/content", "/ops/requests", "/ops/team", "/ops/outbox", "/ops/help"];
 
 test.describe("staff console", () => {
   test.skip(!process.env.DATABASE_ADMIN_URL, "needs DATABASE_ADMIN_URL to create test accounts");

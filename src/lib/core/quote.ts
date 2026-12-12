@@ -48,7 +48,10 @@ export function evaluateQuote(q: QuoteInput) {
   const contractValue = round2(setup + (monthly + usageEstimate) * q.termMonths);
   const cost = round2(sum("setup", "cost") + sum("one_off", "cost") + (sum("monthly", "cost") + sum("usage", "cost")) * q.termMonths);
   const grossMargin = contractValue > 0 ? (contractValue - cost) / contractValue : 0;
-  const instalments = q.splitSetup ? [0, 1, 2].map((i) => round2(i < 2 ? Math.floor((setup / 3) * 100) / 100 : setup - 2 * (Math.floor((setup / 3) * 100) / 100))) : [setup];
+  // Payment terms (D-059): every set-up is paid as a 35% deposit before work starts and the 65% balance on completion.
+  // `splitSetup` is kept for stored quotes but no longer changes the schedule.
+  const deposit = Math.round(setup * 0.35);
+  const instalments = setup > 0 ? [deposit, round2(setup - deposit)] : [];
 
   const checks: QuoteCheck[] = [];
   const ratioSetup = q.projected90DayValue > 0 ? setup / q.projected90DayValue : null;

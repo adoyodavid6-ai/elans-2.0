@@ -16,6 +16,7 @@ export async function GET() {
     "- Divisions: " + cat.divisions.map((d) => `${d.name} (${d.tagline})`).join("; "),
     "- Each solution page states a status: Live, Pilot, Planned or Custom assessment.",
     "- Prices shown are indicative \"from\" prices in KES; final prices are quoted after a Diagnostic.",
+    "- Set-up fees are paid as a 35% deposit before work starts and the remaining 65% on completion.",
     "- Elans does not use client data to train AI models. Elans does not claim certifications it does not hold.",
     "- Case studies and testimonials are published only with client permission; examples on the site are labelled \"Illustrative example\".",
     "",

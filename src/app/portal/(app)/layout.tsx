@@ -11,12 +11,13 @@ export const dynamic = "force-dynamic";
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const c = await portal();
   const counts = await c.db(async (tx) => {
-    const [r] = await tx<{ approvals: number; reviews: number; content: number; handoffs: number; tickets: number; kill: boolean }[]>`
+    const [r] = await tx<{ approvals: number; reviews: number; content: number; handoffs: number; tickets: number; work: number; kill: boolean }[]>`
       select (select count(*)::int from approvals where status = 'pending') as approvals,
              (select count(*)::int from review_items where status = 'open' and queue = 'client') as reviews,
              (select count(*)::int from studio_items where status = 'awaiting_client') as content,
              (select count(*)::int from conversations where status = 'handed_off') as handoffs,
              (select count(*)::int from tickets where status in ('open','pending')) as tickets,
+             (select count(*)::int from work_orders where status in ('quoted','awaiting_deposit','client_review','awaiting_balance')) as work,
              (select kill_switch from tenants where id = app_tenant()) as kill`;
     return r;
   });
@@ -35,6 +36,7 @@ export default async function PortalLayout({ children }: { children: React.React
     {
       section: "Account",
       items: [
+        { href: "/portal/work", label: "Work requests", icon: "send", badge: counts.work },
         { href: "/portal/projects", label: "Projects", icon: "route" },
         { href: "/portal/reports", label: "Reports", icon: "doc" },
         { href: "/portal/billing", label: "Usage & Billing", icon: "money" },

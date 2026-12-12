@@ -165,7 +165,7 @@ export const packages: Package[] = [
     changeRequests: "Changes inside the agreed scope are included; anything new is quoted as a change order before work starts.",
     allowances: ["Usage allowance set per solution (e.g. WhatsApp conversations or document pages)", "Overage billed at published unit rates"],
     exclusions: ["Third-party licence and messaging fees unless stated", "Custom integrations needing a bespoke adaptor", "Data clean-up beyond the agreed baseline sample"],
-    terms: ["Minimum term {{MIN_TERM}} (suggested 6 months)", "Setup may be split over three months", "Discounts are available only for longer terms"],
+    terms: ["Minimum term {{MIN_TERM}} (suggested 6 months)", "Setup paid 35% before work starts, 65% on completion", "Discounts are available only for longer terms"],
   },
   {
     key: "growth",
@@ -183,7 +183,7 @@ export const packages: Package[] = [
     changeRequests: "Small adjustments included each month; new scope is priced as a change order.",
     allowances: ["Pooled usage allowance across workflows", "Overage at published unit rates"],
     exclusions: ["Third-party licence and messaging fees unless stated", "Enterprise systems needing a bespoke integration"],
-    terms: ["Minimum term {{MIN_TERM}}", "Setup may be split over three months"],
+    terms: ["Minimum term {{MIN_TERM}}", "Setup paid 35% before work starts, 65% on completion"],
   },
   {
     key: "scale",

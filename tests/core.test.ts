@@ -56,6 +56,7 @@ describe("quote rules", () => {
     const r = evaluateQuote({ lines, termMonths: 6, discountPct: 0, splitSetup: true, projected90DayValue: 360000, marginFloor: 0.65, minTermMonths: 6 });
     expect(r.canSend).toBe(true);
     expect(r.totals.instalments.reduce((a, b) => a + b, 0)).toBeCloseTo(120000, 2);
+    expect(r.totals.instalments).toEqual([42000, 78000]); // 35% deposit, 65% balance (D-059)
     expect(r.totals.contractValue).toBe(264000);
   });
   it("blocks discounts without term and margin breaches", () => {

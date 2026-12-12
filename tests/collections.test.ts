@@ -152,6 +152,8 @@ run("collections agent", () => {
       const kinds = await tx`select receivable_id, kind from collection_events where tenant_id = app_tenant() and kind in ('reminder_sent','reminder_rejected')`;
       expect(kinds.map((k) => `${k.receivable_id === ids.fresh ? "fresh" : "month"}:${k.kind}`).sort()).toEqual(["fresh:reminder_sent", "month:reminder_rejected"]);
       // An approver who edits in a threat is stopped.
+      // Contact history is stamped with the real clock; pin it to the test's date so the 3-day gap is measured from NOW.
+      await tx`update collection_events set created_at = ${NOW} where tenant_id = app_tenant()`;
       await runCollectionsSweep(tx, inst, { trigger: "manual", now: new Date(NOW.getTime() + 4 * 86_400_000), forceRules: true });
       const [a3] = await tx<{ id: string }[]>`select id from approvals where tenant_id = app_tenant() and status = 'pending' limit 1`;
       await expect(tx.savepoint(() => applyApprovalDecision(tx, a3.id, { approve: true, by: "x", editedMessage: "Pay now or we go to court." }))).rejects.toThrow(/policy/);

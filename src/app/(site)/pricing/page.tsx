@@ -14,7 +14,7 @@ export default async function PricingPage() {
   const unconfirmed = cat.pricePoints.some((p) => !p.confirmed && p.amount !== null);
   return (
     <>
-      <PageHeader crumbs={[{ href: "/", label: "Home" }, { label: "Pricing" }]} eyebrow="Pricing" title="What it costs" lead="You pay a one-off setup fee, then a monthly fee for running and supporting it. Every quote is for a fixed scope. If you want something added later, we price it before we start." />
+      <PageHeader crumbs={[{ href: "/", label: "Home" }, { label: "Pricing" }]} eyebrow="Pricing" title="What it costs" lead="You pay a one-off setup fee, 35% before we start and 65% when you accept the finished work, then a monthly fee for running and supporting it. Every quote is for a fixed scope. If you want something added later, we price it before we start." />
       <Section className="pt-10">
         <Container>
           {unconfirmed && (
@@ -129,7 +129,7 @@ export default async function PricingPage() {
             <h2 className="mt-2 font-display text-3xl">How you pay us</h2>
             <dl className="mt-6 divide-y divide-line border-y border-line text-[0.95rem]">
               {[
-                ["Setup fee", "Fixed price for the agreed scope; can be split over three months."],
+                ["Setup fee", "Fixed price for the agreed scope. A 35% deposit is paid before work starts; the remaining 65% when you accept the finished work."],
                 ["Run retainer", "Monthly fee for monitoring, maintenance, support and reporting."],
                 ["Usage", "Voice minutes, WhatsApp conversations, document pages and AI tokens: included allowance, then published unit rates."],
                 ["Per resolved conversation (Converse option)", "Pay only when the agent closes a customer request without a person taking over, and the customer does not come back about it within 72 hours."],

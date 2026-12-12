@@ -99,8 +99,9 @@ The following documents are incorporated into these Terms and bind you as if wri
 
 ## 6. Fees and payment
 - Fees, payment schedule and currency are set in the Proposal. Unless stated otherwise, prices are in Kenya shillings and exclude VAT, which is added at the applicable rate.
-- Setup fees are invoiced as set out in the Proposal; monthly run fees are invoiced monthly in advance; usage above an included allowance is invoiced monthly in arrears.
-- Invoices are due within 14 days. We may pause non-essential work on accounts more than 30 days overdue after giving 7 days' written notice. Pausing never deletes Client Data.
+- **Set-up fees are paid in two parts: a deposit of 35% before any work starts, and the remaining 65% on completion.** The deposit is invoiced when you accept the quote and is due within 7 days; we start work once it is paid. The balance is invoiced when you accept the completed work and is due within 14 days. This applies to every piece of work, including change orders.
+- Monthly run fees are invoiced monthly in advance; usage above an included allowance is invoiced monthly in arrears.
+- Other invoices are due within 14 days. We may pause non-essential work on accounts more than 30 days overdue after giving 7 days' written notice. Pausing never deletes Client Data.
 - Paid sessions booked on the website are confirmed once payment is received. The cancellation and refund terms for each session are shown before you pay.
 
 ## 7. Client Data and AI
